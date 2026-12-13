@@ -98,13 +98,13 @@
   --text-muted: #4E6B5B;
 
   /* High-Contrast Light-Mode BAREEQ Brand Spectrum */
-  --brand-gold: #B87D00;
+  --brand-gold: #9A6700;
   --brand-gold-soft: #EAB308;
-  --brand-lime: #65A30D;
+  --brand-lime: #4D7C0F;
   --brand-emerald: #15803D;
   --brand-forest: #0F3D1E;
   --brand-deep: #072113;
-  --brand-gradient: linear-gradient(135deg, #0F3D1E 0%, #15803D 58%, #B87D00 100%);
+  --brand-gradient: linear-gradient(135deg, #0F3D1E 0%, #15803D 58%, #9A6700 100%);
   --brand-gradient-h: linear-gradient(90deg, #EAB308 0%, #65A30D 50%, #15803D 100%);
 
   /* Architectural Borders */
@@ -156,8 +156,8 @@
   --slider-thumb-ring: #FFFFFF;
 
   /* SVG Schematic */
-  --svg-gold: #CA8A04;
-  --svg-lime: #65A30D;
+  --svg-gold: #9A6700;
+  --svg-lime: #4D7C0F;
   --svg-emerald: #15803D;
   --svg-node-bg: #FFFFFF;
 }

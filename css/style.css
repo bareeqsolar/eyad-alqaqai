@@ -1,0 +1,621 @@
+/* ==========================================================================
+   EYAD AL-QA'QA'I — ARCHITECTURAL MONOCHROME PORTFOLIO
+   Design System: Swiss / Minimalist Pure Black & White
+   Supports: Dual Theme (Dark/Light) & Full Bilingual (RTL Arabic / LTR English)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #000000;
+  --bg-obsidian: #09090B;
+  --bg-surface: #111113;
+  --bg-surface-elevated: #18181B;
+  --bg-nav: rgba(0, 0, 0, 0.84);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.32);
+  --border-hover: rgba(255, 255, 255, 0.72);
+
+  --btn-solid-bg: #FFFFFF;
+  --btn-solid-text: #000000;
+  --btn-outline-border: rgba(255, 255, 255, 0.28);
+
+  --grid-line: rgba(255, 255, 255, 0.042);
+  --grid-cell-accent: rgba(255, 255, 255, 0.02);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.85);
+  --backdrop-modal: rgba(0, 0, 0, 0.82);
+
+  --slider-track: rgba(255, 255, 255, 0.16);
+  --slider-thumb: #FFFFFF;
+  --slider-thumb-ring: #000000;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-obsidian: #FAFAFA;
+  --bg-surface: #F4F4F5;
+  --bg-surface-elevated: #FAFAFA;
+  --bg-nav: rgba(255, 255, 255, 0.88);
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+
+  --border-hairline: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.28);
+  --border-hover: rgba(0, 0, 0, 0.78);
+
+  --btn-solid-bg: #09090B;
+  --btn-solid-text: #FFFFFF;
+  --btn-outline-border: rgba(9, 9, 11, 0.28);
+
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --grid-cell-accent: rgba(9, 9, 11, 0.018);
+  --shadow-modal: 0 28px 80px rgba(9, 9, 11, 0.18);
+  --backdrop-modal: rgba(9, 9, 11, 0.65);
+
+  --slider-track: rgba(9, 9, 11, 0.16);
+  --slider-thumb: #09090B;
+  --slider-thumb-ring: #FFFFFF;
+}
+
+/* ==========================================================================
+   BASE & TYPOGRAPHY
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+html[dir="ltr"] body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4,
+html[dir="ltr"] .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-display {
+  font-family: 'Cairo', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Technical metrics, KPIs, model numbers & code-like tags stay Space Grotesk */
+.font-metric {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL PV-CELL GRID BACKGROUND
+   ========================================================================== */
+
+.pv-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+}
+
+.pv-grid-fine {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ==========================================================================
+   SEMANTIC SURFACE & BORDER UTILITIES
+   ========================================================================== */
+
+.surface-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.surface-obsidian {
+  background-color: var(--bg-obsidian);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.28s ease, background-color 0.35s ease, transform 0.28s ease;
+}
+
+.surface-card-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.28s ease, background-color 0.35s ease, transform 0.28s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.hairline-border {
+  border-color: var(--border-hairline);
+}
+
+.text-main {
+  color: var(--text-primary);
+}
+
+.text-sub {
+  color: var(--text-secondary);
+}
+
+.text-dim {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR & MOBILE DRAWER
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  inset-inline-start: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--text-primary);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Slide-Out Drawer */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--backdrop-modal);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(86vw, 360px);
+  z-index: 70;
+  background-color: var(--bg-canvas);
+  border-inline-start: 1px solid var(--border-hairline);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+html[dir="rtl"] .mobile-drawer {
+  transform: translateX(-100%);
+}
+
+.mobile-drawer.open {
+  transform: translateX(0) !important;
+}
+
+/* ==========================================================================
+   BUTTONS (HIGH-CONTRAST MONOCHROME INVERSION)
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border: 1px solid var(--btn-solid-bg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--btn-outline-border);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border-color: var(--btn-solid-bg);
+}
+
+.btn-outline:active {
+  transform: scale(0.985);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-hairline);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--text-primary);
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+}
+
+/* ==========================================================================
+   PULSING STATUS DOT & EDITORIAL PORTRAIT FRAME
+   ========================================================================== */
+
+@keyframes pulse-mono {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--text-primary);
+  animation: pulse-mono 2s ease-in-out infinite;
+}
+
+/* Architectural Portrait Container */
+.portrait-frame {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  filter: grayscale(100%) contrast(1.12) brightness(0.96);
+  transition: filter 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover .portrait-img {
+  filter: grayscale(100%) contrast(1.22) brightness(1.02);
+  transform: scale(1.02);
+}
+
+/* Architectural Corner Brackets */
+.corner-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--text-primary);
+  pointer-events: none;
+  z-index: 10;
+}
+.corner-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* ==========================================================================
+   TABS, FILTERS & TECHNICAL TAGS
+   ========================================================================== */
+
+.filter-pill {
+  border: 1px solid var(--border-hairline);
+  background-color: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.filter-pill.active {
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border-color: var(--btn-solid-bg);
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  background-color: var(--bg-canvas);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.surface-card:hover .tech-tag {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   MONOCHROME RANGE SLIDER (SOLAR ESTIMATOR)
+   ========================================================================== */
+
+input[type="range"].mono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--slider-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].mono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--slider-thumb);
+  border: 2px solid var(--slider-thumb-ring);
+  outline: 1px solid var(--slider-thumb);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].mono-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].mono-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--slider-thumb);
+  border: 2px solid var(--slider-thumb-ring);
+  outline: 1px solid var(--slider-thumb);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FORM CONTROLS
+   ========================================================================== */
+
+.mono-input {
+  width: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 0.22s ease, background-color 0.35s ease;
+}
+
+.mono-input::placeholder {
+  color: var(--text-muted);
+}
+
+.mono-input:focus {
+  border-color: var(--text-primary);
+}
+
+select.mono-input option {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   PROJECT DETAIL MODAL
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--backdrop-modal);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  transform: translateY(16px) scale(0.985);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP BUTTON (MONOCHROME ARCHITECTURAL)
+   ========================================================================== */
+
+.floating-wa {
+  position: fixed;
+  bottom: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border: 1px solid var(--btn-solid-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.floating-wa:hover {
+  transform: translateY(-3px);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
+}

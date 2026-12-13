@@ -1,15 +1,17 @@
 /**
  * ============================================================================
- * EYAD AL-QA'QA'I — PORTFOLIO INTERACTIVE ENGINE (Vanilla ES6+)
+ * EYAD AL-QA'QA'I — STUDIO PORTFOLIO ENGINE (v2, Vanilla ES6+)
  * ============================================================================
  * Features:
  * - Dual Theme Engine (Dark / Light) with localStorage persistence
- * - Full Bilingual Engine (Arabic RTL / English LTR) with localStorage
- * - Animated KPI Counters (IntersectionObserver)
- * - Scroll-Reveal Observer
- * - Filterable 6-Domain Solar Skills Matrix
- * - Filterable Projects Portfolio + Architectural Detail Modal
- * - Interactive Solar Quick Estimator (On-Grid kW & Solar Pumping HP)
+ * - Full Bilingual Engine (Arabic RTL / English LTR) with Smart Pre-Fill Sync
+ * - Top Scroll Progress Bar + Navbar ScrollSpy
+ * - Delegated Cursor Spotlight Tracking on .studio-card elements
+ * - 1-Click Phone Number Copy with visual feedback
+ * - Animated KPI Counters + Fail-Safe Scroll Reveal
+ * - Single-Row Filterable 6-Domain Solar Skills Matrix
+ * - Editorial Photography Projects Gallery + Pinned-Footer Dossier Modal
+ * - Interactive Solar Quick Estimator + Live Dynamic SVG Single-Line Diagram
  * - RFQ Form -> Formatted WhatsApp Engineering Brief (01277946856)
  * ============================================================================
  */
@@ -29,10 +31,13 @@
     activeSkillDomain: 'all',
     activeProjectFilter: 'all',
     activeModalProjectId: null,
+    prefillSource: null, // null | 'estimator' | { type: 'project', projectId: string }
     estimator: {
       mode: 'on-grid', // 'on-grid' | 'pumping'
       value: 20,       // kW or HP
       panelWatt: 630,  // 600 | 630 | 700
+      lastSummaryAr: '',
+      lastSummaryEn: '',
     },
     kpiAnimated: false,
   };
@@ -84,16 +89,13 @@
     document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
     localStorage.setItem('eyad_lang', state.lang);
 
-    // Document meta
     document.title = copy.meta.title;
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute('content', copy.meta.description);
 
-    // Language toggle button shows target language
     const langBtnLabel = $('#lang-toggle-label');
     if (langBtnLabel) langBtnLabel.textContent = isAr ? 'EN' : 'AR';
 
-    // Brand strings
     const setText = (id, val) => {
       const el = $(id);
       if (el) el.textContent = val;
@@ -105,14 +107,12 @@
     setText('#footer-copyright-name', copy.brand.name);
     setText('#footer-year', String(new Date().getFullYear()));
 
-    // Static data-i18n elements
     $$('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       const val = getNested(copy, key);
       if (typeof val === 'string') el.textContent = val;
     });
 
-    // Contact links from central profile
     const emailCard = $('#contact-email-card');
     const emailText = $('#contact-email-text');
     if (emailCard && emailText) {
@@ -124,7 +124,6 @@
     if (li) li.href = DATA.profile.linkedin;
     if (gh) gh.href = DATA.profile.github;
 
-    // Render all dynamic sections
     renderHeroBadges();
     renderKPIs();
     renderAbout();
@@ -133,17 +132,18 @@
     renderEstimatorUI();
     renderProcess();
     renderFormLocalization();
+    syncPrefilledContactNotes();
 
-    // If modal is open, re-render in new language
     if (state.activeModalProjectId) {
       openProjectModal(state.activeModalProjectId);
     }
 
     refreshIcons();
+    revealVisibleNow();
   }
 
   // --------------------------------------------------------------------------
-  // 3. PORTRAIT FALLBACK HANDLER
+  // 3. PORTRAIT, MARQUEE & HERO BADGES
   // --------------------------------------------------------------------------
   function initPortrait() {
     const img = $('#hero-portrait-img');
@@ -168,11 +168,26 @@
     container.innerHTML = copy.hero.badges
       .map(
         (badge) => `
-        <span class="px-3 py-1 text-xs border hairline-border surface-card text-sub font-medium">
+        <span class="px-2.5 py-1 text-[11px] border hairline-border surface-card text-sub font-medium">
           ${badge}
         </span>`
       )
       .join('');
+  }
+
+  function renderMarquee() {
+    const track = $('#marquee-track');
+    if (!track || !Array.isArray(DATA.marqueeItems)) return;
+    const sequence = DATA.marqueeItems
+      .map(
+        (item) => `
+        <span class="inline-flex items-center gap-6 px-6 font-metric text-xs tracking-[0.22em] text-dim uppercase">
+          <span>${item}</span>
+          <span class="w-1 h-1 bg-[var(--border-strong)]"></span>
+        </span>`
+      )
+      .join('');
+    track.innerHTML = sequence + sequence;
   }
 
   // --------------------------------------------------------------------------
@@ -188,13 +203,13 @@
           ? formatKpiValue(kpi.value, kpi.decimals) + kpi.suffix
           : '0' + kpi.suffix;
         return `
-          <div class="p-6 sm:p-7 flex flex-col justify-between gap-2">
-            <div class="font-metric font-bold text-3xl sm:text-4xl text-main ltr-inline" data-kpi-id="${kpi.id}">
+          <div class="p-4 sm:p-5 flex flex-col justify-between gap-1.5">
+            <div class="font-metric font-bold text-2xl sm:text-3xl text-main ltr-inline" data-kpi-id="${kpi.id}">
               ${displayVal}
             </div>
             <div>
-              <p class="text-sm font-semibold text-main">${kpi.label[state.lang]}</p>
-              <p class="text-xs text-sub mt-0.5">${kpi.sub[state.lang]}</p>
+              <p class="text-xs sm:text-sm font-semibold text-main">${kpi.label[state.lang]}</p>
+              <p class="text-[11px] text-dim mt-0.5">${kpi.sub[state.lang]}</p>
             </div>
           </div>`;
       })
@@ -211,7 +226,7 @@
     if (state.kpiAnimated) return;
     state.kpiAnimated = true;
 
-    const duration = 1200;
+    const duration = 1100;
     const startTime = performance.now();
 
     function step(now) {
@@ -251,7 +266,7 @@
       pillarContainer.innerHTML = copy.about.pillars
         .map(
           (item) => `
-          <div class="surface-card p-5 space-y-2">
+          <div class="studio-card p-5 space-y-2">
             <span class="font-metric text-xs text-dim">${item.code}</span>
             <h3 class="font-display font-bold text-base text-main">${item.title}</h3>
             <p class="text-xs sm:text-sm text-sub leading-relaxed">${item.desc}</p>
@@ -262,7 +277,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. COMPREHENSIVE SOLAR SKILLS MATRIX (FILTERABLE TABS + BENTO GRID)
+  // 6. COMPREHENSIVE SOLAR SKILLS MATRIX (SINGLE-ROW TABS + SPOTLIGHT GRID)
   // --------------------------------------------------------------------------
   function renderSkills() {
     const copy = currentCopy();
@@ -272,7 +287,10 @@
 
     const tabs = [
       { id: 'all', label: copy.skills.allTab },
-      ...copy.skills.domains.map((d) => ({ id: d.id, label: `${d.code}. ${d.title}` })),
+      ...copy.skills.domains.map((d) => ({
+        id: d.id,
+        label: `<span class="font-metric opacity-60 me-1">${d.code}</span>${d.shortTitle}`,
+      })),
     ];
 
     tabsEl.innerHTML = tabs
@@ -283,7 +301,7 @@
           role="tab"
           aria-selected="${state.activeSkillDomain === t.id}"
           data-skill-tab="${t.id}"
-          class="filter-pill px-4 py-2 text-xs sm:text-sm font-medium ${
+          class="filter-pill px-4 py-2 text-xs sm:text-sm font-medium shrink-0 ${
             state.activeSkillDomain === t.id ? 'active' : ''
           }"
         >
@@ -299,13 +317,13 @@
 
     gridEl.className =
       visibleDomains.length === 1
-        ? 'grid grid-cols-1 gap-6'
-        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        ? 'grid grid-cols-1 gap-5'
+        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
 
     gridEl.innerHTML = visibleDomains
       .map(
         (d) => `
-        <article class="surface-card surface-card-interactive p-6 flex flex-col justify-between gap-6">
+        <article class="studio-card p-6 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
               <div class="w-10 h-10 border hairline-border surface-canvas flex items-center justify-center">
@@ -315,11 +333,11 @@
             </div>
 
             <div>
-              <h3 class="font-display font-bold text-lg text-main mb-2">${d.title}</h3>
+              <h3 class="font-display font-bold text-lg text-main mb-1.5">${d.title}</h3>
               <p class="text-xs sm:text-sm text-sub leading-relaxed">${d.summary}</p>
             </div>
 
-            <ul class="space-y-2.5 pt-2 border-t hairline-border">
+            <ul class="space-y-2.5 pt-3 border-t hairline-border">
               ${d.items
                 .map(
                   (item) => `
@@ -333,7 +351,7 @@
           </div>
 
           <div class="flex flex-wrap gap-1.5 pt-4 border-t hairline-border">
-            ${d.tags.map((tag) => `<span class="tech-tag font-metric">${tag}</span>`).join('')}
+            ${d.tags.map((tag) => `<span class="tech-tag font-metric ltr-inline">${tag}</span>`).join('')}
           </div>
         </article>`
       )
@@ -349,7 +367,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 7. FEATURED PROJECTS SHOWCASE + ARCHITECTURAL MODAL
+  // 7. FEATURED PROJECTS PHOTOGRAPHY GALLERY + ARCHITECTURAL DOSSIER MODAL
   // --------------------------------------------------------------------------
   function renderProjects() {
     const copy = currentCopy();
@@ -384,36 +402,53 @@
           data-open-project="${p.id}"
           tabindex="0"
           role="button"
-          class="surface-card surface-card-interactive p-6 flex flex-col justify-between gap-6 cursor-pointer group focus:outline-none focus:border-[var(--text-primary)]"
+          class="studio-card flex flex-col justify-between cursor-pointer group focus:outline-none focus:border-[var(--text-primary)]"
         >
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-metric px-2.5 py-0.5 border hairline-border text-sub">${p.code}</span>
-              <span class="text-sub font-medium">${p.categoryLabel}</span>
+          <div>
+            <!-- Editorial Monochrome Project Photograph -->
+            <div class="project-photo-wrap">
+              <img
+                src="${p.image}"
+                alt="${p.title}"
+                class="project-photo"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none"></div>
+              <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-metric text-white">
+                <span class="px-2 py-0.5 bg-black/75 border border-white/25">${p.code}</span>
+                <span class="px-2 py-0.5 bg-black/75 border border-white/25 ltr-inline">${p.capacity}</span>
+              </div>
+              <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-white/90 font-medium">
+                <span>${p.categoryLabel}</span>
+              </div>
             </div>
 
-            <div>
-              <h3 class="font-display font-bold text-xl text-main leading-snug mb-2 group-hover:underline decoration-1 underline-offset-4">
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6 space-y-3">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-main leading-snug group-hover:underline decoration-1 underline-offset-4">
                 ${p.title}
               </h3>
               <p class="text-xs sm:text-sm text-sub leading-relaxed">${p.summary}</p>
             </div>
+          </div>
 
-            <div class="grid grid-cols-2 gap-3 pt-4 border-t hairline-border">
+          <!-- Card Footer Metrics -->
+          <div class="px-5 sm:px-6 pb-5 pt-3.5 border-t hairline-border space-y-3">
+            <div class="grid grid-cols-2 gap-3">
               <div>
                 <p class="text-[11px] text-dim">${copy.projects.modal.capacity}</p>
                 <p class="font-metric font-bold text-sm text-main ltr-inline mt-0.5">${p.capacity}</p>
               </div>
               <div>
                 <p class="text-[11px] text-dim">${copy.projects.modal.annualYield}</p>
-                <p class="text-xs font-semibold text-main mt-0.5">${p.annualYield}</p>
+                <p class="text-xs font-semibold text-main ltr-inline mt-0.5">${p.annualYield}</p>
               </div>
             </div>
-          </div>
 
-          <div class="pt-4 border-t hairline-border flex items-center justify-between text-xs font-semibold text-main">
-            <span>${copy.projects.viewDetails}</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke-width="1.5"></i>
+            <div class="pt-3 border-t hairline-border flex items-center justify-between text-xs font-semibold text-main">
+              <span>${copy.projects.viewDetails}</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke-width="1.5"></i>
+            </div>
           </div>
         </article>`
       )
@@ -455,54 +490,56 @@
     $('#modal-dismiss-btn').textContent = m.close;
 
     $('#modal-body').innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="surface-card p-4">
+      <!-- Wide Monochrome Dossier Header Photo -->
+      <div class="relative aspect-[16/7] w-full overflow-hidden border hairline-border bg-[var(--bg-obsidian)]">
+        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover grayscale contrast-110" />
+      </div>
+
+      <!-- 6-Metric Engineering Spec Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="surface-card p-3.5">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.capacity}</p>
-          <p class="font-metric font-bold text-base text-main ltr-inline">${project.capacity}</p>
+          <p class="font-metric font-bold text-sm text-main ltr-inline">${project.capacity}</p>
         </div>
-        <div class="surface-card p-4">
+        <div class="surface-card p-3.5">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.location}</p>
-          <p class="text-sm font-semibold text-main">${project.location}</p>
+          <p class="text-xs sm:text-sm font-semibold text-main">${project.location}</p>
         </div>
-        <div class="surface-card p-4">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.modules}</p>
-          <p class="text-sm text-main">${project.modules}</p>
-        </div>
-        <div class="surface-card p-4">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.inverter}</p>
-          <p class="text-sm text-main">${project.inverter}</p>
-        </div>
-        <div class="surface-card p-4">
+        <div class="surface-card p-3.5">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.annualYield}</p>
-          <p class="text-sm font-semibold text-main">${project.annualYield}</p>
+          <p class="text-xs sm:text-sm font-semibold text-main ltr-inline">${project.annualYield}</p>
         </div>
-        <div class="surface-card p-4">
+        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-1">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.savings}</p>
-          <p class="text-sm font-semibold text-main">${project.savings}</p>
+          <p class="text-xs sm:text-sm font-semibold text-main">${project.savings}</p>
+        </div>
+        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-2">
+          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.modules}</p>
+          <p class="text-xs sm:text-sm text-main">${project.modules}</p>
+        </div>
+        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-3">
+          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.inverter}</p>
+          <p class="text-xs sm:text-sm text-main">${project.inverter}</p>
         </div>
       </div>
 
-      <div class="space-y-4">
-        <div class="surface-card p-5">
+      <!-- Challenge & Executed Solution Side-by-Side -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="surface-card p-4 sm:p-5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-main mb-2">${m.challenge}</h4>
-          <p class="text-sm text-sub leading-relaxed">${project.challenge}</p>
+          <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.challenge}</p>
         </div>
-        <div class="surface-card p-5">
+        <div class="surface-card p-4 sm:p-5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-main mb-2">${m.solution}</h4>
-          <p class="text-sm text-sub leading-relaxed">${project.solution}</p>
+          <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.solution}</p>
         </div>
       </div>
     `;
 
     $('#modal-request-btn').onclick = () => {
+      state.prefillSource = { type: 'project', projectId: project.id };
       closeProjectModal();
-      const capField = $('#rfq-capacity');
-      if (capField) {
-        capField.value =
-          state.lang === 'ar'
-            ? `أرغب في عرض سعر لمحطة مماثلة لـ: ${project.title} (${project.capacity})`
-            : `Requesting quotation for a system similar to: ${project.title} (${project.capacity})`;
-      }
+      syncPrefilledContactNotes(true);
       $('#contact').scrollIntoView({ behavior: 'smooth' });
     };
 
@@ -520,7 +557,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. INTERACTIVE SOLAR QUICK ESTIMATOR
+  // 8. INTERACTIVE SOLAR QUICK ESTIMATOR + LIVE SVG SLD VISUALIZER
   // --------------------------------------------------------------------------
   function renderEstimatorUI() {
     const copy = currentCopy();
@@ -546,7 +583,7 @@
       numInput.min = 5;
       numInput.max = 250;
       $('#est-min-label').textContent = '5 kW';
-      $('#est-mid-label').textContent = '100 kW';
+      $('#est-mid-label').textContent = '125 kW';
       $('#est-max-label').textContent = '250 kW';
     } else {
       inputLabel.textContent = copy.estimator.inputLabelPumping;
@@ -560,7 +597,6 @@
       $('#est-max-label').textContent = '120 HP';
     }
 
-    // Clamp value cleanly
     const minVal = Number(slider.min);
     const maxVal = Number(slider.max);
     state.estimator.value = Math.max(minVal, Math.min(maxVal, state.estimator.value));
@@ -570,6 +606,51 @@
     calculateEstimator();
   }
 
+  function renderEstimatorSVG(params) {
+    const container = $('#est-svg-container');
+    if (!container) return;
+
+    const { pvLine1, pvLine2, dcLine1, dcLine2, invLine1, invLine2, loadLine1, loadLine2 } = params;
+
+    container.innerHTML = `
+      <svg viewBox="0 0 640 94" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Solar System Single-Line Flow">
+        <!-- Connecting Bus Lines -->
+        <line x1="138" y1="47" x2="176" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
+        <line x1="300" y1="47" x2="338" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
+        <line x1="462" y1="47" x2="500" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
+
+        <!-- Arrows -->
+        <polygon points="176,47 170,43.5 170,50.5" fill="var(--svg-stroke)" />
+        <polygon points="338,47 332,43.5 332,50.5" fill="var(--svg-stroke)" />
+        <polygon points="500,47 494,43.5 494,50.5" fill="var(--svg-stroke)" />
+
+        <!-- Node 1: PV ARRAY -->
+        <rect x="4" y="10" width="134" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke)" stroke-width="1" />
+        <text x="71" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">PV ARRAY (DC)</text>
+        <text x="71" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">${pvLine1}</text>
+        <text x="71" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${pvLine2}</text>
+
+        <!-- Node 2: DC PROTECTION -->
+        <rect x="176" y="10" width="124" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke-muted)" stroke-width="1" />
+        <text x="238" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">DC PROTECTION</text>
+        <text x="238" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${dcLine1}</text>
+        <text x="238" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${dcLine2}</text>
+
+        <!-- Node 3: INVERTER / VFD -->
+        <rect x="338" y="10" width="124" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke)" stroke-width="1" />
+        <text x="400" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">CONVERSION</text>
+        <text x="400" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${invLine1}</text>
+        <text x="400" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${invLine2}</text>
+
+        <!-- Node 4: GRID / PUMP LOAD -->
+        <rect x="500" y="10" width="136" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke-muted)" stroke-width="1" />
+        <text x="568" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">OUTPUT / LOAD</text>
+        <text x="568" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${loadLine1}</text>
+        <text x="568" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${loadLine2}</text>
+      </svg>
+    `;
+  }
+
   function calculateEstimator() {
     const { mode, value, panelWatt } = state.estimator;
     const isAr = state.lang === 'ar';
@@ -577,72 +658,129 @@
     let targetDcKw = 0;
     let panelCount = 0;
     let actualDcKwp = 0;
-    let inverterLabel = '';
-    let dailyOutput = '';
-    let engineeringNote = '';
+    let inverterLabelAr = '';
+    let inverterLabelEn = '';
+    let dailyOutputAr = '';
+    let dailyOutputEn = '';
+    let noteAr = '';
+    let noteEn = '';
+    let strings = 1;
+    let perString = 12;
 
     if (mode === 'on-grid') {
-      // Standard 1.05 DC/AC sizing ratio
       targetDcKw = value * 1.05;
       panelCount = Math.max(8, Math.ceil((targetDcKw * 1000) / panelWatt));
       actualDcKwp = (panelCount * panelWatt) / 1000;
-      const dailyKwh = Math.round(actualDcKwp * 5.0); // Effective PSH * PR
-      const strings = Math.max(1, Math.round(panelCount / 16));
-      const perString = Math.round(panelCount / strings);
+      const dailyKwh = Math.round(actualDcKwp * 5.0);
+      strings = Math.max(1, Math.round(panelCount / 16));
+      perString = Math.round(panelCount / strings);
 
-      inverterLabel = isAr
-        ? `${value} كيلو وات (3 فاز On-Grid)`
-        : `${value} kW (3-Phase On-Grid)`;
-      dailyOutput = isAr
-        ? `~${dailyKwh.toLocaleString('en-US')} ك.و.س / يوم`
-        : `~${dailyKwh.toLocaleString('en-US')} kWh / day`;
-      engineeringNote = isAr
-        ? `توزيع مقترح: ~${strings} سترينج × ${perString} لوح (${panelWatt}W) لتشغيل مستقر ضمن نافذة جهد MPPT المثالية.`
-        : `Suggested array: ~${strings} string(s) × ${perString} modules (${panelWatt}W) targeting optimal MPPT DC voltage window.`;
+      inverterLabelAr = `<span class="ltr-inline">${value} kW</span> · 3 فاز On-Grid`;
+      inverterLabelEn = `${value} kW (3-Phase On-Grid)`;
+      dailyOutputAr = `<span class="ltr-inline">~${dailyKwh.toLocaleString('en-US')} kWh</span> / يوم`;
+      dailyOutputEn = `~${dailyKwh.toLocaleString('en-US')} kWh / day`;
+      noteAr = `توزيع مقترح: <span class="ltr-inline">${strings} × ${perString}</span> لوح (<span class="ltr-inline">${panelWatt}W</span>) للعمل داخل نافذة جهد MPPT المثالية.`;
+      noteEn = `Suggested array: ${strings} string(s) × ${perString} modules (${panelWatt}W) targeting optimal MPPT DC voltage window.`;
+
+      renderEstimatorSVG({
+        pvLine1: `${actualDcKwp.toFixed(2)} kWp`,
+        pvLine2: `${panelCount} × ${panelWatt}W`,
+        dcLine1: `${strings} String(s)`,
+        dcLine2: `SPD II · 1000V`,
+        invLine1: `${value} kW 3P`,
+        invLine2: `On-Grid MPPT`,
+        loadLine1: `~${dailyKwh} kWh/d`,
+        loadLine2: `380V AC Grid`,
+      });
     } else {
-      // Agricultural Solar Pumping: 1 HP = 0.746 kW, oversizing factor ~1.48x for stable 8-9h pumping
       const motorKw = value * 0.746;
       targetDcKw = motorKw * 1.48;
       panelCount = Math.max(12, Math.ceil((targetDcKw * 1000) / panelWatt));
       actualDcKwp = (panelCount * panelWatt) / 1000;
 
-      // Standard VFD sizing step
       const vfdSizes = [4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132];
       const vfdKw = vfdSizes.find((s) => s >= motorKw * 1.08) || Math.ceil(motorKw * 1.15);
-      const strings = Math.max(1, Math.round(panelCount / 16));
-      const perString = Math.round(panelCount / strings);
+      strings = Math.max(1, Math.round(panelCount / 16));
+      perString = Math.round(panelCount / strings);
 
-      inverterLabel = isAr
-        ? `إنفرتر طلمبات ${vfdKw} كيلو وات (380V VFD)`
-        : `${vfdKw} kW Solar Pumping VFD (380V)`;
-      dailyOutput = isAr
-        ? '8 – 9 ساعات ري مستقرة / يومياً'
-        : '8 – 9 Stable Irrigation Hours / Day';
-      engineeringNote = isAr
-        ? `طلمبة ${value} حصان (${motorKw.toFixed(1)} kW): يُوصى بـ ${strings} سترينج × ${perString} لوح لضمان جهد تشغيل DC مثالي للإنفرتر.`
-        : `${value} HP Pump (${motorKw.toFixed(1)} kW): ~${strings} string(s) × ${perString} modules recommended for optimal 380V VFD DC bus voltage.`;
+      inverterLabelAr = `إنفرتر طلمبات <span class="ltr-inline">${vfdKw} kW</span> VFD`;
+      inverterLabelEn = `${vfdKw} kW Solar Pumping VFD (380V)`;
+      dailyOutputAr = `<span class="ltr-inline">8–9 Hrs</span> ري يومياً`;
+      dailyOutputEn = `8 – 9 Hrs / Day`;
+      noteAr = `طلمبة <span class="ltr-inline">${value} HP</span> (<span class="ltr-inline">${motorKw.toFixed(1)} kW</span>): يُوصى بـ <span class="ltr-inline">${strings} × ${perString}</span> لوح لضمان استقرار جهد الـ DC.`;
+      noteEn = `${value} HP Pump (${motorKw.toFixed(1)} kW): ${strings} string(s) × ${perString} modules recommended for stable 380V VFD DC bus.`;
+
+      renderEstimatorSVG({
+        pvLine1: `${actualDcKwp.toFixed(2)} kWp`,
+        pvLine2: `${panelCount} × ${panelWatt}W`,
+        dcLine1: `${strings} String(s)`,
+        dcLine2: `Fuse · Isolator`,
+        invLine1: `${vfdKw} kW VFD`,
+        invLine2: `Solar Pumping`,
+        loadLine1: `${value} HP Pump`,
+        loadLine2: `8–9 Hrs / Day`,
+      });
     }
 
     $('#res-pv-capacity').textContent = `${actualDcKwp.toFixed(2)} kWp`;
-    $('#res-panel-count').textContent = isAr
-      ? `${panelCount} لوح (${panelWatt}W)`
-      : `${panelCount} Panels (${panelWatt}W)`;
-    $('#res-inverter-class').textContent = inverterLabel;
-    $('#res-daily-output').textContent = dailyOutput;
-    $('#res-engineering-note').textContent = engineeringNote;
+    $('#res-panel-count').textContent = `${panelCount} × ${panelWatt}W`;
+    $('#res-inverter-class').innerHTML = isAr ? inverterLabelAr : inverterLabelEn;
+    $('#res-daily-output').innerHTML = isAr ? dailyOutputAr : dailyOutputEn;
+    $('#res-engineering-note').innerHTML = isAr ? noteAr : noteEn;
 
-    // Build WhatsApp deep-link with full spec
+    const cleanInvAr = inverterLabelAr.replace(/<[^>]+>/g, '');
+    state.estimator.lastSummaryAr =
+      `طلب عرض سعر رسمي بناءً على الحاسبة الهندسية:\n` +
+      `• نوع النظام: ${mode === 'on-grid' ? 'محطة On-Grid' : 'محطة ري زراعي'}\n` +
+      `• القدرة المطلوبة: ${value} ${mode === 'on-grid' ? 'kW' : 'HP'}\n` +
+      `• قدرة الألواح المقدرة: ${actualDcKwp.toFixed(2)} kWp (${panelCount} لوح × ${panelWatt}W)\n` +
+      `• الإنفرتر المقترح: ${cleanInvAr}`;
+
+    state.estimator.lastSummaryEn =
+      `Requesting an official quotation based on this Solar Estimator spec:\n` +
+      `• System Type: ${mode === 'on-grid' ? 'On-Grid PV Station' : 'Agricultural Solar Pumping'}\n` +
+      `• Target Capacity: ${value} ${mode === 'on-grid' ? 'kW' : 'HP'}\n` +
+      `• Estimated PV Array: ${actualDcKwp.toFixed(2)} kWp (${panelCount} × ${panelWatt}W)\n` +
+      `• Recommended Inverter: ${inverterLabelEn}`;
+
     const waText = isAr
-      ? `السلام عليكم م. إياد القعقاعي، أرغب في عرض سعر رسمي للمواصفات التالية من الحاسبة الهندسية:\n• نوع النظام: ${mode === 'on-grid' ? 'محطة On-Grid' : 'محطة ري زراعي'}\n• القدرة المطلوبة: ${value} ${mode === 'on-grid' ? 'كيلو وات' : 'حصان'}\n• قدرة الألواح المقدرة: ${actualDcKwp.toFixed(2)} kWp (${panelCount} لوح × ${panelWatt}W)\n• الإنفرتر المقترح: ${inverterLabel}`
-      : `Hello Eng. Eyad Al-Qa'qa'i, I would like an official quotation based on this Solar Estimator spec:\n• System Type: ${mode === 'on-grid' ? 'On-Grid PV Station' : 'Agricultural Solar Pumping'}\n• Target Capacity: ${value} ${mode === 'on-grid' ? 'kW' : 'HP'}\n• Estimated PV Array: ${actualDcKwp.toFixed(2)} kWp (${panelCount} × ${panelWatt}W)\n• Recommended Inverter: ${inverterLabel}`;
+      ? `السلام عليكم م. إياد القعقاعي،\n${state.estimator.lastSummaryAr}`
+      : `Hello Eng. Eyad Al-Qa'qa'i,\n${state.estimator.lastSummaryEn}`;
 
     const waBtn = $('#est-wa-btn');
     if (waBtn) {
       waBtn.href = `https://wa.me/${DATA.profile.primaryWhatsApp}?text=${encodeURIComponent(waText)}`;
     }
+  }
 
-    // Store summary for form pre-fill
-    state.estimator.lastSummary = waText;
+  function syncPrefilledContactNotes(force = false) {
+    if (!state.prefillSource) return;
+    const capField = $('#rfq-capacity');
+    const typeSelect = $('#rfq-type');
+    if (!capField) return;
+
+    if (state.prefillSource === 'estimator') {
+      if (typeSelect) {
+        typeSelect.selectedIndex = state.estimator.mode === 'on-grid' ? 0 : 1;
+      }
+      capField.value =
+        state.lang === 'ar'
+          ? state.estimator.lastSummaryAr
+          : state.estimator.lastSummaryEn;
+    } else if (typeof state.prefillSource === 'object' && state.prefillSource.type === 'project') {
+      const proj = currentCopy().projects.items.find((p) => p.id === state.prefillSource.projectId);
+      if (proj) {
+        if (typeSelect) {
+          typeSelect.selectedIndex = proj.category === 'on-grid' ? 0 : proj.category === 'pumping' ? 1 : 2;
+        }
+        capField.value =
+          state.lang === 'ar'
+            ? `أرغب في عرض سعر لمحطة مماثلة لـ:\n• المشروع: ${proj.title}\n• القدرة: ${proj.capacity}\n• الألواح: ${proj.modules}\n• الإنفرتر: ${proj.inverter}`
+            : `Requesting quotation for a system similar to:\n• Reference: ${proj.title}\n• Capacity: ${proj.capacity}\n• Modules: ${proj.modules}\n• Inverter: ${proj.inverter}`;
+      }
+    } else if (force) {
+      capField.value = '';
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -656,13 +794,13 @@
     container.innerHTML = copy.process.steps
       .map(
         (step) => `
-        <div class="surface-card surface-card-interactive p-6 flex flex-col justify-between gap-4">
+        <div class="studio-card p-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between border-b hairline-border pb-3">
-            <span class="font-metric font-bold text-2xl text-main">${step.num}</span>
-            <span class="w-2 h-2 bg-[var(--text-primary)]"></span>
+            <span class="w-8 h-8 border hairline-border surface-canvas flex items-center justify-center font-metric font-bold text-xs text-main">${step.num}</span>
+            <span class="w-1.5 h-1.5 bg-[var(--text-primary)]"></span>
           </div>
           <div class="space-y-2 flex-1">
-            <h3 class="font-display font-bold text-base text-main leading-snug">${step.title}</h3>
+            <h3 class="font-display font-bold text-sm sm:text-base text-main leading-snug">${step.title}</h3>
             <p class="text-xs sm:text-sm text-sub leading-relaxed">${step.desc}</p>
           </div>
         </div>`
@@ -705,8 +843,8 @@
     const capacity = $('#rfq-capacity').value.trim();
 
     const msg = isAr
-      ? `السلام عليكم م. إياد القعقاعي، طلب عرض سعر جديد من الموقع:\n• الاسم: ${name}\n• رقم التواصل: ${phone}\n• نوع النظام: ${type}\n• الموقع: ${location}\n• التفاصيل والقدرة: ${capacity}`
-      : `Hello Eng. Eyad Al-Qa'qa'i, new quotation request from portfolio:\n• Name: ${name}\n• Phone: ${phone}\n• System Type: ${type}\n• Location: ${location}\n• Capacity & Notes: ${capacity}`;
+      ? `السلام عليكم م. إياد القعقاعي، طلب عرض سعر جديد من الموقع:\n• الاسم: ${name}\n• رقم التواصل: ${phone}\n• نوع النظام: ${type}\n• الموقع: ${location}\n• التفاصيل والقدرة:\n${capacity}`
+      : `Hello Eng. Eyad Al-Qa'qa'i, new quotation request from portfolio:\n• Name: ${name}\n• Phone: ${phone}\n• System Type: ${type}\n• Location: ${location}\n• Capacity & Notes:\n${capacity}`;
 
     const statusEl = $('#rfq-status');
     if (statusEl) {
@@ -719,7 +857,85 @@
   }
 
   // --------------------------------------------------------------------------
-  // 11. MOBILE DRAWER & OBSERVERS
+  // 11. SCROLL PROGRESS, SCROLLSPY, CURSOR SPOTLIGHT & COPY BUTTONS
+  // --------------------------------------------------------------------------
+  function updateScrollTelemetry() {
+    const doc = document.documentElement;
+    const scrollTop = window.scrollY || doc.scrollTop;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const progress = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+
+    const bar = $('#scroll-progress');
+    if (bar) bar.style.width = `${progress}%`;
+
+    // ScrollSpy
+    const sections = $$('main section[id]');
+    let currentId = 'home';
+    const triggerOffset = 140;
+    sections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - triggerOffset) {
+        currentId = sec.id;
+      }
+    });
+
+    $$('.nav-link').forEach((link) => {
+      const target = link.getAttribute('data-section');
+      link.classList.toggle('active', target === currentId);
+    });
+
+    revealVisibleNow();
+  }
+
+  function revealVisibleNow() {
+    const vh = window.innerHeight || 900;
+    $$('.reveal:not(.is-visible)').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh * 0.96) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
+  function initSpotlightTracking() {
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        const card = e.target.closest('.studio-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  function initCopyButtons() {
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-phone-btn');
+      if (!btn) return;
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5" stroke-width="1.8"></i>`;
+        refreshIcons();
+        setTimeout(() => {
+          btn.innerHTML = origHtml;
+          refreshIcons();
+        }, 1400);
+      } catch (_) {
+        // Ignore clipboard denial in restricted frames
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 12. MOBILE DRAWER & OBSERVERS
   // --------------------------------------------------------------------------
   function initMobileDrawer() {
     const openBtn = $('#mobile-menu-open');
@@ -746,7 +962,6 @@
   }
 
   function initObservers() {
-    // Scroll Reveal
     const revealEls = $$('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver(
@@ -758,11 +973,10 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.04 }
       );
       revealEls.forEach((el) => revealObs.observe(el));
 
-      // KPI Counter Trigger
       const kpiStrip = $('#kpi-strip');
       if (kpiStrip) {
         const kpiObs = new IntersectionObserver(
@@ -772,7 +986,7 @@
               kpiObs.disconnect();
             }
           },
-          { threshold: 0.25 }
+          { threshold: 0.2 }
         );
         kpiObs.observe(kpiStrip);
       }
@@ -780,13 +994,15 @@
       revealEls.forEach((el) => el.classList.add('is-visible'));
       animateKPIs();
     }
+
+    // Immediate check on initial load
+    revealVisibleNow();
   }
 
   // --------------------------------------------------------------------------
-  // 12. EVENT BINDINGS & BOOTSTRAP
+  // 13. EVENT BINDINGS & BOOTSTRAP
   // --------------------------------------------------------------------------
   function bindEvents() {
-    // Theme Toggle
     const themeBtn = $('#theme-toggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
@@ -794,7 +1010,6 @@
       });
     }
 
-    // Language Toggle
     const langBtn = $('#lang-toggle');
     if (langBtn) {
       langBtn.addEventListener('click', () => {
@@ -802,7 +1017,6 @@
       });
     }
 
-    // Estimator Mode Buttons
     $('#est-mode-ongrid').addEventListener('click', () => {
       state.estimator.mode = 'on-grid';
       state.estimator.value = 20;
@@ -815,7 +1029,6 @@
       renderEstimatorUI();
     });
 
-    // Estimator Slider & Number Input Sync
     const slider = $('#est-range-slider');
     const numInput = $('#est-number-input');
 
@@ -836,7 +1049,6 @@
       calculateEstimator();
     });
 
-    // Panel Wattage Buttons
     $$('.est-watt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.estimator.panelWatt = Number(btn.getAttribute('data-watt'));
@@ -846,20 +1058,20 @@
       });
     });
 
-    // Estimator -> Pre-fill Contact Form
     $('#est-prefill-btn').addEventListener('click', () => {
-      const typeSelect = $('#rfq-type');
-      const capField = $('#rfq-capacity');
-      if (typeSelect) {
-        typeSelect.selectedIndex = state.estimator.mode === 'on-grid' ? 0 : 1;
-      }
-      if (capField && state.estimator.lastSummary) {
-        capField.value = state.estimator.lastSummary;
-      }
+      state.prefillSource = 'estimator';
+      syncPrefilledContactNotes(true);
       $('#contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Modal Close Controls
+    // Clear auto-sync override if user manually edits notes
+    const capField = $('#rfq-capacity');
+    if (capField) {
+      capField.addEventListener('input', () => {
+        state.prefillSource = null;
+      });
+    }
+
     $('#modal-close-btn').addEventListener('click', closeProjectModal);
     $('#modal-dismiss-btn').addEventListener('click', closeProjectModal);
     $('#project-modal').addEventListener('click', (e) => {
@@ -869,17 +1081,20 @@
       if (e.key === 'Escape' && state.activeModalProjectId) closeProjectModal();
     });
 
-    // RFQ Form Submit
     $('#rfq-form').addEventListener('submit', handleFormSubmit);
+    window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
   }
 
-  // Initialize on DOM ready
   document.addEventListener('DOMContentLoaded', () => {
     initPortrait();
+    renderMarquee();
     initMobileDrawer();
+    initSpotlightTracking();
+    initCopyButtons();
     bindEvents();
     applyTheme(state.theme);
     applyLanguage(state.lang);
     initObservers();
+    updateScrollTelemetry();
   });
 })();

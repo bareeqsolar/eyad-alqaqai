@@ -9,7 +9,7 @@
     content="Architectural portfolio of Eyad Al-Qa'qa'i (إياد القعقاعي) — Solar Energy & PV Systems Specialist delivering PVsyst simulation, Tier-1 procurement, and turnkey EPC solar power plants."
   />
   <meta name="author" content="Eyad Al-Qa'qa'i" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#050505" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -17,11 +17,11 @@
   <meta property="og:description" content="Turnkey On-Grid, Hybrid BESS, and Agricultural Solar Pumping EPC Engineering. Contact: 01277946856 / 01108425081." />
   <meta property="og:image" content="./assets/images/eyad-profile.jpg" />
 
-  <!-- Minimalist Monochrome SVG Favicon -->
+  <!-- Minimalist Monochrome PV-Matrix Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='700' font-size='26'%3EEQ%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='700' font-size='26'%3EEQ%3C/text%3E%3C/svg%3E"
   />
 
   <!-- Google Fonts: Cairo (Arabic RTL), Space Grotesk (Display & Metrics), Inter (English Body) -->
@@ -46,44 +46,52 @@
   <!-- Tailwind CSS (Zero-Build CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Architectural Monochrome Stylesheet -->
+  <!-- Architectural Monochrome Studio Stylesheet -->
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body class="pv-grid-bg antialiased">
+  <!-- Top Reading Progress Hairline -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       A. STICKY MINIMALIST NAVBAR
+       A. SLEEK 72px GLASS NAVBAR
        ====================================================================== -->
   <header class="site-header sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Monogram + Wordmark -->
-      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 border hairline-border flex items-center justify-center font-metric font-bold text-sm tracking-tight group-hover:border-[var(--text-primary)] transition-colors">
-          EQ
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand PV-Grid Geometric Emblem + Wordmark -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <div class="w-9 h-9 border hairline-border flex items-center justify-center group-hover:border-[var(--text-primary)] transition-colors bg-[var(--bg-surface)]">
+          <svg class="w-5 h-5 text-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+            <line x1="15" y1="4" x2="15" y2="20" />
+            <line x1="3" y1="9.5" x2="21" y2="9.5" />
+            <line x1="3" y1="14.5" x2="21" y2="14.5" />
+          </svg>
         </div>
         <div class="leading-tight">
-          <div id="nav-brand-name" class="font-display font-bold text-base sm:text-lg text-main"></div>
+          <div id="nav-brand-name" class="font-display font-bold text-sm sm:text-base text-main"></div>
           <div id="nav-brand-role" class="text-[11px] text-sub hidden sm:block"></div>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-7 text-sm font-medium">
-        <a href="#home" class="nav-link" data-i18n="nav.home"></a>
-        <a href="#about" class="nav-link" data-i18n="nav.about"></a>
-        <a href="#skills" class="nav-link" data-i18n="nav.skills"></a>
-        <a href="#projects" class="nav-link" data-i18n="nav.projects"></a>
-        <a href="#estimator" class="nav-link" data-i18n="nav.estimator"></a>
-        <a href="#process" class="nav-link" data-i18n="nav.process"></a>
-        <a href="#contact" class="nav-link" data-i18n="nav.contact"></a>
+      <!-- Desktop Navigation Links (ScrollSpy Active) -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-[13px] font-medium">
+        <a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home"></a>
+        <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about"></a>
+        <a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills"></a>
+        <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects"></a>
+        <a href="#estimator" class="nav-link" data-section="estimator" data-i18n="nav.estimator"></a>
+        <a href="#process" class="nav-link" data-section="process" data-i18n="nav.process"></a>
+        <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact"></a>
       </nav>
 
-      <!-- Utility Cluster: AR/EN Toggle, Theme Toggle, CTA, Mobile Menu -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Utility Cluster -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <button
           id="lang-toggle"
           type="button"
-          class="icon-btn h-10 px-3 text-xs font-metric font-semibold tracking-wider uppercase"
+          class="icon-btn h-9 px-3 text-xs font-metric font-semibold tracking-wider uppercase"
           aria-label="Switch Language"
         >
           <span id="lang-toggle-label">EN</span>
@@ -92,7 +100,7 @@
         <button
           id="theme-toggle"
           type="button"
-          class="icon-btn w-10 h-10"
+          class="icon-btn w-9 h-9"
           aria-label="Toggle Light/Dark Theme"
         >
           <i id="theme-icon" data-lucide="sun" class="w-4 h-4" stroke-width="1.5"></i>
@@ -100,17 +108,17 @@
 
         <a
           href="#contact"
-          class="btn-primary hidden md:inline-flex h-10 px-4 text-xs sm:text-sm"
+          class="btn-primary hidden md:inline-flex h-9 px-4 text-xs"
           data-i18n="nav.cta"
         ></a>
 
         <button
           id="mobile-menu-open"
           type="button"
-          class="icon-btn xl:hidden w-10 h-10"
+          class="icon-btn xl:hidden w-9 h-9"
           aria-label="Open Navigation Menu"
         >
-          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.5"></i>
+          <i data-lucide="menu" class="w-4 h-4" stroke-width="1.5"></i>
         </button>
       </div>
     </div>
@@ -119,7 +127,7 @@
   <!-- Mobile Slide-Out Drawer -->
   <div id="mobile-drawer-overlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
   <aside id="mobile-drawer" class="mobile-drawer p-6" aria-label="Mobile Navigation">
-    <div class="flex items-center justify-between pb-6 border-b hairline-border">
+    <div class="flex items-center justify-between pb-5 border-b hairline-border">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 border hairline-border flex items-center justify-center font-metric font-bold text-xs">EQ</div>
         <span id="drawer-brand-name" class="font-display font-bold text-base"></span>
@@ -151,71 +159,78 @@
 
   <main>
     <!-- ====================================================================
-         B. EXECUTIVE HERO SECTION
+         B. EXECUTIVE HERO SECTION (TUNED FOR FULL 1440x900 ABOVE-THE-FOLD FIT)
          ==================================================================== -->
-    <section id="home" class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 border-b hairline-border">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <section id="home" class="hero-atmosphere border-b hairline-border pt-7 pb-8 lg:pt-9 lg:pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           <!-- Editorial Content Column -->
-          <div class="lg:col-span-7 space-y-7">
+          <div class="lg:col-span-7 space-y-5">
             <!-- Status Pill -->
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 border hairline-border surface-card text-xs sm:text-sm text-sub">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1 border hairline-border surface-card text-xs text-sub">
               <span class="status-dot shrink-0"></span>
               <span data-i18n="hero.status"></span>
             </div>
 
-            <div class="space-y-4">
-              <p class="font-metric text-xs uppercase tracking-[0.22em] text-sub" data-i18n="hero.eyebrow"></p>
-              <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.08] text-main" data-i18n="hero.name"></h1>
-              <p class="text-base sm:text-lg text-sub max-w-2xl leading-relaxed" data-i18n="hero.subtitle"></p>
+            <div class="space-y-3">
+              <p class="font-metric text-[11px] uppercase tracking-[0.22em] text-dim" data-i18n="hero.eyebrow"></p>
+              <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.06] text-main" data-i18n="hero.name"></h1>
+              <p class="text-sm sm:text-base text-sub max-w-2xl leading-relaxed" data-i18n="hero.subtitle"></p>
             </div>
 
             <!-- Dual High-Contrast CTAs -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#projects" class="btn-primary px-7 py-3.5 text-sm sm:text-base">
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#projects" class="btn-primary px-6 py-3 text-sm">
                 <span data-i18n="hero.ctaPrimary"></span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4" stroke-width="1.5"></i>
               </a>
-              <a href="#contact" class="btn-outline px-7 py-3.5 text-sm sm:text-base">
+              <a href="#contact" class="btn-outline px-6 py-3 text-sm">
                 <i data-lucide="message-square" class="w-4 h-4" stroke-width="1.5"></i>
                 <span data-i18n="hero.ctaSecondary"></span>
               </a>
             </div>
 
-            <!-- Direct Phone Strip -->
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-sub border-t hairline-border max-w-xl">
-              <a href="tel:+201277946856" class="inline-flex items-center gap-2 hover:text-[var(--text-primary)] transition-colors">
-                <i data-lucide="phone" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-                <span class="font-metric ltr-inline">01277946856</span>
-              </a>
-              <a href="tel:+201108425081" class="inline-flex items-center gap-2 hover:text-[var(--text-primary)] transition-colors">
-                <i data-lucide="phone" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-                <span class="font-metric ltr-inline">01108425081</span>
-              </a>
+            <!-- Direct Phone Strip with 1-Click Copy -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs sm:text-sm text-sub border-t hairline-border max-w-xl">
+              <div class="inline-flex items-center gap-2">
+                <a href="tel:+201277946856" class="inline-flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors">
+                  <i data-lucide="phone" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                  <span class="font-metric font-medium ltr-inline">01277946856</span>
+                </a>
+                <button type="button" class="copy-phone-btn text-[11px] px-1.5 py-0.5 border hairline-border hover:border-[var(--text-primary)] text-dim hover:text-[var(--text-primary)] transition-colors" data-copy="01277946856" aria-label="Copy 01277946856">
+                  <i data-lucide="copy" class="w-3 h-3" stroke-width="1.5"></i>
+                </button>
+              </div>
+              <div class="inline-flex items-center gap-2">
+                <a href="tel:+201108425081" class="inline-flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors">
+                  <i data-lucide="phone" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                  <span class="font-metric font-medium ltr-inline">01108425081</span>
+                </a>
+                <button type="button" class="copy-phone-btn text-[11px] px-1.5 py-0.5 border hairline-border hover:border-[var(--text-primary)] text-dim hover:text-[var(--text-primary)] transition-colors" data-copy="01108425081" aria-label="Copy 01108425081">
+                  <i data-lucide="copy" class="w-3 h-3" stroke-width="1.5"></i>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Personal Portrait Frame -->
+          <!-- Personal Portrait Stage (Corner Brackets Strictly Inside .portrait-frame) -->
           <!--
             ===================================================================
             PORTRAIT PHOTO INSTRUCTIONS:
             - Fixed relative path: ./assets/images/eyad-profile.jpg
             - Ideal dimensions: 800x1000px (4:5 vertical) or 1000x1000px (1:1).
-            - To update the photo, simply replace ./assets/images/eyad-profile.jpg
-              keeping the exact filename. If missing, the architectural monochrome
-              SVG fallback automatically displays.
             ===================================================================
           -->
           <div class="lg:col-span-5">
-            <div class="relative max-w-md mx-auto">
-              <!-- Architectural Corner Brackets -->
-              <span class="corner-bracket corner-tl"></span>
-              <span class="corner-bracket corner-tr"></span>
-              <span class="corner-bracket corner-bl"></span>
-              <span class="corner-bracket corner-br"></span>
+            <div class="max-w-[350px] mx-auto">
+              <div class="portrait-frame aspect-[4/4.6] w-full">
+                <!-- Architectural Corner Registration Brackets -->
+                <span class="corner-bracket corner-tl"></span>
+                <span class="corner-bracket corner-tr"></span>
+                <span class="corner-bracket corner-bl"></span>
+                <span class="corner-bracket corner-br"></span>
 
-              <div class="portrait-frame aspect-[4/5] w-full">
                 <img
                   id="hero-portrait-img"
                   src="./assets/images/eyad-profile.jpg"
@@ -224,12 +239,12 @@
                   loading="eager"
                 />
 
-                <!-- Sleek Monochrome SVG Fallback (Hidden unless image fails to load) -->
+                <!-- Monochrome SVG Fallback -->
                 <div
                   id="hero-portrait-fallback"
-                  class="hidden absolute inset-0 pv-grid-fine flex flex-col items-center justify-center p-8 text-center surface-card"
+                  class="hidden absolute inset-0 pv-grid-fine flex flex-col items-center justify-center p-8 text-center surface-card z-10"
                 >
-                  <svg class="w-28 h-28 mb-4 text-main opacity-80" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <svg class="w-24 h-24 mb-3 text-main opacity-80" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
                     <rect x="8" y="8" width="104" height="104" />
                     <line x1="8" y1="60" x2="112" y2="60" stroke-opacity="0.25" />
                     <line x1="60" y1="8" x2="60" y2="112" stroke-opacity="0.25" />
@@ -238,47 +253,56 @@
                   <p class="font-metric text-xs uppercase tracking-widest text-sub">./assets/images/eyad-profile.jpg</p>
                 </div>
 
-                <!-- Minimalist Bottom Caption Overlay -->
-                <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-white">
-                  <div class="flex items-center justify-between gap-2 text-[11px] font-metric tracking-widest uppercase">
+                <!-- Editorial Caption Strip -->
+                <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/95 via-black/65 to-transparent text-white z-[3]">
+                  <div class="flex items-center justify-between gap-2 text-[10px] font-metric tracking-widest uppercase">
                     <span data-i18n="hero.portraitCaption"></span>
-                    <span class="opacity-75" data-i18n="hero.portraitCoords"></span>
+                    <span class="opacity-80" data-i18n="hero.portraitCoords"></span>
                   </div>
                 </div>
               </div>
 
-              <!-- Floating Minimalist Monochrome Badges -->
-              <div id="hero-badges" class="mt-4 flex flex-wrap gap-2 justify-center lg:justify-start"></div>
+              <!-- External Monochrome Credential Tags (Cleanly Outside Frame) -->
+              <div id="hero-badges" class="mt-3 flex flex-wrap gap-1.5 justify-center"></div>
             </div>
           </div>
         </div>
 
-        <!-- Impact KPI Strip (4 Architectural Columns Separated by 1px Rules) -->
-        <div class="mt-16 sm:mt-20 border hairline-border surface-obsidian">
-          <div id="kpi-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-[var(--border-hairline)]">
-            <!-- Populated dynamically from PORTFOLIO_DATA.kpis -->
-          </div>
+        <!-- Impact KPI Strip (Visible Cleanly Above Fold at 1440x900) -->
+        <div class="mt-8 lg:mt-10 border hairline-border surface-obsidian">
+          <div id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x rtl:divide-x-reverse divide-[var(--border-hairline)]"></div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         C. ABOUT & ENGINEERING PHILOSOPHY
+         ARCHITECTURAL TIER-1 & STANDARDS MARQUEE STRIP
          ==================================================================== -->
-    <section id="about" class="py-20 sm:py-28 border-b hairline-border surface-obsidian">
+    <div class="marquee-wrapper py-3.5 select-none" aria-label="Tier-1 Solar Ecosystem">
+      <div id="marquee-track" class="marquee-track items-center"></div>
+    </div>
+
+    <!-- ====================================================================
+         C. EDITORIAL ABOUT & ENGINEERING PHILOSOPHY
+         ==================================================================== -->
+    <section id="about" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-5 reveal">
-            <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="about.sectionIndex"></p>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight text-main mb-5" data-i18n="about.title"></h2>
-            <p class="text-base sm:text-lg font-medium text-main/90 leading-relaxed" data-i18n="about.lead"></p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-5 reveal space-y-6 lg:sticky lg:top-24">
+            <div>
+              <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="about.sectionIndex"></p>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight text-main mb-4" data-i18n="about.title"></h2>
+              <p class="text-base font-medium text-sub leading-relaxed" data-i18n="about.lead"></p>
+            </div>
+
+            <blockquote class="border-s-2 border-[var(--text-primary)] ps-4 py-1 text-sm sm:text-base italic text-main/90 leading-relaxed" data-i18n="about.manifestoQuote"></blockquote>
           </div>
 
           <div class="lg:col-span-7 space-y-6 reveal">
             <div id="about-paragraphs" class="space-y-4 text-sub text-base leading-relaxed"></div>
 
-            <!-- 4 Engineering Pillars -->
-            <div id="about-pillars" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4"></div>
+            <!-- 4 Interactive Spotlight Engineering Pillars -->
+            <div id="about-pillars" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3"></div>
           </div>
         </div>
       </div>
@@ -287,32 +311,30 @@
     <!-- ====================================================================
          D. COMPREHENSIVE SOLAR ENERGY SKILLS MATRIX (6 CORE DOMAINS)
          ==================================================================== -->
-    <section id="skills" class="py-20 sm:py-28 border-b hairline-border">
+    <section id="skills" class="py-16 sm:py-24 border-b hairline-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
-          <div class="max-w-2xl">
-            <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="skills.sectionIndex"></p>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="skills.title"></h2>
-            <p class="text-sub text-base" data-i18n="skills.subtitle"></p>
-          </div>
+        <div class="max-w-2xl mb-8 reveal">
+          <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="skills.sectionIndex"></p>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="skills.title"></h2>
+          <p class="text-sub text-base" data-i18n="skills.subtitle"></p>
         </div>
 
-        <!-- Filterable Domain Tabs -->
-        <div id="skills-tabs" class="flex flex-wrap gap-2 mb-10 reveal" role="tablist"></div>
+        <!-- Single-Row Scrollable Domain Tabs (Zero Messy Wrapping) -->
+        <div id="skills-tabs" class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-2 mb-8 reveal" role="tablist"></div>
 
-        <!-- Architectural Bento Grid -->
-        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <!-- Architectural Spotlight Bento Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         E. FEATURED PROJECTS SHOWCASE (INTERACTIVE PORTFOLIO + MODAL)
+         E. FEATURED PROJECTS GALLERY (MONOCHROME PHOTOGRAPHY + MODAL)
          ==================================================================== -->
-    <section id="projects" class="py-20 sm:py-28 border-b hairline-border surface-obsidian">
+    <section id="projects" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
           <div class="max-w-2xl">
-            <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="projects.sectionIndex"></p>
+            <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="projects.sectionIndex"></p>
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="projects.title"></h2>
             <p class="text-sub text-base" data-i18n="projects.subtitle"></p>
           </div>
@@ -327,21 +349,21 @@
     </section>
 
     <!-- ====================================================================
-         F. INTERACTIVE SOLAR QUICK ESTIMATOR
+         F. INTERACTIVE SOLAR QUICK ESTIMATOR + LIVE SLD SVG SCHEMATIC
          ==================================================================== -->
-    <section id="estimator" class="py-20 sm:py-28 border-b hairline-border">
+    <section id="estimator" class="py-16 sm:py-24 border-b hairline-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12 reveal">
-          <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="estimator.sectionIndex"></p>
+        <div class="max-w-2xl mb-10 reveal">
+          <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="estimator.sectionIndex"></p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="estimator.title"></h2>
           <p class="text-sub text-base" data-i18n="estimator.subtitle"></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
           <!-- Controls Panel -->
-          <div class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between gap-8">
-            <div class="space-y-7">
-              <!-- Mode Toggle -->
+          <div class="lg:col-span-5 surface-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div class="space-y-6">
+              <!-- Equal-Height Single-Line Mode Toggle -->
               <div class="grid grid-cols-2 gap-2">
                 <button id="est-mode-ongrid" type="button" class="filter-pill active py-3 px-3 text-xs sm:text-sm font-semibold text-center"></button>
                 <button id="est-mode-pumping" type="button" class="filter-pill py-3 px-3 text-xs sm:text-sm font-semibold text-center"></button>
@@ -349,9 +371,9 @@
 
               <!-- Capacity Slider & Direct Input -->
               <div class="space-y-4">
-                <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center justify-between gap-3">
                   <label id="est-input-label" for="est-number-input" class="text-sm font-semibold text-main"></label>
-                  <div class="flex items-center gap-2 border hairline-border surface-canvas px-3 py-1.5">
+                  <div class="flex items-center gap-2 border hairline-border surface-canvas px-3 py-1.5 shrink-0" dir="ltr">
                     <input
                       id="est-number-input"
                       type="number"
@@ -376,19 +398,19 @@
                 />
 
                 <div class="flex justify-between text-[11px] font-metric text-dim">
-                  <span id="est-min-label">5 kW</span>
-                  <span id="est-mid-label">100 kW</span>
-                  <span id="est-max-label">250 kW</span>
+                  <span id="est-min-label" class="ltr-inline">5 kW</span>
+                  <span id="est-mid-label" class="ltr-inline">125 kW</span>
+                  <span id="est-max-label" class="ltr-inline">250 kW</span>
                 </div>
               </div>
 
               <!-- Reference Tier-1 Panel Wattage -->
-              <div class="space-y-3">
+              <div class="space-y-2.5">
                 <p class="text-xs font-semibold uppercase tracking-wider text-sub" data-i18n="estimator.panelWattLabel"></p>
                 <div class="grid grid-cols-3 gap-2">
-                  <button type="button" class="est-watt-btn filter-pill py-2 text-xs font-metric font-semibold" data-watt="600">600W</button>
-                  <button type="button" class="est-watt-btn filter-pill active py-2 text-xs font-metric font-semibold" data-watt="630">630W</button>
-                  <button type="button" class="est-watt-btn filter-pill py-2 text-xs font-metric font-semibold" data-watt="700">700W</button>
+                  <button type="button" class="est-watt-btn filter-pill py-2.5 text-xs font-metric font-semibold" data-watt="600">600W</button>
+                  <button type="button" class="est-watt-btn filter-pill active py-2.5 text-xs font-metric font-semibold" data-watt="630">630W</button>
+                  <button type="button" class="est-watt-btn filter-pill py-2.5 text-xs font-metric font-semibold" data-watt="700">700W</button>
                 </div>
               </div>
             </div>
@@ -396,43 +418,53 @@
             <p class="text-xs text-dim leading-relaxed border-t hairline-border pt-4" data-i18n="estimator.disclaimer"></p>
           </div>
 
-          <!-- Instant Engineering Results Panel -->
-          <div class="lg:col-span-7 surface-obsidian border hairline-border p-6 sm:p-8 flex flex-col justify-between gap-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="surface-card p-5">
-                <p class="text-xs text-sub mb-2" data-i18n="estimator.results.pvCapacity"></p>
-                <p id="res-pv-capacity" class="font-metric font-bold text-3xl text-main">—</p>
+          <!-- Results + Live Architectural SLD Schematic Panel -->
+          <div class="lg:col-span-7 surface-obsidian border hairline-border p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <!-- Live SVG Single-Line Diagram -->
+            <div class="surface-card p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-metric text-[10px] tracking-[0.18em] uppercase text-dim" data-i18n="estimator.schematicTitle"></span>
+                <span class="font-metric text-[10px] text-sub ltr-inline">IEC 62446 · SLD</span>
               </div>
-              <div class="surface-card p-5">
-                <p class="text-xs text-sub mb-2" data-i18n="estimator.results.panelCount"></p>
-                <p id="res-panel-count" class="font-metric font-bold text-3xl text-main">—</p>
+              <div id="est-svg-container" dir="ltr"></div>
+            </div>
+
+            <!-- 4 Crisp Metric Readouts (Strictly .ltr-inline for numbers) -->
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="surface-card p-4 sm:p-5">
+                <p class="text-xs text-sub mb-1.5" data-i18n="estimator.results.pvCapacity"></p>
+                <p id="res-pv-capacity" class="font-metric font-bold text-2xl sm:text-3xl text-main ltr-inline">—</p>
               </div>
-              <div class="surface-card p-5">
-                <p class="text-xs text-sub mb-2" data-i18n="estimator.results.inverterClass"></p>
-                <p id="res-inverter-class" class="font-metric font-bold text-xl text-main">—</p>
+              <div class="surface-card p-4 sm:p-5">
+                <p class="text-xs text-sub mb-1.5" data-i18n="estimator.results.panelCount"></p>
+                <p id="res-panel-count" class="font-metric font-bold text-xl sm:text-2xl text-main ltr-inline">—</p>
               </div>
-              <div class="surface-card p-5">
-                <p class="text-xs text-sub mb-2" data-i18n="estimator.results.dailyOutput"></p>
-                <p id="res-daily-output" class="font-metric font-bold text-xl text-main">—</p>
+              <div class="surface-card p-4 sm:p-5">
+                <p class="text-xs text-sub mb-1.5" data-i18n="estimator.results.inverterClass"></p>
+                <p id="res-inverter-class" class="font-metric font-bold text-base sm:text-lg text-main">—</p>
+              </div>
+              <div class="surface-card p-4 sm:p-5">
+                <p class="text-xs text-sub mb-1.5" data-i18n="estimator.results.dailyOutput"></p>
+                <p id="res-daily-output" class="font-metric font-bold text-base sm:text-lg text-main">—</p>
               </div>
             </div>
 
-            <!-- Stringing / Technical Note -->
+            <!-- Stringing Note -->
             <div class="surface-card p-4 flex items-start gap-3">
               <i data-lucide="sliders-horizontal" class="w-4 h-4 mt-0.5 text-main shrink-0" stroke-width="1.5"></i>
               <div>
-                <p class="text-xs font-semibold text-main mb-1" data-i18n="estimator.results.stringsNote"></p>
+                <p class="text-xs font-semibold text-main mb-0.5" data-i18n="estimator.results.stringsNote"></p>
                 <p id="res-engineering-note" class="text-xs sm:text-sm text-sub"></p>
               </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3">
-              <button id="est-prefill-btn" type="button" class="btn-primary flex-1 py-3.5 px-5 text-sm">
+            <!-- Action Buttons (Single-Line Clean Alignment) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button id="est-prefill-btn" type="button" class="btn-primary py-3.5 px-5 text-sm">
                 <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.5"></i>
                 <span data-i18n="estimator.ctaForm"></span>
               </button>
-              <a id="est-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline flex-1 py-3.5 px-5 text-sm">
+              <a id="est-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline py-3.5 px-5 text-sm">
                 <i data-lucide="send" class="w-4 h-4" stroke-width="1.5"></i>
                 <span data-i18n="estimator.ctaWhatsApp"></span>
               </a>
@@ -443,27 +475,31 @@
     </section>
 
     <!-- ====================================================================
-         G. TURNKEY EPC EXECUTION METHODOLOGY (01 — 05)
+         G. TURNKEY EPC EXECUTION METHODOLOGY (01 — 05 CONNECTED RAIL)
          ==================================================================== -->
-    <section id="process" class="py-20 sm:py-28 border-b hairline-border surface-obsidian">
+    <section id="process" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-14 reveal">
-          <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="process.sectionIndex"></p>
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="process.sectionIndex"></p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="process.title"></h2>
           <p class="text-sub text-base" data-i18n="process.subtitle"></p>
         </div>
 
-        <div id="process-steps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        <div class="relative reveal">
+          <!-- Architectural Connecting Track (Desktop) -->
+          <div class="hidden lg:block absolute top-6 inset-x-8 h-px bg-[var(--border-hairline)] pointer-events-none" aria-hidden="true"></div>
+          <div id="process-steps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10"></div>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
          H. CONTACT & QUOTATION REQUEST (LEAD GENERATION)
          ==================================================================== -->
-    <section id="contact" class="py-20 sm:py-28">
+    <section id="contact" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12 reveal">
-          <p class="font-metric text-xs uppercase tracking-[0.2em] text-sub mb-3" data-i18n="contact.sectionIndex"></p>
+        <div class="max-w-2xl mb-10 reveal">
+          <p class="font-metric text-xs uppercase tracking-[0.2em] text-dim mb-3" data-i18n="contact.sectionIndex"></p>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="contact.title"></h2>
           <p class="text-sub text-base" data-i18n="contact.subtitle"></p>
         </div>
@@ -479,7 +515,7 @@
                 </div>
                 <div>
                   <label for="rfq-phone" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.phone"></label>
-                  <input id="rfq-phone" name="phone" type="tel" required class="mono-input font-metric" />
+                  <input id="rfq-phone" name="phone" type="tel" dir="ltr" required class="mono-input font-metric" />
                 </div>
               </div>
 
@@ -496,7 +532,7 @@
 
               <div>
                 <label for="rfq-capacity" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.capacity"></label>
-                <textarea id="rfq-capacity" name="capacity" rows="4" required class="mono-input resize-y"></textarea>
+                <textarea id="rfq-capacity" name="capacity" rows="6" required class="mono-input resize-y"></textarea>
               </div>
 
               <div class="space-y-3 pt-1">
@@ -512,58 +548,68 @@
 
           <!-- Direct Minimalist Contact Cards -->
           <div class="lg:col-span-5 space-y-4">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.directHeading"></h3>
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-sub mb-2" data-i18n="contact.directHeading"></h3>
 
             <!-- Primary Phone & WhatsApp: 01277946856 -->
-            <div class="surface-card surface-card-interactive p-5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 border hairline-border flex items-center justify-center shrink-0">
-                  <i data-lucide="phone-call" class="w-5 h-5" stroke-width="1.5"></i>
+            <div class="studio-card p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
+                  <i data-lucide="phone-call" class="w-4 h-4" stroke-width="1.5"></i>
                 </div>
                 <div>
                   <p class="text-xs text-sub" data-i18n="contact.primaryLine"></p>
                   <a href="tel:+201277946856" class="font-metric font-bold text-lg text-main ltr-inline hover:underline">01277946856</a>
                 </div>
               </div>
-              <a
-                href="https://wa.me/201277946856"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="icon-btn px-3 py-2 text-xs font-semibold gap-1.5"
-                aria-label="WhatsApp 01277946856"
-              >
-                <i data-lucide="message-circle" class="w-4 h-4" stroke-width="1.5"></i>
-                <span data-i18n="contact.floatingWa"></span>
-              </a>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="copy-phone-btn icon-btn w-9 h-9" data-copy="01277946856" aria-label="Copy 01277946856">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                </button>
+                <a
+                  href="https://wa.me/201277946856"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-btn px-3 h-9 text-xs font-semibold gap-1.5"
+                  aria-label="WhatsApp 01277946856"
+                >
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                  <span data-i18n="contact.floatingWa"></span>
+                </a>
+              </div>
             </div>
 
             <!-- Secondary Phone & WhatsApp: 01108425081 -->
-            <div class="surface-card surface-card-interactive p-5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <div class="w-11 h-11 border hairline-border flex items-center justify-center shrink-0">
-                  <i data-lucide="phone" class="w-5 h-5" stroke-width="1.5"></i>
+            <div class="studio-card p-5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-4 h-4" stroke-width="1.5"></i>
                 </div>
                 <div>
                   <p class="text-xs text-sub" data-i18n="contact.secondaryLine"></p>
                   <a href="tel:+201108425081" class="font-metric font-bold text-lg text-main ltr-inline hover:underline">01108425081</a>
                 </div>
               </div>
-              <a
-                href="https://wa.me/201108425081"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="icon-btn px-3 py-2 text-xs font-semibold gap-1.5"
-                aria-label="WhatsApp 01108425081"
-              >
-                <i data-lucide="message-circle" class="w-4 h-4" stroke-width="1.5"></i>
-                <span data-i18n="contact.floatingWa"></span>
-              </a>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="copy-phone-btn icon-btn w-9 h-9" data-copy="01108425081" aria-label="Copy 01108425081">
+                  <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                </button>
+                <a
+                  href="https://wa.me/201108425081"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-btn px-3 h-9 text-xs font-semibold gap-1.5"
+                  aria-label="WhatsApp 01108425081"
+                >
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                  <span data-i18n="contact.floatingWa"></span>
+                </a>
+              </div>
             </div>
 
             <!-- Email Card -->
-            <a id="contact-email-card" href="mailto:eyad.alqaqai@solar-epc.com" class="surface-card surface-card-interactive p-5 flex items-center gap-4 block">
-              <div class="w-11 h-11 border hairline-border flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-5 h-5" stroke-width="1.5"></i>
+            <a id="contact-email-card" href="mailto:eyad.alqaqai@solar-epc.com" class="studio-card p-5 flex items-center gap-3.5 block">
+              <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-4 h-4" stroke-width="1.5"></i>
               </div>
               <div class="min-w-0">
                 <p class="text-xs text-sub" data-i18n="contact.emailLabel"></p>
@@ -572,9 +618,9 @@
             </a>
 
             <!-- Location Card -->
-            <div class="surface-card p-5 flex items-center gap-4">
-              <div class="w-11 h-11 border hairline-border flex items-center justify-center shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5" stroke-width="1.5"></i>
+            <div class="surface-card p-5 flex items-center gap-3.5">
+              <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4" stroke-width="1.5"></i>
               </div>
               <div>
                 <p class="text-xs text-sub" data-i18n="contact.locationLabel"></p>
@@ -582,13 +628,13 @@
               </div>
             </div>
 
-            <!-- Social Links (LinkedIn & GitHub) -->
+            <!-- Social Links -->
             <div class="grid grid-cols-2 gap-4 pt-1">
-              <a id="social-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
+              <a id="social-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="studio-card p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
                 <i data-lucide="linkedin" class="w-4 h-4" stroke-width="1.5"></i>
                 <span class="font-metric">LinkedIn</span>
               </a>
-              <a id="social-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
+              <a id="social-github" href="https://github.com/bareeqsolar/eyad-alqaqai" target="_blank" rel="noopener noreferrer" class="studio-card p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
                 <i data-lucide="github" class="w-4 h-4" stroke-width="1.5"></i>
                 <span class="font-metric">GitHub</span>
               </a>
@@ -600,13 +646,13 @@
   </main>
 
   <!-- ======================================================================
-       ARCHITECTURAL FOOTER
+       ARCHITECTURAL FOOTER (GENEROUS BOTTOM CLEARANCE FOR FLOATING WA)
        ====================================================================== -->
-  <footer class="border-t hairline-border surface-obsidian py-12">
+  <footer class="border-t hairline-border surface-obsidian pt-12 pb-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b hairline-border">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 border hairline-border flex items-center justify-center font-metric font-bold text-sm">EQ</div>
+          <div class="w-9 h-9 border hairline-border flex items-center justify-center font-metric font-bold text-xs">EQ</div>
           <div>
             <p id="footer-brand-name" class="font-display font-bold text-base text-main"></p>
             <p class="text-xs text-sub" data-i18n="footer.tagline"></p>
@@ -637,47 +683,47 @@
   </footer>
 
   <!-- ======================================================================
-       ARCHITECTURAL PROJECT DETAIL MODAL
+       ARCHITECTURAL PROJECT DOSSIER MODAL (PINNED HEADER + FOOTER)
        ====================================================================== -->
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-panel p-6 sm:p-8">
-      <div class="flex items-start justify-between gap-4 pb-5 border-b hairline-border">
+    <div class="modal-panel">
+      <div class="modal-header flex items-start justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2.5 mb-2">
+          <div class="flex items-center gap-2.5 mb-1.5">
             <span id="modal-code" class="font-metric text-xs px-2 py-0.5 border hairline-border text-sub"></span>
             <span id="modal-category" class="text-xs text-sub"></span>
           </div>
-          <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-main"></h3>
+          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-main"></h3>
         </div>
-        <button id="modal-close-btn" type="button" class="icon-btn w-10 h-10 shrink-0" aria-label="Close Modal">
-          <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
+        <button id="modal-close-btn" type="button" class="icon-btn w-9 h-9 shrink-0" aria-label="Close Modal">
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
         </button>
       </div>
 
-      <div id="modal-body" class="py-6 space-y-6"></div>
+      <div id="modal-body" class="modal-body-scroll space-y-5"></div>
 
-      <div class="pt-5 border-t hairline-border flex flex-col sm:flex-row items-center justify-between gap-3">
-        <button id="modal-request-btn" type="button" class="btn-primary w-full sm:w-auto px-6 py-3 text-sm"></button>
-        <button id="modal-dismiss-btn" type="button" class="btn-outline w-full sm:w-auto px-6 py-3 text-sm"></button>
+      <div class="modal-footer flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button id="modal-request-btn" type="button" class="btn-primary w-full sm:w-auto px-6 py-2.5 text-sm"></button>
+        <button id="modal-dismiss-btn" type="button" class="btn-outline w-full sm:w-auto px-6 py-2.5 text-sm"></button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================
-       MONOCHROME FLOATING WHATSAPP BUTTON
+       COMPACT MONOCHROME FLOATING WHATSAPP PILL
        ====================================================================== -->
   <a
     href="https://wa.me/201277946856"
     target="_blank"
     rel="noopener noreferrer"
-    class="floating-wa text-xs sm:text-sm font-semibold"
+    class="floating-wa text-xs font-semibold"
     aria-label="Chat on WhatsApp 01277946856"
   >
-    <i data-lucide="message-circle" class="w-4 h-4" stroke-width="1.5"></i>
-    <span data-i18n="contact.floatingWa"></span>
+    <i data-lucide="message-circle" class="w-5 h-5 shrink-0" stroke-width="1.6"></i>
+    <span class="floating-wa-label" data-i18n="contact.floatingWa"></span>
   </a>
 
-  <!-- Lucide Icons + Portfolio Data + Application Engine -->
+  <!-- Lucide Icons + Portfolio Data + Studio Application Engine -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="./js/data.js"></script>
   <script src="./js/app.js"></script>

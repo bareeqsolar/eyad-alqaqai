@@ -514,7 +514,7 @@
     $('#modal-body').innerHTML = `
       <!-- Wide Dossier Header Photo -->
       <div class="relative aspect-[16/7] w-full overflow-hidden border hairline-border rounded-[3px] bg-[var(--bg-obsidian)]">
-        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover grayscale contrast-110" />
+        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover contrast-105 saturate-110" />
       </div>
 
       <!-- 6-Metric Brand-Tinted Engineering Spec Grid -->

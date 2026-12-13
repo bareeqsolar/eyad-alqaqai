@@ -1,17 +1,17 @@
 /**
  * ============================================================================
- * EYAD AL-QA'QA'I — STUDIO PORTFOLIO ENGINE (v2, Vanilla ES6+)
+ * EYAD AL-QA'QA'I — BAREEQ FLAGSHIP PORTFOLIO ENGINE (v3, Vanilla ES6+)
  * ============================================================================
  * Features:
- * - Dual Theme Engine (Dark / Light) with localStorage persistence
+ * - Dual Theme Engine (Dark Obsidian Forest & Gold / Light Sunlit Alabaster & Forest)
  * - Full Bilingual Engine (Arabic RTL / English LTR) with Smart Pre-Fill Sync
- * - Top Scroll Progress Bar + Navbar ScrollSpy
+ * - Top Gradient Scroll Progress Bar + Navbar ScrollSpy
  * - Delegated Cursor Spotlight Tracking on .studio-card elements
  * - 1-Click Phone Number Copy with visual feedback
- * - Animated KPI Counters + Fail-Safe Scroll Reveal
+ * - Animated KPI Counters with Bareeq Icons & Gradient Values
  * - Single-Row Filterable 6-Domain Solar Skills Matrix
  * - Editorial Photography Projects Gallery + Pinned-Footer Dossier Modal
- * - Interactive Solar Quick Estimator + Live Dynamic SVG Single-Line Diagram
+ * - Interactive Solar Quick Estimator + Animated Energy-Flow Live SLD SVG
  * - RFQ Form -> Formatted WhatsApp Engineering Brief (01277946856)
  * ============================================================================
  */
@@ -63,7 +63,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 1. THEME ENGINE (DARK / LIGHT)
+  // 1. THEME ENGINE (DARK OBSIDIAN / LIGHT ALABASTER)
   // --------------------------------------------------------------------------
   function applyTheme(theme) {
     state.theme = theme === 'light' ? 'light' : 'dark';
@@ -167,8 +167,8 @@
     const copy = currentCopy();
     container.innerHTML = copy.hero.badges
       .map(
-        (badge) => `
-        <span class="px-2.5 py-1 text-[11px] border hairline-border surface-card text-sub font-medium">
+        (badge, idx) => `
+        <span class="px-2.5 py-1 text-[11px] font-medium ${idx % 2 === 0 ? 'badge-emerald' : 'badge-gold'}">
           ${badge}
         </span>`
       )
@@ -181,9 +181,9 @@
     const sequence = DATA.marqueeItems
       .map(
         (item) => `
-        <span class="inline-flex items-center gap-6 px-6 font-metric text-xs tracking-[0.22em] text-dim uppercase">
+        <span class="inline-flex items-center gap-6 px-6 font-metric text-xs font-medium tracking-[0.22em] text-sub uppercase">
           <span>${item}</span>
-          <span class="w-1 h-1 bg-[var(--border-strong)]"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-[var(--brand-gold)] opacity-80"></span>
         </span>`
       )
       .join('');
@@ -191,7 +191,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 4. IMPACT KPI STRIP & ANIMATED COUNTERS
+  // 4. IMPACT KPI STRIP WITH BAREEQ ICONS & GRADIENT COUNTERS
   // --------------------------------------------------------------------------
   function renderKPIs() {
     const container = $('#kpi-strip');
@@ -202,10 +202,16 @@
         const displayVal = state.kpiAnimated
           ? formatKpiValue(kpi.value, kpi.decimals) + kpi.suffix
           : '0' + kpi.suffix;
+        const badgeClass = kpi.accent === 'gold' ? 'badge-gold' : 'badge-emerald';
         return `
-          <div class="p-4 sm:p-5 flex flex-col justify-between gap-1.5">
-            <div class="font-metric font-bold text-2xl sm:text-3xl text-main ltr-inline" data-kpi-id="${kpi.id}">
-              ${displayVal}
+          <div class="p-4 sm:p-5 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-metric font-bold text-2xl sm:text-3xl text-brand-gradient ltr-inline" data-kpi-id="${kpi.id}">
+                ${displayVal}
+              </div>
+              <div class="w-7 h-7 ${badgeClass} flex items-center justify-center shrink-0">
+                <i data-lucide="${kpi.icon}" class="w-3.5 h-3.5" stroke-width="1.8"></i>
+              </div>
             </div>
             <div>
               <p class="text-xs sm:text-sm font-semibold text-main">${kpi.label[state.lang]}</p>
@@ -249,12 +255,24 @@
   }
 
   // --------------------------------------------------------------------------
-  // 5. ABOUT SECTION
+  // 5. ABOUT SECTION (STANDARDS STRIP + BRAND PILLARS)
   // --------------------------------------------------------------------------
   function renderAbout() {
     const copy = currentCopy();
     const paraContainer = $('#about-paragraphs');
     const pillarContainer = $('#about-pillars');
+    const standardsContainer = $('#about-standards');
+
+    if (standardsContainer && Array.isArray(copy.about.standards)) {
+      standardsContainer.innerHTML = copy.about.standards
+        .map(
+          (std, idx) => `
+          <span class="px-2.5 py-1 text-[11px] font-metric font-semibold ltr-inline ${
+            idx % 2 === 0 ? 'badge-emerald' : 'badge-gold'
+          }">${std}</span>`
+        )
+        .join('');
+    }
 
     if (paraContainer) {
       paraContainer.innerHTML = copy.about.paragraphs
@@ -265,9 +283,9 @@
     if (pillarContainer) {
       pillarContainer.innerHTML = copy.about.pillars
         .map(
-          (item) => `
+          (item, idx) => `
           <div class="studio-card p-5 space-y-2">
-            <span class="font-metric text-xs text-dim">${item.code}</span>
+            <span class="font-metric text-xs font-bold ${idx % 2 === 0 ? 'text-brand-gold' : 'text-brand-emerald'}">${item.code}</span>
             <h3 class="font-display font-bold text-base text-main">${item.title}</h3>
             <p class="text-xs sm:text-sm text-sub leading-relaxed">${item.desc}</p>
           </div>`
@@ -289,7 +307,7 @@
       { id: 'all', label: copy.skills.allTab },
       ...copy.skills.domains.map((d) => ({
         id: d.id,
-        label: `<span class="font-metric opacity-60 me-1">${d.code}</span>${d.shortTitle}`,
+        label: `<span class="font-metric opacity-70 me-1">${d.code}</span>${d.shortTitle}`,
       })),
     ];
 
@@ -321,15 +339,16 @@
         : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
 
     gridEl.innerHTML = visibleDomains
-      .map(
-        (d) => `
+      .map((d, idx) => {
+        const iconBadge = idx % 2 === 0 ? 'badge-gold' : 'badge-emerald';
+        return `
         <article class="studio-card p-6 flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <div class="w-10 h-10 border hairline-border surface-canvas flex items-center justify-center">
-                <i data-lucide="${d.icon}" class="w-5 h-5 text-main" stroke-width="1.5"></i>
+              <div class="w-10 h-10 ${iconBadge} flex items-center justify-center">
+                <i data-lucide="${d.icon}" class="w-5 h-5" stroke-width="1.6"></i>
               </div>
-              <span class="font-metric text-xs text-dim">${d.code}</span>
+              <span class="font-metric text-xs font-bold text-brand-gold">${d.code}</span>
             </div>
 
             <div>
@@ -342,7 +361,7 @@
                 .map(
                   (item) => `
                 <li class="flex items-start gap-2.5 text-xs sm:text-sm text-sub leading-relaxed">
-                  <span class="mt-2 w-1.5 h-1.5 bg-[var(--text-primary)] shrink-0"></span>
+                  <span class="mt-2 w-1.5 h-1.5 bg-[var(--brand-emerald)] shrink-0"></span>
                   <span>${item}</span>
                 </li>`
                 )
@@ -353,8 +372,8 @@
           <div class="flex flex-wrap gap-1.5 pt-4 border-t hairline-border">
             ${d.tags.map((tag) => `<span class="tech-tag font-metric ltr-inline">${tag}</span>`).join('')}
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join('');
 
     $$('[data-skill-tab]').forEach((btn) => {
@@ -402,10 +421,10 @@
           data-open-project="${p.id}"
           tabindex="0"
           role="button"
-          class="studio-card flex flex-col justify-between cursor-pointer group focus:outline-none focus:border-[var(--text-primary)]"
+          class="studio-card flex flex-col justify-between cursor-pointer group focus:outline-none focus:border-[var(--brand-gold)]"
         >
           <div>
-            <!-- Editorial Monochrome Project Photograph -->
+            <!-- Editorial Project Photograph -->
             <div class="project-photo-wrap">
               <img
                 src="${p.image}"
@@ -413,19 +432,22 @@
                 class="project-photo"
                 loading="lazy"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 pointer-events-none"></div>
-              <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-metric text-white">
-                <span class="px-2 py-0.5 bg-black/75 border border-white/25">${p.code}</span>
-                <span class="px-2 py-0.5 bg-black/75 border border-white/25 ltr-inline">${p.capacity}</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#040806]/85 via-transparent to-[#040806]/40 pointer-events-none"></div>
+              <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-metric">
+                <span class="px-2 py-0.5 bg-[#040806]/85 border border-[#22C55E]/50 text-[#4ADE80] font-semibold">${p.code}</span>
+                <span class="px-2 py-0.5 bg-[#040806]/85 border border-[#FACC15]/55 text-[#FDE047] font-bold ltr-inline">${p.capacity}</span>
               </div>
-              <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-white/90 font-medium">
-                <span>${p.categoryLabel}</span>
+              <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+                  <span>${p.categoryLabel}</span>
+                </span>
               </div>
             </div>
 
             <!-- Card Body -->
-            <div class="p-5 sm:p-6 space-y-3">
-              <h3 class="font-display font-bold text-lg sm:text-xl text-main leading-snug group-hover:underline decoration-1 underline-offset-4">
+            <div class="p-5 sm:p-6 space-y-2.5">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-main leading-snug group-hover:text-[var(--brand-gold)] transition-colors">
                 ${p.title}
               </h3>
               <p class="text-xs sm:text-sm text-sub leading-relaxed">${p.summary}</p>
@@ -437,17 +459,17 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <p class="text-[11px] text-dim">${copy.projects.modal.capacity}</p>
-                <p class="font-metric font-bold text-sm text-main ltr-inline mt-0.5">${p.capacity}</p>
+                <p class="font-metric font-bold text-sm text-brand-gold ltr-inline mt-0.5">${p.capacity}</p>
               </div>
               <div>
                 <p class="text-[11px] text-dim">${copy.projects.modal.annualYield}</p>
-                <p class="text-xs font-semibold text-main ltr-inline mt-0.5">${p.annualYield}</p>
+                <p class="text-xs font-semibold text-brand-emerald ltr-inline mt-0.5">${p.annualYield}</p>
               </div>
             </div>
 
-            <div class="pt-3 border-t hairline-border flex items-center justify-between text-xs font-semibold text-main">
+            <div class="pt-3 border-t hairline-border flex items-center justify-between text-xs font-semibold text-main group-hover:text-[var(--brand-gold)] transition-colors">
               <span>${copy.projects.viewDetails}</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke-width="1.5"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke-width="1.8"></i>
             </div>
           </div>
         </article>`
@@ -490,28 +512,28 @@
     $('#modal-dismiss-btn').textContent = m.close;
 
     $('#modal-body').innerHTML = `
-      <!-- Wide Monochrome Dossier Header Photo -->
-      <div class="relative aspect-[16/7] w-full overflow-hidden border hairline-border bg-[var(--bg-obsidian)]">
+      <!-- Wide Dossier Header Photo -->
+      <div class="relative aspect-[16/7] w-full overflow-hidden border hairline-border rounded-[3px] bg-[var(--bg-obsidian)]">
         <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover grayscale contrast-110" />
       </div>
 
-      <!-- 6-Metric Engineering Spec Grid -->
+      <!-- 6-Metric Brand-Tinted Engineering Spec Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <div class="surface-card p-3.5">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.capacity}</p>
-          <p class="font-metric font-bold text-sm text-main ltr-inline">${project.capacity}</p>
+        <div class="badge-gold p-3.5">
+          <p class="text-[11px] uppercase tracking-wider opacity-80 mb-1">${m.capacity}</p>
+          <p class="font-metric font-bold text-sm ltr-inline">${project.capacity}</p>
         </div>
         <div class="surface-card p-3.5">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.location}</p>
           <p class="text-xs sm:text-sm font-semibold text-main">${project.location}</p>
         </div>
-        <div class="surface-card p-3.5">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.annualYield}</p>
-          <p class="text-xs sm:text-sm font-semibold text-main ltr-inline">${project.annualYield}</p>
+        <div class="badge-emerald p-3.5">
+          <p class="text-[11px] uppercase tracking-wider opacity-80 mb-1">${m.annualYield}</p>
+          <p class="text-xs sm:text-sm font-semibold ltr-inline">${project.annualYield}</p>
         </div>
         <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-1">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.savings}</p>
-          <p class="text-xs sm:text-sm font-semibold text-main">${project.savings}</p>
+          <p class="text-xs sm:text-sm font-semibold text-brand-emerald">${project.savings}</p>
         </div>
         <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-2">
           <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.modules}</p>
@@ -523,14 +545,14 @@
         </div>
       </div>
 
-      <!-- Challenge & Executed Solution Side-by-Side -->
+      <!-- Challenge (Gold Border) & Executed Solution (Emerald Border) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="surface-card p-4 sm:p-5">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-main mb-2">${m.challenge}</h4>
+        <div class="surface-card p-4 sm:p-5 border-s-2 border-[var(--brand-gold)]">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-gold mb-2">${m.challenge}</h4>
           <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.challenge}</p>
         </div>
-        <div class="surface-card p-4 sm:p-5">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-main mb-2">${m.solution}</h4>
+        <div class="surface-card p-4 sm:p-5 border-s-2 border-[var(--brand-emerald)]">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-2">${m.solution}</h4>
           <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.solution}</p>
         </div>
       </div>
@@ -557,7 +579,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 8. INTERACTIVE SOLAR QUICK ESTIMATOR + LIVE SVG SLD VISUALIZER
+  // 8. INTERACTIVE SOLAR QUICK ESTIMATOR + ANIMATED ENERGY-FLOW SLD
   // --------------------------------------------------------------------------
   function renderEstimatorUI() {
     const copy = currentCopy();
@@ -614,38 +636,38 @@
 
     container.innerHTML = `
       <svg viewBox="0 0 640 94" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Solar System Single-Line Flow">
-        <!-- Connecting Bus Lines -->
-        <line x1="138" y1="47" x2="176" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
-        <line x1="300" y1="47" x2="338" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
-        <line x1="462" y1="47" x2="500" y2="47" stroke="var(--svg-stroke)" stroke-width="1.2" />
+        <!-- Animated BAREEQ Energy-Flow Bus Lines -->
+        <line x1="138" y1="47" x2="176" y2="47" stroke="var(--svg-gold)" stroke-width="1.6" class="energy-flow-line" />
+        <line x1="300" y1="47" x2="338" y2="47" stroke="var(--svg-lime)" stroke-width="1.6" class="energy-flow-line" />
+        <line x1="462" y1="47" x2="500" y2="47" stroke="var(--svg-emerald)" stroke-width="1.6" class="energy-flow-line" />
 
         <!-- Arrows -->
-        <polygon points="176,47 170,43.5 170,50.5" fill="var(--svg-stroke)" />
-        <polygon points="338,47 332,43.5 332,50.5" fill="var(--svg-stroke)" />
-        <polygon points="500,47 494,43.5 494,50.5" fill="var(--svg-stroke)" />
+        <polygon points="176,47 169,43 169,51" fill="var(--svg-gold)" />
+        <polygon points="338,47 331,43 331,51" fill="var(--svg-lime)" />
+        <polygon points="500,47 493,43 493,51" fill="var(--svg-emerald)" />
 
-        <!-- Node 1: PV ARRAY -->
-        <rect x="4" y="10" width="134" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke)" stroke-width="1" />
-        <text x="71" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">PV ARRAY (DC)</text>
-        <text x="71" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">${pvLine1}</text>
+        <!-- Node 1: PV ARRAY (SOLAR GOLD) -->
+        <rect x="4" y="10" width="134" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-gold)" stroke-width="1.25" />
+        <text x="71" y="28" text-anchor="middle" fill="var(--svg-gold)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">PV ARRAY (DC)</text>
+        <text x="71" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">${pvLine1}</text>
         <text x="71" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${pvLine2}</text>
 
-        <!-- Node 2: DC PROTECTION -->
-        <rect x="176" y="10" width="124" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke-muted)" stroke-width="1" />
-        <text x="238" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">DC PROTECTION</text>
-        <text x="238" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${dcLine1}</text>
+        <!-- Node 2: DC PROTECTION (ENERGY LIME) -->
+        <rect x="176" y="10" width="124" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-lime)" stroke-width="1.15" />
+        <text x="238" y="28" text-anchor="middle" fill="var(--svg-lime)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">DC PROTECTION</text>
+        <text x="238" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${dcLine1}</text>
         <text x="238" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${dcLine2}</text>
 
-        <!-- Node 3: INVERTER / VFD -->
-        <rect x="338" y="10" width="124" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke)" stroke-width="1" />
-        <text x="400" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">CONVERSION</text>
-        <text x="400" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${invLine1}</text>
+        <!-- Node 3: INVERTER / VFD (BAREEQ EMERALD) -->
+        <rect x="338" y="10" width="124" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-emerald)" stroke-width="1.25" />
+        <text x="400" y="28" text-anchor="middle" fill="var(--svg-emerald)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CONVERSION</text>
+        <text x="400" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${invLine1}</text>
         <text x="400" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${invLine2}</text>
 
-        <!-- Node 4: GRID / PUMP LOAD -->
-        <rect x="500" y="10" width="136" height="74" rx="2" fill="var(--svg-fill-node)" stroke="var(--svg-stroke-muted)" stroke-width="1" />
-        <text x="568" y="29" text-anchor="middle" fill="var(--text-muted)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">OUTPUT / LOAD</text>
-        <text x="568" y="51" text-anchor="middle" fill="var(--svg-stroke)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${loadLine1}</text>
+        <!-- Node 4: OUTPUT / LOAD (EMERALD) -->
+        <rect x="500" y="10" width="136" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-emerald)" stroke-width="1.15" />
+        <text x="568" y="28" text-anchor="middle" fill="var(--svg-emerald)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">OUTPUT / LOAD</text>
+        <text x="568" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${loadLine1}</text>
         <text x="568" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${loadLine2}</text>
       </svg>
     `;
@@ -655,6 +677,15 @@
     const { mode, value, panelWatt } = state.estimator;
     const isAr = state.lang === 'ar';
 
+    // Paint dynamic Gold -> Emerald slider fill track
+    const slider = $('#est-range-slider');
+    if (slider) {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+      slider.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
+    }
+
     let targetDcKw = 0;
     let panelCount = 0;
     let actualDcKwp = 0;
@@ -662,6 +693,8 @@
     let inverterLabelEn = '';
     let dailyOutputAr = '';
     let dailyOutputEn = '';
+    let annualImpact = '';
+    let co2Saved = '';
     let noteAr = '';
     let noteEn = '';
     let strings = 1;
@@ -672,6 +705,8 @@
       panelCount = Math.max(8, Math.ceil((targetDcKw * 1000) / panelWatt));
       actualDcKwp = (panelCount * panelWatt) / 1000;
       const dailyKwh = Math.round(actualDcKwp * 5.0);
+      const annualMwh = (actualDcKwp * 1650) / 1000;
+      const co2Tons = (annualMwh * 0.55).toFixed(1);
       strings = Math.max(1, Math.round(panelCount / 16));
       perString = Math.round(panelCount / strings);
 
@@ -679,6 +714,8 @@
       inverterLabelEn = `${value} kW (3-Phase On-Grid)`;
       dailyOutputAr = `<span class="ltr-inline">~${dailyKwh.toLocaleString('en-US')} kWh</span> / يوم`;
       dailyOutputEn = `~${dailyKwh.toLocaleString('en-US')} kWh / day`;
+      annualImpact = `~${annualMwh.toFixed(1)} MWh / yr`;
+      co2Saved = `~${co2Tons} t CO₂ / yr`;
       noteAr = `توزيع مقترح: <span class="ltr-inline">${strings} × ${perString}</span> لوح (<span class="ltr-inline">${panelWatt}W</span>) للعمل داخل نافذة جهد MPPT المثالية.`;
       noteEn = `Suggested array: ${strings} string(s) × ${perString} modules (${panelWatt}W) targeting optimal MPPT DC voltage window.`;
 
@@ -700,6 +737,9 @@
 
       const vfdSizes = [4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132];
       const vfdKw = vfdSizes.find((s) => s >= motorKw * 1.08) || Math.ceil(motorKw * 1.15);
+      // Approx diesel saved: ~0.26 L/kWh * motorKw * 8 hrs * 280 days
+      const dieselSaved = Math.round(motorKw * 0.26 * 8 * 280);
+      const co2Tons = ((dieselSaved * 2.68) / 1000).toFixed(1);
       strings = Math.max(1, Math.round(panelCount / 16));
       perString = Math.round(panelCount / strings);
 
@@ -707,6 +747,10 @@
       inverterLabelEn = `${vfdKw} kW Solar Pumping VFD (380V)`;
       dailyOutputAr = `<span class="ltr-inline">8–9 Hrs</span> ري يومياً`;
       dailyOutputEn = `8 – 9 Hrs / Day`;
+      annualImpact = isAr
+        ? `~${dieselSaved.toLocaleString('en-US')} L سولار/سنة`
+        : `~${dieselSaved.toLocaleString('en-US')} L Diesel/yr`;
+      co2Saved = `~${co2Tons} t CO₂ / yr`;
       noteAr = `طلمبة <span class="ltr-inline">${value} HP</span> (<span class="ltr-inline">${motorKw.toFixed(1)} kW</span>): يُوصى بـ <span class="ltr-inline">${strings} × ${perString}</span> لوح لضمان استقرار جهد الـ DC.`;
       noteEn = `${value} HP Pump (${motorKw.toFixed(1)} kW): ${strings} string(s) × ${perString} modules recommended for stable 380V VFD DC bus.`;
 
@@ -726,6 +770,8 @@
     $('#res-panel-count').textContent = `${panelCount} × ${panelWatt}W`;
     $('#res-inverter-class').innerHTML = isAr ? inverterLabelAr : inverterLabelEn;
     $('#res-daily-output').innerHTML = isAr ? dailyOutputAr : dailyOutputEn;
+    $('#res-annual-impact').textContent = annualImpact;
+    $('#res-co2-saved').textContent = co2Saved;
     $('#res-engineering-note').innerHTML = isAr ? noteAr : noteEn;
 
     const cleanInvAr = inverterLabelAr.replace(/<[^>]+>/g, '');
@@ -784,7 +830,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 9. PROCESS TIMELINE (01 — 05)
+  // 9. PROCESS TIMELINE (01 — 05 BAREEQ SPECTRUM PROGRESSION)
   // --------------------------------------------------------------------------
   function renderProcess() {
     const copy = currentCopy();
@@ -792,19 +838,22 @@
     if (!container) return;
 
     container.innerHTML = copy.process.steps
-      .map(
-        (step) => `
+      .map((step, idx) => {
+        const badgeClass = idx < 2 ? 'badge-gold' : 'badge-emerald';
+        const dotColor =
+          idx < 2 ? 'var(--brand-gold)' : idx === 2 ? 'var(--brand-lime)' : 'var(--brand-emerald)';
+        return `
         <div class="studio-card p-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between border-b hairline-border pb-3">
-            <span class="w-8 h-8 border hairline-border surface-canvas flex items-center justify-center font-metric font-bold text-xs text-main">${step.num}</span>
-            <span class="w-1.5 h-1.5 bg-[var(--text-primary)]"></span>
+            <span class="w-8 h-8 ${badgeClass} flex items-center justify-center font-metric font-bold text-xs">${step.num}</span>
+            <span class="w-2 h-2 rounded-full" style="background-color: ${dotColor};"></span>
           </div>
           <div class="space-y-2 flex-1">
             <h3 class="font-display font-bold text-sm sm:text-base text-main leading-snug">${step.title}</h3>
             <p class="text-xs sm:text-sm text-sub leading-relaxed">${step.desc}</p>
           </div>
-        </div>`
-      )
+        </div>`;
+      })
       .join('');
   }
 
@@ -868,7 +917,6 @@
     const bar = $('#scroll-progress');
     if (bar) bar.style.width = `${progress}%`;
 
-    // ScrollSpy
     const sections = $$('main section[id]');
     let currentId = 'home';
     const triggerOffset = 140;
@@ -922,7 +970,7 @@
           await navigator.clipboard.writeText(text);
         }
         const origHtml = btn.innerHTML;
-        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5" stroke-width="1.8"></i>`;
+        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald" stroke-width="2"></i>`;
         refreshIcons();
         setTimeout(() => {
           btn.innerHTML = origHtml;
@@ -995,7 +1043,6 @@
       animateKPIs();
     }
 
-    // Immediate check on initial load
     revealVisibleNow();
   }
 
@@ -1064,7 +1111,6 @@
       $('#contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Clear auto-sync override if user manually edits notes
     const capField = $('#rfq-capacity');
     if (capField) {
       capField.addEventListener('input', () => {

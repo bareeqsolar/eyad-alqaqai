@@ -2,8 +2,8 @@
  * ============================================================================
  * PORTFOLIO_DATA — SINGLE SOURCE OF TRUTH (BILINGUAL: EN / AR)
  * ============================================================================
- * Edit this file to customize contact details, portrait path, KPIs, skills,
- * marquee brands, projects, and all Arabic/English copy in under 2 minutes.
+ * Powered by BAREEQ Solar Energy Solutions Brand Spectrum
+ * (Solar Gold #FACC15 → Energy Lime #A3E635 → Bareeq Emerald #22C55E / #15803D)
  *
  * PORTRAIT REPLACEMENT:
  *   Place your photo at: ./assets/images/eyad-profile.jpg
@@ -13,10 +13,12 @@
 
 window.PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
-  // GLOBAL PROFILE & CONTACT SETTINGS (Editable in one place)
+  // GLOBAL PROFILE & BRAND ASSETS (Editable in one place)
   // --------------------------------------------------------------------------
   profile: {
     imagePath: './assets/images/eyad-profile.jpg',
+    logoPath: './assets/images/bareeq-logo.png',
+    markPath: './assets/images/bareeq-mark.png',
     initials: 'EQ',
     primaryPhoneRaw: '01277946856',
     primaryPhoneDisplay: '+20 127 794 6856',
@@ -33,6 +35,7 @@ window.PORTFOLIO_DATA = {
   // ARCHITECTURAL MARQUEE TICKER (Tier-1 Brands, Software & Standards)
   // --------------------------------------------------------------------------
   marqueeItems: [
+    'BAREEQ SOLAR',
     'TRINA SOLAR',
     'CANADIAN SOLAR',
     'LONGI SOLAR',
@@ -55,6 +58,8 @@ window.PORTFOLIO_DATA = {
   kpis: [
     {
       id: 'capacity',
+      icon: 'zap',
+      accent: 'gold',
       value: 4.8,
       decimals: 1,
       suffix: ' MWp',
@@ -63,6 +68,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'stations',
+      icon: 'building-2',
+      accent: 'emerald',
       value: 65,
       decimals: 0,
       suffix: '+',
@@ -71,6 +78,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'pr',
+      icon: 'gauge',
+      accent: 'gold',
       value: 84.5,
       decimals: 1,
       suffix: '%',
@@ -79,6 +88,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'co2',
+      icon: 'leaf',
+      accent: 'emerald',
       value: 5400,
       decimals: 0,
       suffix: ' t/yr',
@@ -92,13 +103,14 @@ window.PORTFOLIO_DATA = {
   // --------------------------------------------------------------------------
   en: {
     meta: {
-      title: "Eyad Al-Qa'qa'i — Solar Energy & PV Systems Specialist",
+      title: "Eyad Al-Qa'qa'i — Solar Energy & PV Systems Specialist | BAREEQ",
       description:
-        "Architectural portfolio of Eyad Al-Qa'qa'i, Solar Energy & PV Systems Specialist delivering PVsyst engineering, Tier-1 procurement, and turnkey EPC solar stations.",
+        "Executive portfolio of Eyad Al-Qa'qa'i — Solar Energy & PV Systems Specialist at BAREEQ Solar Energy Solutions delivering PVsyst engineering, Tier-1 procurement, and turnkey EPC solar plants.",
     },
     brand: {
       name: "Eyad Al-Qa'qa'i",
       role: 'Solar Energy & PV Systems Specialist',
+      affiliation: 'BAREEQ Solar Energy Solutions',
       shortMark: 'EQ',
     },
     nav: {
@@ -113,7 +125,7 @@ window.PORTFOLIO_DATA = {
     },
     hero: {
       status: 'Available for Solar EPC & Engineering Consultations',
-      eyebrow: 'SOLAR ENGINEERING & TURNKEY EPC',
+      eyebrow: 'BAREEQ SOLAR ENERGY SOLUTIONS · TURNKEY EPC',
       name: "Eyad Al-Qa'qa'i",
       subtitle:
         'Designing, simulating, and commissioning high-yield photovoltaic power plants—from bankable PVsyst modeling and IEC-compliant protection engineering to turnkey commercial, industrial, and agricultural solar pumping execution.',
@@ -125,12 +137,14 @@ window.PORTFOLIO_DATA = {
       copySuccess: 'Copied',
     },
     about: {
-      sectionIndex: '01 / PROFILE',
+      sectionIndex: '01 / PROFILE & BRAND',
       title: 'Engineering Precision Meets Commercial EPC Discipline.',
       lead:
         'Bridging the critical gap between field-proven electrical engineering and disciplined turnkey project delivery for industrial, commercial, and agricultural clients.',
       manifestoQuote:
         '"A photovoltaic power plant is not a commodity purchase—it is a 25-year electrical infrastructure asset engineered to yield every guaranteed kilowatt-hour."',
+      standards: ['IEC 62446', 'IEC 60364', 'PVsyst Bankable', 'Tier-1 EPC', 'NREA Compliant'],
+      plaqueCaption: 'OFFICIAL ENGINEERING PARTNER',
       paragraphs: [
         'Every photovoltaic station starts with bankable irradiance and 3D shading analysis in PVsyst, precise string voltage window optimization, and strict adherence to IEC 62446 and IEC 60364 protection standards—ensuring zero thermal bottlenecks, minimal voltage drop, and verified Performance Ratios.',
         'Beyond technical design, I govern the full commercial EPC lifecycle: Tier-1 module and inverter specification, transparent BOQ engineering, ROI & payback modeling, milestone-based contract execution, and structured commissioning with Megger insulation, earth resistance, and thermal imaging sign-off.',
@@ -401,6 +415,8 @@ window.PORTFOLIO_DATA = {
         panelCount: 'Approx. Tier-1 Panels',
         inverterClass: 'Recommended Inverter / VFD',
         dailyOutput: 'Estimated Daily Yield',
+        annualImpact: 'Annual Output / Impact',
+        co2Saved: 'Est. CO₂ Displaced',
         stringsNote: 'String Architecture & Voltage Window',
       },
       ctaForm: 'Pre-Fill Quote Form',
@@ -478,24 +494,25 @@ window.PORTFOLIO_DATA = {
       floatingWa: 'WhatsApp',
     },
     footer: {
-      tagline: 'Architectural Solar Engineering & Turnkey Photovoltaic EPC.',
+      tagline: 'BAREEQ Solar Energy Solutions · Turnkey Photovoltaic EPC.',
       rights: 'All rights reserved.',
       backToTop: 'Back to Top',
     },
   },
 
   // --------------------------------------------------------------------------
-  // ARABIC CONTENT (RTL) — Audited for 100% clean Arabic/Latin spacing & bidi
+  // ARABIC CONTENT (RTL) — Audited for clean Arabic/Latin spacing & bidi
   // --------------------------------------------------------------------------
   ar: {
     meta: {
-      title: 'إياد القعقاعي — خبير ومهندس أنظمة ومحطات الطاقة الشمسية',
+      title: 'إياد القعقاعي — خبير ومهندس أنظمة ومحطات الطاقة الشمسية | بريق',
       description:
-        'الموقع الرسمي للمهندس إياد القعقاعي، خبير أنظمة ومحطات الطاقة الشمسية: تصميم ومحاكاة PVsyst، تنفيذ محطات On-Grid والري الزراعي والأنظمة الهجينة وفق معايير IEC.',
+        'الموقع الرسمي للمهندس إياد القعقاعي — بريق لحلول الطاقة الشمسية: تصميم ومحاكاة PVsyst، تنفيذ محطات On-Grid والري الزراعي والأنظمة الهجينة وفق معايير IEC.',
     },
     brand: {
       name: 'إياد القعقاعي',
       role: 'خبير ومهندس أنظمة ومحطات الطاقة الشمسية',
+      affiliation: 'بريق لحلول الطاقة الشمسية',
       shortMark: 'EQ',
     },
     nav: {
@@ -510,7 +527,7 @@ window.PORTFOLIO_DATA = {
     },
     hero: {
       status: 'متاح لتنفيذ مشاريع EPC والاستشارات الهندسية للطاقة الشمسية',
-      eyebrow: 'هندسة الطاقة الشمسية وتنفيذ المحطات المتكاملة',
+      eyebrow: 'بريق لحلول الطاقة الشمسية · هندسة وتنفيذ EPC',
       name: 'إياد القعقاعي',
       subtitle:
         'تصميم ومحاكاة وتنفيذ محطات الطاقة الشمسية عالية الكفاءة — بدءاً من دراسات الجدوى ومحاكاة PVsyst وهندسة الحماية وفق معايير IEC، وصولاً إلى التنفيذ المتكامل والتسليم النهائي للمحطات التجارية والصناعية ومحطات الري الزراعي.',
@@ -522,12 +539,14 @@ window.PORTFOLIO_DATA = {
       copySuccess: 'تم النسخ',
     },
     about: {
-      sectionIndex: '01 / الرؤية الهندسية',
+      sectionIndex: '01 / الرؤية الهندسية والهوية',
       title: 'دقة الهندسة الكهربائية وانضباط التنفيذ التجاري EPC.',
       lead:
         'الربط المتكامل بين الخبرة الميدانية الدقيقة في الهندسة الكهربائية والانضباط الاحترافي في إدارة وتنفيذ مشاريع الطاقة الشمسية للمنشآت الصناعية والتجارية والزراعية.',
       manifestoQuote:
         '«محطة الطاقة الشمسية ليست مجرد معدات تُركَّب؛ بل أصل بنية تحتية كهربائية يعمل بكفاءة هندسية مضمونة لمدة 25 عاماً.»',
+      standards: ['IEC 62446', 'IEC 60364', 'PVsyst Bankable', 'Tier-1 EPC', 'NREA Compliant'],
+      plaqueCaption: 'الهوية الهندسية المعتمدة',
       paragraphs: [
         'تبدأ كل محطة طاقة شمسية بدراسة دقيقة للإشعاع الشمسي والظلال ثلاثية الأبعاد عبر PVsyst، وضبط جهد السترينجات (Strings) بدقة داخل النطاق المثالي للإنفرتر، مع الالتزام الصارم بمواصفات الحماية والتأريض الدولية (IEC 62446 · IEC 60364) لضمان أعلى معامل أداء (PR) وأقل فقد في الجهد.',
         'إلى جانب التصميم الفني، أتولى إدارة دورة المشروع التجارية بالكامل: اختيار مكونات Tier-1 المعتمدة عالمياً، إعداد جداول الكميات (BOQ) الشفافة، حساب العائد على الاستثمار وفترة الاسترداد (ROI)، وتنفيذ الاختبارات النهائية الدقيقة (فحص العزل بالميجر، مقاومة التأريض، والتصوير الحراري) قبل التسليم.',
@@ -798,6 +817,8 @@ window.PORTFOLIO_DATA = {
         panelCount: 'عدد الألواح التقريبي',
         inverterClass: 'فئة الإنفرتر الموصى بها',
         dailyOutput: 'الإنتاج / التشغيل اليومي المتوقع',
+        annualImpact: 'الأثر السنوي المتوقع',
+        co2Saved: 'وفر الكربون السنوي',
         stringsNote: 'توزيع السترينجات ونافذة الجهد',
       },
       ctaForm: 'تعبئة نموذج العرض',
@@ -875,7 +896,7 @@ window.PORTFOLIO_DATA = {
       floatingWa: 'واتساب',
     },
     footer: {
-      tagline: 'هندسة الطاقة الشمسية وتنفيذ المحطات المتكاملة (EPC).',
+      tagline: 'بريق لحلول الطاقة الشمسية · هندسة وتنفيذ المحطات المتكاملة (EPC).',
       rights: 'جميع الحقوق محفوظة.',
       backToTop: 'العودة للأعلى',
     },

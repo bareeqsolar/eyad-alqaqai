@@ -1,94 +1,165 @@
 /* ==========================================================================
-   EYAD AL-QA'QA'I — ARCHITECTURAL MONOCHROME STUDIO PORTFOLIO (v2)
-   Design System: Swiss / Awwwards Pure Black & White
-   Supports: Dual Theme (Dark/Light) & Full Bilingual (RTL Arabic / LTR English)
+   EYAD AL-QA'QA'I — BAREEQ SOLAR ENERGY SOLUTIONS FLAGSHIP PORTFOLIO (v3)
+   Design System: Swiss Architectural Luxury + BAREEQ Solar Gold & Emerald Spectrum
+   Supports: Dark Mode (Obsidian Forest & Solar Gold) & Light Mode (Sunlit Alabaster & Deep Forest)
+   Full Bilingual Engine (RTL Arabic / LTR English)
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  --bg-canvas: #050505;
-  --bg-obsidian: #0A0A0C;
-  --bg-surface: #101013;
-  --bg-surface-elevated: #16161A;
-  --bg-nav: rgba(5, 5, 5, 0.86);
+  /* Tinted Obsidian Forest Neutrals */
+  --bg-canvas: #040806;
+  --bg-obsidian: #08110C;
+  --bg-surface: #0C1812;
+  --bg-surface-elevated: #12241A;
+  --bg-nav: rgba(4, 8, 6, 0.86);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #B4B4BC;
-  --text-muted: #8E8E98;
+  /* Typography */
+  --text-primary: #F6FAF7;
+  --text-secondary: #ADC0B4;
+  --text-muted: #7C9686;
 
-  --border-hairline: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.28);
-  --border-hover: rgba(255, 255, 255, 0.48);
+  /* BAREEQ Brand Spectrum */
+  --brand-gold: #FACC15;
+  --brand-gold-soft: #FDE047;
+  --brand-lime: #A3E635;
+  --brand-emerald: #22C55E;
+  --brand-forest: #15803D;
+  --brand-deep: #0B3B1E;
+  --brand-gradient: linear-gradient(135deg, #FDE047 0%, #A3E635 48%, #22C55E 100%);
+  --brand-gradient-h: linear-gradient(90deg, #FACC15 0%, #A3E635 50%, #22C55E 100%);
 
-  --btn-solid-bg: #FFFFFF;
-  --btn-solid-text: #050505;
-  --btn-outline-border: rgba(255, 255, 255, 0.26);
+  /* Architectural Borders & Interactive States */
+  --border-hairline: rgba(163, 230, 53, 0.13);
+  --border-strong: rgba(250, 204, 21, 0.34);
+  --border-hover: rgba(250, 204, 21, 0.56);
 
-  --grid-line: rgba(255, 255, 255, 0.035);
-  --atmosphere-glow: rgba(255, 255, 255, 0.065);
-  --spotlight-glow: rgba(255, 255, 255, 0.075);
-  --spotlight-border: rgba(255, 255, 255, 0.35);
+  /* Buttons */
+  --btn-solid-bg: linear-gradient(135deg, #FACC15 0%, #A3E635 100%);
+  --btn-solid-text: #04120A;
+  --btn-solid-border: #FACC15;
+  --btn-solid-shadow: 0 8px 26px rgba(250, 204, 21, 0.24);
+  --btn-outline-border: rgba(250, 204, 21, 0.32);
 
+  /* Badges */
+  --badge-gold-bg: rgba(250, 204, 21, 0.09);
+  --badge-gold-border: rgba(250, 204, 21, 0.30);
+  --badge-gold-text: #FDE047;
+  --badge-emerald-bg: rgba(34, 197, 94, 0.10);
+  --badge-emerald-border: rgba(34, 197, 94, 0.30);
+  --badge-emerald-text: #4ADE80;
+
+  /* Atmosphere, Grid & Elevation */
+  --atmosphere-gold: rgba(250, 204, 21, 0.11);
+  --atmosphere-emerald: rgba(34, 197, 94, 0.10);
+  --spotlight-glow: rgba(250, 204, 21, 0.08);
+  --grid-line: rgba(163, 230, 53, 0.036);
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
   --shadow-modal: 0 32px 96px rgba(0, 0, 0, 0.92);
-  --backdrop-modal: rgba(0, 0, 0, 0.88);
+  --backdrop-modal: rgba(3, 7, 5, 0.88);
 
+  /* Portrait Vignette */
   --portrait-vignette: radial-gradient(
-    ellipse 82% 84% at 50% 42%,
-    rgba(0, 0, 0, 0) 36%,
-    rgba(0, 0, 0, 0.38) 72%,
-    rgba(0, 0, 0, 0.78) 100%
+    ellipse 84% 86% at 50% 42%,
+    rgba(4, 8, 6, 0) 40%,
+    rgba(4, 8, 6, 0.34) 74%,
+    rgba(4, 8, 6, 0.72) 100%
   );
+  --portrait-rim: 0 18px 48px rgba(4, 18, 10, 0.55), 0 0 0 1px rgba(250, 204, 21, 0.34);
 
-  --slider-track: rgba(255, 255, 255, 0.16);
-  --slider-thumb: #FFFFFF;
-  --slider-thumb-ring: #050505;
+  /* Logo Plaque */
+  --plaque-bg: linear-gradient(145deg, #FAFBF9 0%, #EEF4F0 100%);
+  --plaque-border: rgba(250, 204, 21, 0.42);
+  --plaque-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
 
-  --svg-stroke: #FFFFFF;
-  --svg-stroke-muted: rgba(255, 255, 255, 0.32);
-  --svg-fill-node: #101013;
+  /* Slider */
+  --slider-track: rgba(163, 230, 53, 0.18);
+  --slider-thumb: #FACC15;
+  --slider-thumb-ring: #040806;
+
+  /* SVG Schematic */
+  --svg-gold: #FACC15;
+  --svg-lime: #A3E635;
+  --svg-emerald: #22C55E;
+  --svg-node-bg: #0C1812;
 }
 
 [data-theme="light"] {
-  --bg-canvas: #FFFFFF;
-  --bg-obsidian: #F8F8F9;
-  --bg-surface: #F3F3F5;
-  --bg-surface-elevated: #FFFFFF;
-  --bg-nav: rgba(255, 255, 255, 0.90);
+  /* Sunlit Alabaster & Forest Neutrals */
+  --bg-canvas: #FAFBF9;
+  --bg-obsidian: #F1F5F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F5F9F6;
+  --bg-nav: rgba(250, 251, 249, 0.90);
 
-  --text-primary: #09090B;
-  --text-secondary: #3F3F46;
-  --text-muted: #52525B;
+  /* High-Contrast Forest Typography */
+  --text-primary: #072113;
+  --text-secondary: #2F4D3C;
+  --text-muted: #4E6B5B;
 
-  --border-hairline: rgba(9, 9, 11, 0.10);
-  --border-strong: rgba(9, 9, 11, 0.26);
-  --border-hover: rgba(9, 9, 11, 0.55);
+  /* High-Contrast Light-Mode BAREEQ Brand Spectrum */
+  --brand-gold: #B87D00;
+  --brand-gold-soft: #EAB308;
+  --brand-lime: #65A30D;
+  --brand-emerald: #15803D;
+  --brand-forest: #0F3D1E;
+  --brand-deep: #072113;
+  --brand-gradient: linear-gradient(135deg, #0F3D1E 0%, #15803D 58%, #B87D00 100%);
+  --brand-gradient-h: linear-gradient(90deg, #EAB308 0%, #65A30D 50%, #15803D 100%);
 
-  --btn-solid-bg: #09090B;
+  /* Architectural Borders */
+  --border-hairline: rgba(15, 61, 30, 0.11);
+  --border-strong: rgba(21, 128, 61, 0.34);
+  --border-hover: rgba(21, 128, 61, 0.58);
+
+  /* Buttons */
+  --btn-solid-bg: linear-gradient(135deg, #0B3B1E 0%, #15803D 100%);
   --btn-solid-text: #FFFFFF;
-  --btn-outline-border: rgba(9, 9, 11, 0.28);
+  --btn-solid-border: #0F3D1E;
+  --btn-solid-shadow: 0 8px 24px rgba(11, 59, 30, 0.22);
+  --btn-outline-border: rgba(15, 61, 30, 0.28);
 
-  --grid-line: rgba(9, 9, 11, 0.036);
-  --atmosphere-glow: rgba(9, 9, 11, 0.045);
-  --spotlight-glow: rgba(9, 9, 11, 0.045);
-  --spotlight-border: rgba(9, 9, 11, 0.35);
+  /* Badges */
+  --badge-gold-bg: rgba(234, 179, 8, 0.12);
+  --badge-gold-border: rgba(184, 125, 0, 0.34);
+  --badge-gold-text: #855800;
+  --badge-emerald-bg: rgba(21, 128, 61, 0.09);
+  --badge-emerald-border: rgba(21, 128, 61, 0.28);
+  --badge-emerald-text: #14532D;
 
-  --shadow-modal: 0 32px 96px rgba(9, 9, 11, 0.22);
-  --backdrop-modal: rgba(9, 9, 11, 0.72);
+  /* Atmosphere, Grid & Elevation */
+  --atmosphere-gold: rgba(250, 204, 21, 0.16);
+  --atmosphere-emerald: rgba(22, 163, 74, 0.07);
+  --spotlight-glow: rgba(21, 128, 61, 0.06);
+  --grid-line: rgba(15, 61, 30, 0.04);
+  --card-shadow: 0 2px 8px rgba(7, 33, 19, 0.045), 0 12px 28px rgba(7, 33, 19, 0.035);
+  --shadow-modal: 0 32px 96px rgba(7, 33, 19, 0.22);
+  --backdrop-modal: rgba(7, 33, 19, 0.72);
 
+  /* Portrait Vignette */
   --portrait-vignette: radial-gradient(
-    ellipse 84% 86% at 50% 42%,
-    rgba(255, 255, 255, 0) 48%,
-    rgba(9, 9, 11, 0.14) 82%,
-    rgba(9, 9, 11, 0.36) 100%
+    ellipse 86% 88% at 50% 42%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(7, 33, 19, 0.14) 84%,
+    rgba(7, 33, 19, 0.34) 100%
   );
+  --portrait-rim: 0 18px 44px rgba(7, 33, 19, 0.16), 0 0 0 1px rgba(21, 128, 61, 0.28);
 
-  --slider-track: rgba(9, 9, 11, 0.16);
-  --slider-thumb: #09090B;
+  /* Logo Plaque */
+  --plaque-bg: #FFFFFF;
+  --plaque-border: rgba(21, 128, 61, 0.24);
+  --plaque-shadow: 0 10px 28px rgba(7, 33, 19, 0.06);
+
+  /* Slider */
+  --slider-track: rgba(15, 61, 30, 0.16);
+  --slider-thumb: #15803D;
   --slider-thumb-ring: #FFFFFF;
 
-  --svg-stroke: #09090B;
-  --svg-stroke-muted: rgba(9, 9, 11, 0.30);
-  --svg-fill-node: #FFFFFF;
+  /* SVG Schematic */
+  --svg-gold: #CA8A04;
+  --svg-lime: #65A30D;
+  --svg-emerald: #15803D;
+  --svg-node-bg: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -108,7 +179,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Prevent sticky navbar from clipping anchor targets */
 section[id] {
   scroll-margin-top: 88px;
 }
@@ -124,14 +194,14 @@ body {
   line-height: 1.65;
 }
 
-/* Subtle 2% Monochrome Architectural Film Grain */
+/* Subtle 2% Architectural Film Grain */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -164,7 +234,6 @@ html[dir="rtl"] .font-display {
   letter-spacing: -0.02em;
 }
 
-/* Strict Bidi Isolation for numbers, units & Latin specs inside Arabic RTL */
 .ltr-inline {
   direction: ltr;
   unicode-bidi: isolate;
@@ -172,28 +241,28 @@ html[dir="rtl"] .font-display {
 }
 
 ::selection {
-  background-color: var(--text-primary);
-  color: var(--bg-canvas);
+  background-color: var(--brand-emerald);
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
-   TOP SCROLL PROGRESS HAIRLINE
+   TOP BRAND GRADIENT PROGRESS HAIRLINE
    ========================================================================== */
 
 #scroll-progress {
   position: fixed;
   top: 0;
   inset-inline-start: 0;
-  height: 2px;
+  height: 2.5px;
   width: 0%;
-  background-color: var(--text-primary);
+  background: var(--brand-gradient-h);
   z-index: 100;
   transition: width 0.08s linear;
   pointer-events: none;
 }
 
 /* ==========================================================================
-   ARCHITECTURAL PV-CELL GRID & HERO ATMOSPHERE
+   ARCHITECTURAL PV-CELL GRID & DUAL-ORB HERO ATMOSPHERE
    ========================================================================== */
 
 .pv-grid-bg {
@@ -216,25 +285,34 @@ html[dir="rtl"] .font-display {
   overflow: hidden;
 }
 
+/* Solar Gold Upper Radial Glow */
 .hero-atmosphere::before {
   content: '';
   position: absolute;
-  top: -18%;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  width: min(1100px, 110vw);
+  top: -22%;
+  inset-inline-start: 28%;
+  width: min(860px, 85vw);
   height: 520px;
-  background: radial-gradient(ellipse at center, var(--atmosphere-glow) 0%, transparent 68%);
+  background: radial-gradient(ellipse at center, var(--atmosphere-gold) 0%, transparent 66%);
   pointer-events: none;
   z-index: 0;
 }
 
-html[dir="rtl"] .hero-atmosphere::before {
-  transform: translateX(50%);
+/* Bareeq Emerald Portrait-Side Aura */
+.hero-atmosphere::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  inset-inline-end: -6%;
+  width: min(680px, 70vw);
+  height: 460px;
+  background: radial-gradient(ellipse at center, var(--atmosphere-emerald) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* ==========================================================================
-   SURFACES & CURSOR SPOTLIGHT STUDIO CARDS
+   SURFACES, BRAND UTILITIES & CURSOR SPOTLIGHT STUDIO CARDS
    ========================================================================== */
 
 .surface-canvas {
@@ -248,7 +326,8 @@ html[dir="rtl"] .hero-atmosphere::before {
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
   transition: border-color 0.28s ease, background-color 0.32s ease, transform 0.28s ease;
 }
 
@@ -256,17 +335,19 @@ html[dir="rtl"] .hero-atmosphere::before {
   position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
   overflow: hidden;
-  transition: border-color 0.28s ease, background-color 0.32s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.28s ease, background-color 0.32s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
+/* Cursor Spotlight */
 .studio-card::before {
   content: '';
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
+    440px circle at var(--mx, 50%) var(--my, 50%),
     var(--spotlight-glow),
     transparent 65%
   );
@@ -276,8 +357,27 @@ html[dir="rtl"] .hero-atmosphere::before {
   z-index: 0;
 }
 
+/* Top BAREEQ Gradient Reveal Bar */
+.studio-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--brand-gradient-h);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .studio-card:hover::before {
   opacity: 1;
+}
+
+.studio-card:hover::after {
+  transform: scaleX(1);
 }
 
 .studio-card:hover {
@@ -306,14 +406,50 @@ html[dir="rtl"] .hero-atmosphere::before {
   color: var(--text-muted);
 }
 
+.text-brand-gold {
+  color: var(--brand-gold);
+}
+
+.text-brand-emerald {
+  color: var(--brand-emerald);
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge-gold {
+  background-color: var(--badge-gold-bg);
+  border: 1px solid var(--badge-gold-border);
+  color: var(--badge-gold-text);
+  border-radius: 2px;
+}
+
+.badge-emerald {
+  background-color: var(--badge-emerald-bg);
+  border: 1px solid var(--badge-emerald-border);
+  color: var(--badge-emerald-text);
+  border-radius: 2px;
+}
+
+.bareeq-plaque {
+  background: var(--plaque-bg);
+  border: 1px solid var(--plaque-border);
+  border-radius: 4px;
+  box-shadow: var(--plaque-shadow);
+}
+
 /* ==========================================================================
    NAVIGATION BAR & MOBILE DRAWER
    ========================================================================== */
 
 .site-header {
   background-color: var(--bg-nav);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-hairline);
   transition: background-color 0.32s ease, border-color 0.32s ease;
 }
@@ -336,8 +472,8 @@ html[dir="rtl"] .hero-atmosphere::before {
   bottom: -6px;
   inset-inline-start: 0;
   width: 0;
-  height: 1px;
-  background-color: var(--text-primary);
+  height: 2px;
+  background: var(--brand-gradient-h);
   transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -386,7 +522,7 @@ html[dir="rtl"] .mobile-drawer {
 }
 
 /* ==========================================================================
-   BUTTONS & ICON CONTROLS
+   BUTTONS & ICON CONTROLS (BAREEQ SOLAR GOLD & FOREST EMERALD)
    ========================================================================== */
 
 .btn-primary {
@@ -394,20 +530,20 @@ html[dir="rtl"] .mobile-drawer {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--btn-solid-bg);
+  background: var(--btn-solid-bg);
   color: var(--btn-solid-text);
-  border: 1px solid var(--btn-solid-bg);
-  border-radius: 2px;
-  font-weight: 600;
+  border: 1px solid var(--btn-solid-border);
+  border-radius: 3px;
+  box-shadow: var(--btn-solid-shadow);
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+  transition: filter 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 
 .btn-primary:hover {
-  background-color: transparent;
-  color: var(--text-primary);
-  border-color: var(--text-primary);
+  filter: brightness(1.07);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active {
@@ -422,17 +558,17 @@ html[dir="rtl"] .mobile-drawer {
   background-color: transparent;
   color: var(--text-primary);
   border: 1px solid var(--btn-outline-border);
-  border-radius: 2px;
+  border-radius: 3px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
 }
 
 .btn-outline:hover {
-  background-color: var(--btn-solid-bg);
-  color: var(--btn-solid-text);
-  border-color: var(--btn-solid-bg);
+  border-color: var(--brand-emerald);
+  background-color: var(--badge-emerald-bg);
+  color: var(--text-primary);
 }
 
 .btn-outline:active {
@@ -444,7 +580,7 @@ html[dir="rtl"] .mobile-drawer {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 3px;
   background-color: transparent;
   color: var(--text-primary);
   cursor: pointer;
@@ -452,39 +588,42 @@ html[dir="rtl"] .mobile-drawer {
 }
 
 .icon-btn:hover {
-  border-color: var(--text-primary);
-  background-color: var(--btn-solid-bg);
-  color: var(--btn-solid-text);
+  border-color: var(--brand-gold);
+  background-color: var(--badge-gold-bg);
+  color: var(--badge-gold-text);
 }
 
 /* ==========================================================================
-   PULSING STATUS DOT & STUDIO-GRADED PORTRAIT
+   PULSING EMERALD BEACON & STUDIO FULL-COLOR PORTRAIT
    ========================================================================== */
 
-@keyframes pulse-mono {
+@keyframes pulse-emerald {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
   }
   50% {
-    opacity: 0.32;
-    transform: scale(0.78);
+    opacity: 0.65;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
   }
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 9999px;
-  background-color: var(--text-primary);
-  animation: pulse-mono 2s ease-in-out infinite;
+  background-color: var(--brand-emerald);
+  animation: pulse-emerald 2.2s ease-in-out infinite;
 }
 
 .portrait-frame {
   position: relative;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  box-shadow: var(--portrait-rim);
   overflow: hidden;
 }
 
@@ -497,36 +636,38 @@ html[dir="rtl"] .mobile-drawer {
   z-index: 2;
 }
 
+/* Full-Color Studio Graded Portrait harmonizing with Emerald & Gold */
 .portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 14%;
-  filter: grayscale(100%) contrast(1.16) brightness(0.96);
+  filter: contrast(1.06) saturate(1.06) brightness(0.98);
   transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .portrait-frame:hover .portrait-img {
-  filter: grayscale(100%) contrast(1.24) brightness(1.01);
+  filter: contrast(1.10) saturate(1.10) brightness(1.01);
   transform: scale(1.025);
 }
 
-/* Corner brackets strictly bound to .portrait-frame */
+/* Solar Gold Corner Registration Brackets */
 .corner-bracket {
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: rgba(255, 255, 255, 0.88);
+  width: 18px;
+  height: 18px;
+  border-color: #FACC15;
   pointer-events: none;
   z-index: 10;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.4));
 }
-.corner-tl { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
-.corner-tr { top: 8px; right: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
-.corner-bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
-.corner-br { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+.corner-tl { top: 9px; left: 9px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: 9px; right: 9px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: 9px; left: 9px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: 9px; right: 9px; border-bottom: 2px solid; border-right: 2px solid; }
 
 /* ==========================================================================
-   INFINITE MONOCHROME MARQUEE
+   INFINITE BRAND MARQUEE
    ========================================================================== */
 
 .marquee-wrapper {
@@ -541,7 +682,7 @@ html[dir="rtl"] .mobile-drawer {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .marquee-wrapper:hover .marquee-track {
@@ -578,13 +719,13 @@ html[dir="rtl"] .marquee-track {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.08) brightness(0.95);
+  filter: grayscale(100%) contrast(1.10) brightness(0.96);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 
 .studio-card:hover .project-photo {
   transform: scale(1.045);
-  filter: grayscale(100%) contrast(1.16) brightness(1.0);
+  filter: grayscale(88%) contrast(1.14) brightness(1.0);
 }
 
 /* ==========================================================================
@@ -601,7 +742,7 @@ html[dir="rtl"] .marquee-track {
 
 .filter-pill {
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 3px;
   background-color: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -615,9 +756,11 @@ html[dir="rtl"] .marquee-track {
 }
 
 .filter-pill.active {
-  background-color: var(--btn-solid-bg);
+  background: var(--btn-solid-bg);
   color: var(--btn-solid-text);
-  border-color: var(--btn-solid-bg);
+  border-color: var(--btn-solid-border);
+  font-weight: 700;
+  box-shadow: var(--btn-solid-shadow);
 }
 
 .tech-tag {
@@ -629,53 +772,85 @@ html[dir="rtl"] .marquee-track {
   border-radius: 2px;
   color: var(--text-secondary);
   background-color: var(--bg-canvas);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .studio-card:hover .tech-tag {
-  border-color: var(--border-strong);
+  border-color: var(--badge-emerald-border);
   color: var(--text-primary);
 }
 
 /* ==========================================================================
-   MONOCHROME RANGE SLIDER (SOLAR ESTIMATOR)
+   BAREEQ RANGE SLIDER & LIVE ANIMATED SLD ENERGY FLOW
    ========================================================================== */
 
 input[type="range"].mono-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 2px;
-  background: var(--slider-track);
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--brand-gold-soft) 0%,
+    var(--brand-emerald) var(--slider-pct, 8%),
+    var(--slider-track) var(--slider-pct, 8%),
+    var(--slider-track) 100%
+  );
   outline: none;
   cursor: pointer;
+}
+
+html[dir="rtl"] input[type="range"].mono-slider {
+  background: linear-gradient(
+    to left,
+    var(--brand-gold-soft) 0%,
+    var(--brand-emerald) var(--slider-pct, 8%),
+    var(--slider-track) var(--slider-pct, 8%),
+    var(--slider-track) 100%
+  );
 }
 
 input[type="range"].mono-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
   background: var(--slider-thumb);
   border: 2px solid var(--slider-thumb-ring);
-  outline: 1px solid var(--slider-thumb);
+  box-shadow: 0 0 0 4px var(--badge-gold-bg);
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 input[type="range"].mono-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.16);
+  transform: scale(1.14);
+  box-shadow: 0 0 0 6px var(--badge-gold-bg);
 }
 
 input[type="range"].mono-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
   background: var(--slider-thumb);
   border: 2px solid var(--slider-thumb-ring);
-  outline: 1px solid var(--slider-thumb);
+  box-shadow: 0 0 0 4px var(--badge-gold-bg);
   cursor: pointer;
+}
+
+@keyframes energy-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.energy-flow-line {
+  stroke-dasharray: 6 6;
+  animation: energy-flow 0.9s linear infinite;
 }
 
 /* ==========================================================================
@@ -687,11 +862,11 @@ input[type="range"].mono-slider::-moz-range-thumb {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline);
-  border-radius: 2px;
+  border-radius: 3px;
   padding: 0.82rem 1rem;
   font-size: 0.9375rem;
   outline: none;
-  transition: border-color 0.22s ease, background-color 0.32s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.32s ease;
 }
 
 .mono-input::placeholder {
@@ -699,7 +874,8 @@ input[type="range"].mono-slider::-moz-range-thumb {
 }
 
 .mono-input:focus {
-  border-color: var(--text-primary);
+  border-color: var(--brand-emerald);
+  box-shadow: 0 0 0 3px var(--badge-emerald-bg);
 }
 
 select.mono-input option {
@@ -708,7 +884,7 @@ select.mono-input option {
 }
 
 /* ==========================================================================
-   ARCHITECTURAL MODAL (PINNED HEADER + PINNED FOOTER — ZERO CUT-OFF)
+   ARCHITECTURAL MODAL (PINNED HEADER + FOOTER)
    ========================================================================== */
 
 .modal-backdrop {
@@ -716,8 +892,8 @@ select.mono-input option {
   inset: 0;
   z-index: 80;
   background-color: var(--backdrop-modal);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -733,18 +909,28 @@ select.mono-input option {
 }
 
 .modal-panel {
+  position: relative;
   width: 100%;
-  max-width: 860px;
+  max-width: 880px;
   max-height: 88vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 3px;
   box-shadow: var(--shadow-modal);
   transform: translateY(10px) scale(0.99);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-panel::before {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--brand-gradient-h);
+  flex-shrink: 0;
 }
 
 .modal-backdrop.open .modal-panel {
@@ -753,7 +939,7 @@ select.mono-input option {
 
 .modal-header {
   flex-shrink: 0;
-  padding: 1.25rem 1.5rem;
+  padding: 1.2rem 1.5rem;
   border-bottom: 1px solid var(--border-hairline);
   background-color: var(--bg-canvas);
 }
@@ -794,13 +980,14 @@ select.mono-input option {
     transition: none;
   }
   .status-dot,
-  .marquee-track {
+  .marquee-track,
+  .energy-flow-line {
     animation: none;
   }
 }
 
 /* ==========================================================================
-   COMPACT NON-INTRUSIVE FLOATING WHATSAPP ICON PILL
+   EMERALD-GOLD FLOATING WHATSAPP ORB (NON-INTRUSIVE)
    ========================================================================== */
 
 .floating-wa {
@@ -816,11 +1003,11 @@ select.mono-input option {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background-color: var(--btn-solid-bg);
-  color: var(--btn-solid-text);
-  border: 1px solid var(--btn-solid-bg);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-  transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  background: linear-gradient(135deg, #15803D 0%, #22C55E 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 10px 28px rgba(11, 59, 30, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .floating-wa-label {
@@ -828,7 +1015,7 @@ select.mono-input option {
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
-  transition: max-width 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+  transition: max-width 0.25s ease, opacity 0.25s ease;
 }
 
 .floating-wa:hover .floating-wa-label {
@@ -838,9 +1025,8 @@ select.mono-input option {
 
 .floating-wa:hover {
   transform: translateY(-2px);
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  border-color: var(--text-primary);
+  border-color: #FACC15;
+  box-shadow: 0 14px 34px rgba(21, 128, 61, 0.55), 0 0 0 3px rgba(250, 204, 21, 0.16);
 }
 
 /* ==========================================================================
@@ -861,5 +1047,5 @@ select.mono-input option {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-primary);
+  background: var(--brand-emerald);
 }

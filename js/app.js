@@ -1,18 +1,13 @@
 /**
  * ============================================================================
- * EYAD AL-QA'QA'I — BAREEQ FLAGSHIP PORTFOLIO ENGINE (v3, Vanilla ES6+)
+ * EYAD AL-QA'QA'I — ARCHITECTURAL PORTFOLIO ENGINE (v4, Vanilla ES6+)
  * ============================================================================
- * Features:
- * - Dual Theme Engine (Dark Obsidian Forest & Gold / Light Sunlit Alabaster & Forest)
- * - Full Bilingual Engine (Arabic RTL / English LTR) with Smart Pre-Fill Sync
- * - Top Gradient Scroll Progress Bar + Navbar ScrollSpy
- * - Delegated Cursor Spotlight Tracking on .studio-card elements
- * - 1-Click Phone Number Copy with visual feedback
- * - Animated KPI Counters with Bareeq Icons & Gradient Values
- * - Single-Row Filterable 6-Domain Solar Skills Matrix
- * - Editorial Photography Projects Gallery + Pinned-Footer Dossier Modal
- * - Interactive Solar Quick Estimator + Animated Energy-Flow Live SLD SVG
- * - RFQ Form -> Formatted WhatsApp Engineering Brief (01277946856)
+ * - Dual Monochrome Theme Engine (Obsidian Dark / Gallery Light)
+ * - Bilingual Segmented Switcher (Arabic RTL / English LTR) + Pre-Fill Sync
+ * - Staggered Scroll Reveals & Tabular KPI Counter Animation
+ * - Accessible Focus-Trapped Architectural Modal
+ * - Precision Solar Quick Estimator + Monochrome SLD Block Flow
+ * - Validated RFQ Form + Click-to-Copy Micro-Feedback Toast
  * ============================================================================
  */
 
@@ -22,34 +17,33 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  // --------------------------------------------------------------------------
-  // APPLICATION STATE
-  // --------------------------------------------------------------------------
   const state = {
     theme: localStorage.getItem('eyad_theme') || 'dark',
     lang: localStorage.getItem('eyad_lang') || 'ar',
     activeSkillDomain: 'all',
     activeProjectFilter: 'all',
     activeModalProjectId: null,
-    prefillSource: null, // null | 'estimator' | { type: 'project', projectId: string }
+    lastFocusedElement: null,
+    prefillSource: null,
     estimator: {
-      mode: 'on-grid', // 'on-grid' | 'pumping'
-      value: 20,       // kW or HP
-      panelWatt: 630,  // 600 | 630 | 700
+      mode: 'on-grid',
+      value: 20,
+      panelWatt: 630,
       lastSummaryAr: '',
       lastSummaryEn: '',
     },
     kpiAnimated: false,
   };
 
-  // --------------------------------------------------------------------------
-  // HELPERS
-  // --------------------------------------------------------------------------
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
   function getNested(obj, path) {
     return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : ''), obj);
+  }
+
+  function currentCopy() {
+    return DATA[state.lang] || DATA.ar;
   }
 
   function refreshIcons() {
@@ -58,12 +52,8 @@
     }
   }
 
-  function currentCopy() {
-    return DATA[state.lang] || DATA.ar;
-  }
-
   // --------------------------------------------------------------------------
-  // 1. THEME ENGINE (DARK OBSIDIAN / LIGHT ALABASTER)
+  // 1. THEME ENGINE (OBSIDIAN DARK / GALLERY LIGHT)
   // --------------------------------------------------------------------------
   function applyTheme(theme) {
     state.theme = theme === 'light' ? 'light' : 'dark';
@@ -78,7 +68,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. BILINGUAL ENGINE (ARABIC RTL / ENGLISH LTR)
+  // 2. BILINGUAL ENGINE (AR RTL / EN LTR)
   // --------------------------------------------------------------------------
   function applyLanguage(lang) {
     state.lang = lang === 'en' ? 'en' : 'ar';
@@ -93,8 +83,13 @@
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute('content', copy.meta.description);
 
-    const langBtnLabel = $('#lang-toggle-label');
-    if (langBtnLabel) langBtnLabel.textContent = isAr ? 'EN' : 'AR';
+    // Segmented language buttons state
+    $$('[data-set-lang]').forEach((btn) => {
+      const target = btn.getAttribute('data-set-lang');
+      const active = target === state.lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
 
     const setText = (id, val) => {
       const el = $(id);
@@ -133,6 +128,7 @@
     renderProcess();
     renderFormLocalization();
     syncPrefilledContactNotes();
+    clearFormErrors();
 
     if (state.activeModalProjectId) {
       openProjectModal(state.activeModalProjectId);
@@ -143,7 +139,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. PORTRAIT, MARQUEE & HERO BADGES
+  // 3. PORTRAIT & BADGES
   // --------------------------------------------------------------------------
   function initPortrait() {
     const img = $('#hero-portrait-img');
@@ -152,46 +148,25 @@
 
     img.src = DATA.profile.imagePath;
     img.addEventListener('error', () => {
-      img.classList.add('hidden');
-      fallback.classList.remove('hidden');
+      img.classList.add('is-hidden');
+      fallback.classList.remove('is-hidden');
     });
     img.addEventListener('load', () => {
-      img.classList.remove('hidden');
-      fallback.classList.add('hidden');
+      img.classList.remove('is-hidden');
+      fallback.classList.add('is-hidden');
     });
   }
 
   function renderHeroBadges() {
     const container = $('#hero-badges');
     if (!container) return;
-    const copy = currentCopy();
-    container.innerHTML = copy.hero.badges
-      .map(
-        (badge, idx) => `
-        <span class="px-2.5 py-1 text-[11px] font-medium ${idx % 2 === 0 ? 'badge-emerald' : 'badge-gold'}">
-          ${badge}
-        </span>`
-      )
+    container.innerHTML = currentCopy().hero.badges
+      .map((badge) => `<span class="spec-tag">${badge}</span>`)
       .join('');
-  }
-
-  function renderMarquee() {
-    const track = $('#marquee-track');
-    if (!track || !Array.isArray(DATA.marqueeItems)) return;
-    const sequence = DATA.marqueeItems
-      .map(
-        (item) => `
-        <span class="inline-flex items-center gap-6 px-6 font-metric text-xs font-medium tracking-[0.22em] text-sub uppercase">
-          <span>${item}</span>
-          <span class="w-1.5 h-1.5 rotate-45 bg-[var(--brand-gold)] opacity-80"></span>
-        </span>`
-      )
-      .join('');
-    track.innerHTML = sequence + sequence;
   }
 
   // --------------------------------------------------------------------------
-  // 4. IMPACT KPI STRIP WITH BAREEQ ICONS & GRADIENT COUNTERS
+  // 4. TELEMETRY KPI STRIP & ANIMATED TABULAR COUNTERS
   // --------------------------------------------------------------------------
   function renderKPIs() {
     const container = $('#kpi-strip');
@@ -199,23 +174,15 @@
 
     container.innerHTML = DATA.kpis
       .map((kpi) => {
-        const displayVal = state.kpiAnimated
+        const val = state.kpiAnimated
           ? formatKpiValue(kpi.value, kpi.decimals) + kpi.suffix
           : '0' + kpi.suffix;
-        const badgeClass = kpi.accent === 'gold' ? 'badge-gold' : 'badge-emerald';
         return `
-          <div class="p-4 sm:p-5 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="font-metric font-bold text-2xl sm:text-3xl text-brand-gradient ltr-inline" data-kpi-id="${kpi.id}">
-                ${displayVal}
-              </div>
-              <div class="w-7 h-7 ${badgeClass} flex items-center justify-center shrink-0">
-                <i data-lucide="${kpi.icon}" class="w-3.5 h-3.5" stroke-width="1.8"></i>
-              </div>
-            </div>
+          <div class="kpi-cell">
+            <div class="mono kpi-value ltr-inline" data-kpi-id="${kpi.id}">${val}</div>
             <div>
-              <p class="text-xs sm:text-sm font-semibold text-main">${kpi.label[state.lang]}</p>
-              <p class="text-[11px] text-dim mt-0.5">${kpi.sub[state.lang]}</p>
+              <p class="kpi-label">${kpi.label[state.lang]}</p>
+              <p class="kpi-sub">${kpi.sub[state.lang]}</p>
             </div>
           </div>`;
       })
@@ -223,9 +190,7 @@
   }
 
   function formatKpiValue(val, decimals) {
-    return decimals > 0
-      ? val.toFixed(decimals)
-      : Math.round(val).toLocaleString('en-US');
+    return decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-US');
   }
 
   function animateKPIs() {
@@ -242,52 +207,35 @@
       DATA.kpis.forEach((kpi) => {
         const el = document.querySelector(`[data-kpi-id="${kpi.id}"]`);
         if (!el) return;
-        const current = kpi.value * eased;
-        el.textContent = formatKpiValue(current, kpi.decimals) + kpi.suffix;
+        el.textContent = formatKpiValue(kpi.value * eased, kpi.decimals) + kpi.suffix;
       });
 
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
+      if (progress < 1) requestAnimationFrame(step);
     }
 
     requestAnimationFrame(step);
   }
 
   // --------------------------------------------------------------------------
-  // 5. ABOUT SECTION (STANDARDS STRIP + BRAND PILLARS)
+  // 5. ABOUT SECTION
   // --------------------------------------------------------------------------
   function renderAbout() {
     const copy = currentCopy();
-    const paraContainer = $('#about-paragraphs');
-    const pillarContainer = $('#about-pillars');
-    const standardsContainer = $('#about-standards');
+    const paraEl = $('#about-paragraphs');
+    const pillarsEl = $('#about-pillars');
 
-    if (standardsContainer && Array.isArray(copy.about.standards)) {
-      standardsContainer.innerHTML = copy.about.standards
-        .map(
-          (std, idx) => `
-          <span class="px-2.5 py-1 text-[11px] font-metric font-semibold ltr-inline ${
-            idx % 2 === 0 ? 'badge-emerald' : 'badge-gold'
-          }">${std}</span>`
-        )
-        .join('');
+    if (paraEl) {
+      paraEl.innerHTML = copy.about.paragraphs.map((p) => `<p>${p}</p>`).join('');
     }
 
-    if (paraContainer) {
-      paraContainer.innerHTML = copy.about.paragraphs
-        .map((p) => `<p>${p}</p>`)
-        .join('');
-    }
-
-    if (pillarContainer) {
-      pillarContainer.innerHTML = copy.about.pillars
+    if (pillarsEl) {
+      pillarsEl.innerHTML = copy.about.pillars
         .map(
-          (item, idx) => `
-          <div class="studio-card p-5 space-y-2">
-            <span class="font-metric text-xs font-bold ${idx % 2 === 0 ? 'text-brand-gold' : 'text-brand-emerald'}">${item.code}</span>
-            <h3 class="font-display font-bold text-base text-main">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-sub leading-relaxed">${item.desc}</p>
+          (item) => `
+          <div class="bento-card">
+            <span class="mono eyebrow">${item.code}</span>
+            <h3>${item.title}</h3>
+            <p class="text-sub" style="font-size:0.875rem;">${item.desc}</p>
           </div>`
         )
         .join('');
@@ -295,7 +243,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. COMPREHENSIVE SOLAR SKILLS MATRIX (SINGLE-ROW TABS + SPOTLIGHT GRID)
+  // 6. SKILLS MATRIX (FILTERABLE ARCHITECTURAL BENTO GRID)
   // --------------------------------------------------------------------------
   function renderSkills() {
     const copy = currentCopy();
@@ -307,7 +255,7 @@
       { id: 'all', label: copy.skills.allTab },
       ...copy.skills.domains.map((d) => ({
         id: d.id,
-        label: `<span class="font-metric opacity-70 me-1">${d.code}</span>${d.shortTitle}`,
+        label: `<span class="mono" style="opacity:0.6;">${d.code}</span> ${d.shortTitle}`,
       })),
     ];
 
@@ -319,49 +267,43 @@
           role="tab"
           aria-selected="${state.activeSkillDomain === t.id}"
           data-skill-tab="${t.id}"
-          class="filter-pill px-4 py-2 text-xs sm:text-sm font-medium shrink-0 ${
-            state.activeSkillDomain === t.id ? 'active' : ''
-          }"
+          class="seg-btn ${state.activeSkillDomain === t.id ? 'is-active' : ''}"
         >
           ${t.label}
         </button>`
       )
       .join('');
 
-    const visibleDomains =
+    const visible =
       state.activeSkillDomain === 'all'
         ? copy.skills.domains
         : copy.skills.domains.filter((d) => d.id === state.activeSkillDomain);
 
-    gridEl.className =
-      visibleDomains.length === 1
-        ? 'grid grid-cols-1 gap-5'
-        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+    gridEl.className = `bento-frame skills-bento ${visible.length === 1 ? 'is-single' : ''}`;
 
-    gridEl.innerHTML = visibleDomains
-      .map((d, idx) => {
-        const iconBadge = idx % 2 === 0 ? 'badge-gold' : 'badge-emerald';
-        return `
-        <article class="studio-card p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-10 h-10 ${iconBadge} flex items-center justify-center">
-                <i data-lucide="${d.icon}" class="w-5 h-5" stroke-width="1.6"></i>
+    gridEl.innerHTML = visible
+      .map(
+        (d, idx) => `
+        <article class="bento-card reveal" style="--stagger:${(idx % 6) * 60}ms;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card-top-meta">
+              <div class="card-icon-box">
+                <i data-lucide="${d.icon}" width="18" height="18" stroke-width="1.5"></i>
               </div>
-              <span class="font-metric text-xs font-bold text-brand-gold">${d.code}</span>
+              <span class="mono eyebrow">${d.code}</span>
             </div>
 
             <div>
-              <h3 class="font-display font-bold text-lg text-main mb-1.5">${d.title}</h3>
-              <p class="text-xs sm:text-sm text-sub leading-relaxed">${d.summary}</p>
+              <h3 style="margin-bottom:6px;">${d.title}</h3>
+              <p class="text-sub" style="font-size:0.875rem;">${d.summary}</p>
             </div>
 
-            <ul class="space-y-2.5 pt-3 border-t hairline-border">
+            <ul class="skill-list">
               ${d.items
                 .map(
                   (item) => `
-                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-sub leading-relaxed">
-                  <span class="mt-2 w-1.5 h-1.5 bg-[var(--brand-emerald)] shrink-0"></span>
+                <li>
+                  <span class="skill-bullet" aria-hidden="true"></span>
                   <span>${item}</span>
                 </li>`
                 )
@@ -369,11 +311,11 @@
             </ul>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 pt-4 border-t hairline-border">
-            ${d.tags.map((tag) => `<span class="tech-tag font-metric ltr-inline">${tag}</span>`).join('')}
+          <div class="tag-row">
+            ${d.tags.map((tag) => `<span class="tech-tag mono ltr-inline">${tag}</span>`).join('')}
           </div>
-        </article>`;
-      })
+        </article>`
+      )
       .join('');
 
     $$('[data-skill-tab]').forEach((btn) => {
@@ -381,12 +323,13 @@
         state.activeSkillDomain = btn.getAttribute('data-skill-tab');
         renderSkills();
         refreshIcons();
+        revealVisibleNow();
       });
     });
   }
 
   // --------------------------------------------------------------------------
-  // 7. FEATURED PROJECTS PHOTOGRAPHY GALLERY + ARCHITECTURAL DOSSIER MODAL
+  // 7. CASE STUDIES & ACCESSIBLE FOCUS-TRAPPED MODAL
   // --------------------------------------------------------------------------
   function renderProjects() {
     const copy = currentCopy();
@@ -399,77 +342,63 @@
         (f) => `
         <button
           type="button"
+          role="tab"
+          aria-selected="${state.activeProjectFilter === f.id}"
           data-project-filter="${f.id}"
-          class="filter-pill px-4 py-2 text-xs sm:text-sm font-medium ${
-            state.activeProjectFilter === f.id ? 'active' : ''
-          }"
+          class="seg-btn ${state.activeProjectFilter === f.id ? 'is-active' : ''}"
         >
           ${f.label}
         </button>`
       )
       .join('');
 
-    const visibleProjects =
+    const visible =
       state.activeProjectFilter === 'all'
         ? copy.projects.items
         : copy.projects.items.filter((p) => p.category === state.activeProjectFilter);
 
-    gridEl.innerHTML = visibleProjects
+    gridEl.innerHTML = visible
       .map(
-        (p) => `
+        (p, idx) => `
         <article
           data-open-project="${p.id}"
           tabindex="0"
           role="button"
-          class="studio-card flex flex-col justify-between cursor-pointer group focus:outline-none focus:border-[var(--brand-gold)]"
+          class="bento-card project-card reveal"
+          style="--stagger:${(idx % 6) * 60}ms;"
         >
           <div>
-            <!-- Editorial Project Photograph -->
-            <div class="project-photo-wrap">
-              <img
-                src="${p.image}"
-                alt="${p.title}"
-                class="project-photo"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#040806]/85 via-transparent to-[#040806]/40 pointer-events-none"></div>
-              <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 text-[11px] font-metric">
-                <span class="px-2 py-0.5 bg-[#040806]/85 border border-[#22C55E]/50 text-[#4ADE80] font-semibold">${p.code}</span>
-                <span class="px-2 py-0.5 bg-[#040806]/85 border border-[#FACC15]/55 text-[#FDE047] font-bold ltr-inline">${p.capacity}</span>
-              </div>
-              <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
-                  <span>${p.categoryLabel}</span>
-                </span>
+            <div class="project-thumb-wrap">
+              <img src="${p.image}" alt="${p.title}" class="project-thumb" loading="lazy" />
+              <div class="project-thumb-overlay"></div>
+              <div class="project-thumb-badges mono">
+                <span class="thumb-badge">${p.code}</span>
+                <span class="thumb-badge ltr-inline">${p.capacity}</span>
               </div>
             </div>
 
-            <!-- Card Body -->
-            <div class="p-5 sm:p-6 space-y-2.5">
-              <h3 class="font-display font-bold text-lg sm:text-xl text-main leading-snug group-hover:text-[var(--brand-gold)] transition-colors">
-                ${p.title}
-              </h3>
-              <p class="text-xs sm:text-sm text-sub leading-relaxed">${p.summary}</p>
+            <div class="project-body">
+              <span class="eyebrow">${p.categoryLabel}</span>
+              <h3>${p.title}</h3>
+              <p class="text-sub" style="font-size:0.875rem;">${p.summary}</p>
             </div>
           </div>
 
-          <!-- Card Footer Metrics -->
-          <div class="px-5 sm:px-6 pb-5 pt-3.5 border-t hairline-border space-y-3">
-            <div class="grid grid-cols-2 gap-3">
+          <div class="project-footer">
+            <div class="project-metrics">
               <div>
-                <p class="text-[11px] text-dim">${copy.projects.modal.capacity}</p>
-                <p class="font-metric font-bold text-sm text-brand-gold ltr-inline mt-0.5">${p.capacity}</p>
+                <p class="metric-caption">${copy.projects.modal.capacity}</p>
+                <p class="mono metric-val ltr-inline">${p.capacity}</p>
               </div>
               <div>
-                <p class="text-[11px] text-dim">${copy.projects.modal.annualYield}</p>
-                <p class="text-xs font-semibold text-brand-emerald ltr-inline mt-0.5">${p.annualYield}</p>
+                <p class="metric-caption">${copy.projects.modal.annualYield}</p>
+                <p class="mono metric-val ltr-inline">${p.annualYield}</p>
               </div>
             </div>
 
-            <div class="pt-3 border-t hairline-border flex items-center justify-between text-xs font-semibold text-main group-hover:text-[var(--brand-gold)] transition-colors">
-              <span>${copy.projects.viewDetails}</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" stroke-width="1.8"></i>
+            <div style="padding-top:10px;border-top:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;">
+              <span class="btn-ghost">${copy.projects.viewDetails}</span>
+              <i data-lucide="arrow-up-right" class="dir-icon" width="16" height="16" stroke-width="1.5"></i>
             </div>
           </div>
         </article>`
@@ -481,27 +410,30 @@
         state.activeProjectFilter = btn.getAttribute('data-project-filter');
         renderProjects();
         refreshIcons();
+        revealVisibleNow();
       });
     });
 
     $$('[data-open-project]').forEach((card) => {
       const id = card.getAttribute('data-open-project');
-      card.addEventListener('click', () => openProjectModal(id));
+      card.addEventListener('click', () => openProjectModal(id, card));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openProjectModal(id);
+          openProjectModal(id, card);
         }
       });
     });
   }
 
-  function openProjectModal(projectId) {
+  function openProjectModal(projectId, triggerEl) {
     const copy = currentCopy();
     const project = copy.projects.items.find((p) => p.id === projectId);
     if (!project) return;
 
+    if (triggerEl) state.lastFocusedElement = triggerEl;
     state.activeModalProjectId = projectId;
+
     const modal = $('#project-modal');
     const m = copy.projects.modal;
 
@@ -512,48 +444,45 @@
     $('#modal-dismiss-btn').textContent = m.close;
 
     $('#modal-body').innerHTML = `
-      <!-- Wide Dossier Header Photo -->
-      <div class="relative aspect-[16/7] w-full overflow-hidden border hairline-border rounded-[3px] bg-[var(--bg-obsidian)]">
-        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover contrast-105 saturate-110" />
+      <div class="modal-banner">
+        <img src="${project.image}" alt="${project.title}" />
       </div>
 
-      <!-- 6-Metric Brand-Tinted Engineering Spec Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <div class="badge-gold p-3.5">
-          <p class="text-[11px] uppercase tracking-wider opacity-80 mb-1">${m.capacity}</p>
-          <p class="font-metric font-bold text-sm ltr-inline">${project.capacity}</p>
+      <div class="bento-frame modal-spec-grid">
+        <div class="readout-cell">
+          <span class="metric-caption">${m.capacity}</span>
+          <span class="mono fw-600 ltr-inline">${project.capacity}</span>
         </div>
-        <div class="surface-card p-3.5">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.location}</p>
-          <p class="text-xs sm:text-sm font-semibold text-main">${project.location}</p>
+        <div class="readout-cell">
+          <span class="metric-caption">${m.location}</span>
+          <span class="fw-600" style="font-size:0.9rem;">${project.location}</span>
         </div>
-        <div class="badge-emerald p-3.5">
-          <p class="text-[11px] uppercase tracking-wider opacity-80 mb-1">${m.annualYield}</p>
-          <p class="text-xs sm:text-sm font-semibold ltr-inline">${project.annualYield}</p>
+        <div class="readout-cell">
+          <span class="metric-caption">${m.annualYield}</span>
+          <span class="mono fw-600 ltr-inline">${project.annualYield}</span>
         </div>
-        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-1">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.savings}</p>
-          <p class="text-xs sm:text-sm font-semibold text-brand-emerald">${project.savings}</p>
+        <div class="readout-cell">
+          <span class="metric-caption">${m.savings}</span>
+          <span class="fw-600" style="font-size:0.9rem;">${project.savings}</span>
         </div>
-        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-2">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.modules}</p>
-          <p class="text-xs sm:text-sm text-main">${project.modules}</p>
+        <div class="readout-cell">
+          <span class="metric-caption">${m.modules}</span>
+          <span style="font-size:0.875rem;">${project.modules}</span>
         </div>
-        <div class="surface-card p-3.5 sm:col-span-2 lg:col-span-3">
-          <p class="text-[11px] uppercase tracking-wider text-dim mb-1">${m.inverter}</p>
-          <p class="text-xs sm:text-sm text-main">${project.inverter}</p>
+        <div class="readout-cell">
+          <span class="metric-caption">${m.inverter}</span>
+          <span style="font-size:0.875rem;">${project.inverter}</span>
         </div>
       </div>
 
-      <!-- Challenge (Gold Border) & Executed Solution (Emerald Border) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="surface-card p-4 sm:p-5 border-s-2 border-[var(--brand-gold)]">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-gold mb-2">${m.challenge}</h4>
-          <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.challenge}</p>
+      <div class="bento-frame modal-spec-grid">
+        <div class="readout-cell">
+          <span class="eyebrow">${m.challenge}</span>
+          <p class="text-sub" style="font-size:0.875rem;">${project.challenge}</p>
         </div>
-        <div class="surface-card p-4 sm:p-5 border-s-2 border-[var(--brand-emerald)]">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-2">${m.solution}</h4>
-          <p class="text-xs sm:text-sm text-sub leading-relaxed">${project.solution}</p>
+        <div class="readout-cell">
+          <span class="eyebrow">${m.solution}</span>
+          <p class="text-sub" style="font-size:0.875rem;">${project.solution}</p>
         </div>
       </div>
     `;
@@ -561,25 +490,59 @@
     $('#modal-request-btn').onclick = () => {
       state.prefillSource = { type: 'project', projectId: project.id };
       closeProjectModal();
-      syncPrefilledContactNotes(true);
+      syncPrefilledContactNotes();
       $('#contact').scrollIntoView({ behavior: 'smooth' });
     };
 
-    modal.classList.add('open');
+    modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    // Focus close button for accessible keyboard navigation
+    const closeBtn = $('#modal-close-btn');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeProjectModal() {
     state.activeModalProjectId = null;
     const modal = $('#project-modal');
-    modal.classList.remove('open');
+    modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
+      state.lastFocusedElement.focus();
+      state.lastFocusedElement = null;
+    }
+  }
+
+  function handleModalFocusTrap(e) {
+    if (!state.activeModalProjectId) return;
+    if (e.key === 'Escape') {
+      closeProjectModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+
+    const modal = $('#project-modal');
+    const focusables = Array.from(
+      modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => !el.disabled);
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 
   // --------------------------------------------------------------------------
-  // 8. INTERACTIVE SOLAR QUICK ESTIMATOR + ANIMATED ENERGY-FLOW SLD
+  // 8. PRECISION SOLAR QUICK ESTIMATOR + MONOCHROME SLD DIAGRAM
   // --------------------------------------------------------------------------
   function renderEstimatorUI() {
     const copy = currentCopy();
@@ -594,8 +557,8 @@
 
     btnOnGrid.textContent = copy.estimator.modeOnGrid;
     btnPumping.textContent = copy.estimator.modePumping;
-    btnOnGrid.classList.toggle('active', isOnGrid);
-    btnPumping.classList.toggle('active', !isOnGrid);
+    btnOnGrid.classList.toggle('is-active', isOnGrid);
+    btnPumping.classList.toggle('is-active', !isOnGrid);
 
     if (isOnGrid) {
       inputLabel.textContent = copy.estimator.inputLabelOnGrid;
@@ -631,44 +594,36 @@
   function renderEstimatorSVG(params) {
     const container = $('#est-svg-container');
     if (!container) return;
-
     const { pvLine1, pvLine2, dcLine1, dcLine2, invLine1, invLine2, loadLine1, loadLine2 } = params;
 
     container.innerHTML = `
-      <svg viewBox="0 0 640 94" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live Solar System Single-Line Flow">
-        <!-- Animated BAREEQ Energy-Flow Bus Lines -->
-        <line x1="138" y1="47" x2="176" y2="47" stroke="var(--svg-gold)" stroke-width="1.6" class="energy-flow-line" />
-        <line x1="300" y1="47" x2="338" y2="47" stroke="var(--svg-lime)" stroke-width="1.6" class="energy-flow-line" />
-        <line x1="462" y1="47" x2="500" y2="47" stroke="var(--svg-emerald)" stroke-width="1.6" class="energy-flow-line" />
+      <svg viewBox="0 0 640 88" style="width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single-Line Diagram">
+        <line x1="138" y1="44" x2="176" y2="44" stroke="var(--text-primary)" stroke-width="1.1" />
+        <line x1="300" y1="44" x2="338" y2="44" stroke="var(--text-primary)" stroke-width="1.1" />
+        <line x1="462" y1="44" x2="500" y2="44" stroke="var(--text-primary)" stroke-width="1.1" />
+        <polygon points="176,44 170,40.5 170,47.5" fill="var(--text-primary)" />
+        <polygon points="338,44 332,40.5 332,47.5" fill="var(--text-primary)" />
+        <polygon points="500,44 494,40.5 494,47.5" fill="var(--text-primary)" />
 
-        <!-- Arrows -->
-        <polygon points="176,47 169,43 169,51" fill="var(--svg-gold)" />
-        <polygon points="338,47 331,43 331,51" fill="var(--svg-lime)" />
-        <polygon points="500,47 493,43 493,51" fill="var(--svg-emerald)" />
+        <rect x="4" y="8" width="134" height="72" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="71" y="26" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">PV ARRAY</text>
+        <text x="71" y="48" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${pvLine1}</text>
+        <text x="71" y="65" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9.5">${pvLine2}</text>
 
-        <!-- Node 1: PV ARRAY (SOLAR GOLD) -->
-        <rect x="4" y="10" width="134" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-gold)" stroke-width="1.25" />
-        <text x="71" y="28" text-anchor="middle" fill="var(--svg-gold)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">PV ARRAY (DC)</text>
-        <text x="71" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">${pvLine1}</text>
-        <text x="71" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${pvLine2}</text>
+        <rect x="176" y="8" width="124" height="72" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1" />
+        <text x="238" y="26" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">DC PROTECT</text>
+        <text x="238" y="48" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">${dcLine1}</text>
+        <text x="238" y="65" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9.5">${dcLine2}</text>
 
-        <!-- Node 2: DC PROTECTION (ENERGY LIME) -->
-        <rect x="176" y="10" width="124" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-lime)" stroke-width="1.15" />
-        <text x="238" y="28" text-anchor="middle" fill="var(--svg-lime)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">DC PROTECTION</text>
-        <text x="238" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${dcLine1}</text>
-        <text x="238" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${dcLine2}</text>
+        <rect x="338" y="8" width="124" height="72" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1" />
+        <text x="400" y="26" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">CONVERSION</text>
+        <text x="400" y="48" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">${invLine1}</text>
+        <text x="400" y="65" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9.5">${invLine2}</text>
 
-        <!-- Node 3: INVERTER / VFD (BAREEQ EMERALD) -->
-        <rect x="338" y="10" width="124" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-emerald)" stroke-width="1.25" />
-        <text x="400" y="28" text-anchor="middle" fill="var(--svg-emerald)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CONVERSION</text>
-        <text x="400" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${invLine1}</text>
-        <text x="400" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${invLine2}</text>
-
-        <!-- Node 4: OUTPUT / LOAD (EMERALD) -->
-        <rect x="500" y="10" width="136" height="74" rx="3" fill="var(--svg-node-bg)" stroke="var(--svg-emerald)" stroke-width="1.15" />
-        <text x="568" y="28" text-anchor="middle" fill="var(--svg-emerald)" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">OUTPUT / LOAD</text>
-        <text x="568" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">${loadLine1}</text>
-        <text x="568" y="69" text-anchor="middle" fill="var(--text-secondary)" font-family="Space Grotesk, sans-serif" font-size="10">${loadLine2}</text>
+        <rect x="500" y="8" width="136" height="72" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1" />
+        <text x="568" y="26" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">OUTPUT</text>
+        <text x="568" y="48" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">${loadLine1}</text>
+        <text x="568" y="65" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9.5">${loadLine2}</text>
       </svg>
     `;
   }
@@ -677,15 +632,6 @@
     const { mode, value, panelWatt } = state.estimator;
     const isAr = state.lang === 'ar';
 
-    // Paint dynamic Gold -> Emerald slider fill track
-    const slider = $('#est-range-slider');
-    if (slider) {
-      const min = Number(slider.min);
-      const max = Number(slider.max);
-      const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
-      slider.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
-    }
-
     let targetDcKw = 0;
     let panelCount = 0;
     let actualDcKwp = 0;
@@ -693,8 +639,6 @@
     let inverterLabelEn = '';
     let dailyOutputAr = '';
     let dailyOutputEn = '';
-    let annualImpact = '';
-    let co2Saved = '';
     let noteAr = '';
     let noteEn = '';
     let strings = 1;
@@ -705,8 +649,6 @@
       panelCount = Math.max(8, Math.ceil((targetDcKw * 1000) / panelWatt));
       actualDcKwp = (panelCount * panelWatt) / 1000;
       const dailyKwh = Math.round(actualDcKwp * 5.0);
-      const annualMwh = (actualDcKwp * 1650) / 1000;
-      const co2Tons = (annualMwh * 0.55).toFixed(1);
       strings = Math.max(1, Math.round(panelCount / 16));
       perString = Math.round(panelCount / strings);
 
@@ -714,9 +656,7 @@
       inverterLabelEn = `${value} kW (3-Phase On-Grid)`;
       dailyOutputAr = `<span class="ltr-inline">~${dailyKwh.toLocaleString('en-US')} kWh</span> / يوم`;
       dailyOutputEn = `~${dailyKwh.toLocaleString('en-US')} kWh / day`;
-      annualImpact = `~${annualMwh.toFixed(1)} MWh / yr`;
-      co2Saved = `~${co2Tons} t CO₂ / yr`;
-      noteAr = `توزيع مقترح: <span class="ltr-inline">${strings} × ${perString}</span> لوح (<span class="ltr-inline">${panelWatt}W</span>) للعمل داخل نافذة جهد MPPT المثالية.`;
+      noteAr = `توزيع مقترح: <span class="ltr-inline">${strings} × ${perString}</span> لوح (<span class="ltr-inline">${panelWatt}W</span>) ضمن نافذة جهد MPPT المثالية.`;
       noteEn = `Suggested array: ${strings} string(s) × ${perString} modules (${panelWatt}W) targeting optimal MPPT DC voltage window.`;
 
       renderEstimatorSVG({
@@ -737,9 +677,6 @@
 
       const vfdSizes = [4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132];
       const vfdKw = vfdSizes.find((s) => s >= motorKw * 1.08) || Math.ceil(motorKw * 1.15);
-      // Approx diesel saved: ~0.26 L/kWh * motorKw * 8 hrs * 280 days
-      const dieselSaved = Math.round(motorKw * 0.26 * 8 * 280);
-      const co2Tons = ((dieselSaved * 2.68) / 1000).toFixed(1);
       strings = Math.max(1, Math.round(panelCount / 16));
       perString = Math.round(panelCount / strings);
 
@@ -747,11 +684,7 @@
       inverterLabelEn = `${vfdKw} kW Solar Pumping VFD (380V)`;
       dailyOutputAr = `<span class="ltr-inline">8–9 Hrs</span> ري يومياً`;
       dailyOutputEn = `8 – 9 Hrs / Day`;
-      annualImpact = isAr
-        ? `~${dieselSaved.toLocaleString('en-US')} L سولار/سنة`
-        : `~${dieselSaved.toLocaleString('en-US')} L Diesel/yr`;
-      co2Saved = `~${co2Tons} t CO₂ / yr`;
-      noteAr = `طلمبة <span class="ltr-inline">${value} HP</span> (<span class="ltr-inline">${motorKw.toFixed(1)} kW</span>): يُوصى بـ <span class="ltr-inline">${strings} × ${perString}</span> لوح لضمان استقرار جهد الـ DC.`;
+      noteAr = `طلمبة <span class="ltr-inline">${value} HP</span> (<span class="ltr-inline">${motorKw.toFixed(1)} kW</span>): يُوصى بـ <span class="ltr-inline">${strings} × ${perString}</span> لوح لضمان استقرار جهد DC.`;
       noteEn = `${value} HP Pump (${motorKw.toFixed(1)} kW): ${strings} string(s) × ${perString} modules recommended for stable 380V VFD DC bus.`;
 
       renderEstimatorSVG({
@@ -770,20 +703,18 @@
     $('#res-panel-count').textContent = `${panelCount} × ${panelWatt}W`;
     $('#res-inverter-class').innerHTML = isAr ? inverterLabelAr : inverterLabelEn;
     $('#res-daily-output').innerHTML = isAr ? dailyOutputAr : dailyOutputEn;
-    $('#res-annual-impact').textContent = annualImpact;
-    $('#res-co2-saved').textContent = co2Saved;
     $('#res-engineering-note').innerHTML = isAr ? noteAr : noteEn;
 
     const cleanInvAr = inverterLabelAr.replace(/<[^>]+>/g, '');
     state.estimator.lastSummaryAr =
-      `طلب عرض سعر رسمي بناءً على الحاسبة الهندسية:\n` +
+      `طلب عرض سعر رسمي من الحاسبة الهندسية:\n` +
       `• نوع النظام: ${mode === 'on-grid' ? 'محطة On-Grid' : 'محطة ري زراعي'}\n` +
       `• القدرة المطلوبة: ${value} ${mode === 'on-grid' ? 'kW' : 'HP'}\n` +
       `• قدرة الألواح المقدرة: ${actualDcKwp.toFixed(2)} kWp (${panelCount} لوح × ${panelWatt}W)\n` +
       `• الإنفرتر المقترح: ${cleanInvAr}`;
 
     state.estimator.lastSummaryEn =
-      `Requesting an official quotation based on this Solar Estimator spec:\n` +
+      `Requesting an official quotation based on Solar Estimator spec:\n` +
       `• System Type: ${mode === 'on-grid' ? 'On-Grid PV Station' : 'Agricultural Solar Pumping'}\n` +
       `• Target Capacity: ${value} ${mode === 'on-grid' ? 'kW' : 'HP'}\n` +
       `• Estimated PV Array: ${actualDcKwp.toFixed(2)} kWp (${panelCount} × ${panelWatt}W)\n` +
@@ -799,20 +730,16 @@
     }
   }
 
-  function syncPrefilledContactNotes(force = false) {
+  function syncPrefilledContactNotes() {
     if (!state.prefillSource) return;
     const capField = $('#rfq-capacity');
     const typeSelect = $('#rfq-type');
     if (!capField) return;
 
     if (state.prefillSource === 'estimator') {
-      if (typeSelect) {
-        typeSelect.selectedIndex = state.estimator.mode === 'on-grid' ? 0 : 1;
-      }
+      if (typeSelect) typeSelect.selectedIndex = state.estimator.mode === 'on-grid' ? 0 : 1;
       capField.value =
-        state.lang === 'ar'
-          ? state.estimator.lastSummaryAr
-          : state.estimator.lastSummaryEn;
+        state.lang === 'ar' ? state.estimator.lastSummaryAr : state.estimator.lastSummaryEn;
     } else if (typeof state.prefillSource === 'object' && state.prefillSource.type === 'project') {
       const proj = currentCopy().projects.items.find((p) => p.id === state.prefillSource.projectId);
       if (proj) {
@@ -821,44 +748,37 @@
         }
         capField.value =
           state.lang === 'ar'
-            ? `أرغب في عرض سعر لمحطة مماثلة لـ:\n• المشروع: ${proj.title}\n• القدرة: ${proj.capacity}\n• الألواح: ${proj.modules}\n• الإنفرتر: ${proj.inverter}`
+            ? `أرغب في عرض سعر لمواصفات مماثلة لـ:\n• المشروع: ${proj.title}\n• القدرة: ${proj.capacity}\n• الألواح: ${proj.modules}\n• الإنفرتر: ${proj.inverter}`
             : `Requesting quotation for a system similar to:\n• Reference: ${proj.title}\n• Capacity: ${proj.capacity}\n• Modules: ${proj.modules}\n• Inverter: ${proj.inverter}`;
       }
-    } else if (force) {
-      capField.value = '';
     }
   }
 
   // --------------------------------------------------------------------------
-  // 9. PROCESS TIMELINE (01 — 05 BAREEQ SPECTRUM PROGRESSION)
+  // 9. 5-STAGE EPC TIMELINE
   // --------------------------------------------------------------------------
   function renderProcess() {
-    const copy = currentCopy();
     const container = $('#process-steps');
     if (!container) return;
-
-    container.innerHTML = copy.process.steps
-      .map((step, idx) => {
-        const badgeClass = idx < 2 ? 'badge-gold' : 'badge-emerald';
-        const dotColor =
-          idx < 2 ? 'var(--brand-gold)' : idx === 2 ? 'var(--brand-lime)' : 'var(--brand-emerald)';
-        return `
-        <div class="studio-card p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between border-b hairline-border pb-3">
-            <span class="w-8 h-8 ${badgeClass} flex items-center justify-center font-metric font-bold text-xs">${step.num}</span>
-            <span class="w-2 h-2 rounded-full" style="background-color: ${dotColor};"></span>
+    container.innerHTML = currentCopy().process.steps
+      .map(
+        (step, idx) => `
+        <div class="bento-card reveal" style="--stagger:${idx * 60}ms;">
+          <div class="card-top-meta" style="padding-bottom:12px;border-bottom:1px solid var(--border-subtle);">
+            <span class="mono step-badge">${step.num}</span>
+            <span style="width:6px;height:6px;background:var(--text-primary);"></span>
           </div>
-          <div class="space-y-2 flex-1">
-            <h3 class="font-display font-bold text-sm sm:text-base text-main leading-snug">${step.title}</h3>
-            <p class="text-xs sm:text-sm text-sub leading-relaxed">${step.desc}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+            <h3 style="font-size:1.05rem;">${step.title}</h3>
+            <p class="text-sub" style="font-size:0.875rem;">${step.desc}</p>
           </div>
-        </div>`;
-      })
+        </div>`
+      )
       .join('');
   }
 
   // --------------------------------------------------------------------------
-  // 10. CONTACT / RFQ FORM LOCALIZATION & SUBMISSION
+  // 10. VALIDATED RFQ FORM & LOCALIZATION
   // --------------------------------------------------------------------------
   function renderFormLocalization() {
     const f = currentCopy().contact.form;
@@ -874,31 +794,75 @@
     if (capEl) capEl.placeholder = f.capacityPlaceholder;
 
     if (typeEl) {
-      const currentIdx = typeEl.selectedIndex >= 0 ? typeEl.selectedIndex : 0;
-      typeEl.innerHTML = f.projectTypes
-        .map((opt) => `<option value="${opt}">${opt}</option>`)
-        .join('');
-      typeEl.selectedIndex = Math.min(currentIdx, f.projectTypes.length - 1);
+      const idx = typeEl.selectedIndex >= 0 ? typeEl.selectedIndex : 0;
+      typeEl.innerHTML = f.projectTypes.map((opt) => `<option value="${opt}">${opt}</option>`).join('');
+      typeEl.selectedIndex = Math.min(idx, f.projectTypes.length - 1);
+    }
+  }
+
+  function clearFormErrors() {
+    ['name', 'phone', 'location', 'capacity'].forEach((field) => {
+      const input = $(`#rfq-${field}`);
+      const err = $(`#err-${field}`);
+      if (input) input.classList.remove('is-invalid');
+      if (err) {
+        err.textContent = '';
+        err.classList.remove('is-visible');
+      }
+    });
+  }
+
+  function setFieldError(field, msg) {
+    const input = $(`#rfq-${field}`);
+    const err = $(`#err-${field}`);
+    if (input) input.classList.add('is-invalid');
+    if (err) {
+      err.textContent = msg;
+      err.classList.add('is-visible');
     }
   }
 
   function handleFormSubmit(e) {
     e.preventDefault();
+    clearFormErrors();
+
+    const copy = currentCopy().contact.form;
     const isAr = state.lang === 'ar';
+
     const name = $('#rfq-name').value.trim();
     const phone = $('#rfq-phone').value.trim();
     const type = $('#rfq-type').value;
     const location = $('#rfq-location').value.trim();
     const capacity = $('#rfq-capacity').value.trim();
 
+    let valid = true;
+    if (name.length < 2) {
+      setFieldError('name', copy.errors.name);
+      valid = false;
+    }
+    if (phone.replace(/\D/g, '').length < 8) {
+      setFieldError('phone', copy.errors.phone);
+      valid = false;
+    }
+    if (location.length < 2) {
+      setFieldError('location', copy.errors.location);
+      valid = false;
+    }
+    if (capacity.length < 3) {
+      setFieldError('capacity', copy.errors.capacity);
+      valid = false;
+    }
+
+    if (!valid) return;
+
     const msg = isAr
-      ? `السلام عليكم م. إياد القعقاعي، طلب عرض سعر جديد من الموقع:\n• الاسم: ${name}\n• رقم التواصل: ${phone}\n• نوع النظام: ${type}\n• الموقع: ${location}\n• التفاصيل والقدرة:\n${capacity}`
-      : `Hello Eng. Eyad Al-Qa'qa'i, new quotation request from portfolio:\n• Name: ${name}\n• Phone: ${phone}\n• System Type: ${type}\n• Location: ${location}\n• Capacity & Notes:\n${capacity}`;
+      ? `السلام عليكم م. إياد القعقاعي، طلب عرض سعر جديد:\n• الاسم: ${name}\n• رقم التواصل: ${phone}\n• نوع النظام: ${type}\n• الموقع: ${location}\n• التفاصيل والقدرة:\n${capacity}`
+      : `Hello Eng. Eyad Al-Qa'qa'i, new quotation request:\n• Name: ${name}\n• Phone: ${phone}\n• System Type: ${type}\n• Location: ${location}\n• Capacity & Notes:\n${capacity}`;
 
     const statusEl = $('#rfq-status');
     if (statusEl) {
-      statusEl.textContent = currentCopy().contact.form.successMsg;
-      statusEl.classList.remove('hidden');
+      statusEl.textContent = copy.successMsg;
+      statusEl.style.display = 'block';
     }
 
     const url = `https://wa.me/${DATA.profile.primaryWhatsApp}?text=${encodeURIComponent(msg)}`;
@@ -906,111 +870,59 @@
   }
 
   // --------------------------------------------------------------------------
-  // 11. SCROLL PROGRESS, SCROLLSPY, CURSOR SPOTLIGHT & COPY BUTTONS
+  // 11. COPY-TO-CLIPBOARD TOAST, SCROLLSPY & REVEAL OBSERVERS
   // --------------------------------------------------------------------------
-  function updateScrollTelemetry() {
-    const doc = document.documentElement;
-    const scrollTop = window.scrollY || doc.scrollTop;
-    const maxScroll = doc.scrollHeight - doc.clientHeight;
-    const progress = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+  let toastTimer = null;
+  function showToast(text) {
+    const toast = $('#copy-toast');
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+  }
 
-    const bar = $('#scroll-progress');
-    if (bar) bar.style.width = `${progress}%`;
+  function initCopyButtons() {
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const val = btn.getAttribute('data-copy');
+      if (!val) return;
 
-    const sections = $$('main section[id]');
-    let currentId = 'home';
-    const triggerOffset = 140;
-    sections.forEach((sec) => {
-      if (scrollTop >= sec.offsetTop - triggerOffset) {
-        currentId = sec.id;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+        }
+        showToast(`${currentCopy().contact.toastCopied}: ${val}`);
+      } catch (_) {
+        showToast(val);
       }
     });
+  }
 
-    $$('.nav-link').forEach((link) => {
-      const target = link.getAttribute('data-section');
-      link.classList.toggle('active', target === currentId);
+  function updateScrollSpy() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const sections = $$('main section[id]');
+    let activeId = 'home';
+    sections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - 130) activeId = sec.id;
     });
-
+    $$('.nav-link').forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
+    });
     revealVisibleNow();
   }
 
   function revealVisibleNow() {
     const vh = window.innerHeight || 900;
     $$('.reveal:not(.is-visible)').forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= vh * 0.96) {
+      if (el.getBoundingClientRect().top <= vh * 0.96) {
         el.classList.add('is-visible');
       }
     });
   }
 
-  function initSpotlightTracking() {
-    document.addEventListener(
-      'mousemove',
-      (e) => {
-        const card = e.target.closest('.studio-card');
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      },
-      { passive: true }
-    );
-  }
-
-  function initCopyButtons() {
-    document.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.copy-phone-btn');
-      if (!btn) return;
-      const text = btn.getAttribute('data-copy');
-      if (!text) return;
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        }
-        const origHtml = btn.innerHTML;
-        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald" stroke-width="2"></i>`;
-        refreshIcons();
-        setTimeout(() => {
-          btn.innerHTML = origHtml;
-          refreshIcons();
-        }, 1400);
-      } catch (_) {
-        // Ignore clipboard denial in restricted frames
-      }
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 12. MOBILE DRAWER & OBSERVERS
-  // --------------------------------------------------------------------------
-  function initMobileDrawer() {
-    const openBtn = $('#mobile-menu-open');
-    const closeBtn = $('#mobile-menu-close');
-    const overlay = $('#mobile-drawer-overlay');
-    const drawer = $('#mobile-drawer');
-
-    const open = () => {
-      overlay.classList.add('open');
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    };
-
-    const close = () => {
-      overlay.classList.remove('open');
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    };
-
-    if (openBtn) openBtn.addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    if (overlay) overlay.addEventListener('click', close);
-    $$('.mobile-nav-link').forEach((link) => link.addEventListener('click', close));
-  }
-
   function initObservers() {
-    const revealEls = $$('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver(
         (entries) => {
@@ -1023,7 +935,7 @@
         },
         { threshold: 0.04 }
       );
-      revealEls.forEach((el) => revealObs.observe(el));
+      $$('.reveal').forEach((el) => revealObs.observe(el));
 
       const kpiStrip = $('#kpi-strip');
       if (kpiStrip) {
@@ -1039,30 +951,47 @@
         kpiObs.observe(kpiStrip);
       }
     } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
+      $$('.reveal').forEach((el) => el.classList.add('is-visible'));
       animateKPIs();
     }
-
     revealVisibleNow();
   }
 
+  function initMobileDrawer() {
+    const openBtn = $('#mobile-menu-open');
+    const closeBtn = $('#mobile-menu-close');
+    const drawer = $('#mobile-drawer');
+
+    const open = () => {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    if (openBtn) openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    $$('.mobile-nav-link').forEach((link) => link.addEventListener('click', close));
+  }
+
   // --------------------------------------------------------------------------
-  // 13. EVENT BINDINGS & BOOTSTRAP
+  // 12. EVENT BINDINGS & BOOTSTRAP
   // --------------------------------------------------------------------------
   function bindEvents() {
-    const themeBtn = $('#theme-toggle');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-    }
+    $('#theme-toggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
 
-    const langBtn = $('#lang-toggle');
-    if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        applyLanguage(state.lang === 'ar' ? 'en' : 'ar');
+    $$('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-set-lang'));
       });
-    }
+    });
 
     $('#est-mode-ongrid').addEventListener('click', () => {
       state.estimator.mode = 'on-grid';
@@ -1099,48 +1028,41 @@
     $$('.est-watt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.estimator.panelWatt = Number(btn.getAttribute('data-watt'));
-        $$('.est-watt-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        $$('.est-watt-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
         calculateEstimator();
       });
     });
 
     $('#est-prefill-btn').addEventListener('click', () => {
       state.prefillSource = 'estimator';
-      syncPrefilledContactNotes(true);
+      syncPrefilledContactNotes();
       $('#contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    const capField = $('#rfq-capacity');
-    if (capField) {
-      capField.addEventListener('input', () => {
-        state.prefillSource = null;
-      });
-    }
+    $('#rfq-capacity').addEventListener('input', () => {
+      state.prefillSource = null;
+    });
 
     $('#modal-close-btn').addEventListener('click', closeProjectModal);
     $('#modal-dismiss-btn').addEventListener('click', closeProjectModal);
     $('#project-modal').addEventListener('click', (e) => {
       if (e.target.id === 'project-modal') closeProjectModal();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.activeModalProjectId) closeProjectModal();
-    });
+    document.addEventListener('keydown', handleModalFocusTrap);
 
     $('#rfq-form').addEventListener('submit', handleFormSubmit);
-    window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initPortrait();
-    renderMarquee();
     initMobileDrawer();
-    initSpotlightTracking();
     initCopyButtons();
     bindEvents();
     applyTheme(state.theme);
     applyLanguage(state.lang);
     initObservers();
-    updateScrollTelemetry();
+    updateScrollSpy();
   });
 })();

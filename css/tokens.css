@@ -1,0 +1,90 @@
+/* ==========================================================================
+   DESIGN TOKENS — PURE MONOCHROME ARCHITECTURAL SYSTEM (v4)
+   Obsidian Dark Mode (Default) & Gallery Light Mode
+   8px Spatial Rhythm | Fluid Type Scale | Swiss/Editorial Motion Tokens
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #050505;
+  --bg-surface: #0D0D0F;
+  --bg-elevated: #16161A;
+  --bg-glass: rgba(5, 5, 5, 0.84);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  --accent-solid-bg: #FFFFFF;
+  --accent-solid-fg: #050505;
+
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --backdrop-overlay: rgba(5, 5, 5, 0.86);
+  --vignette-edge: rgba(5, 5, 5, 0.72);
+  --slider-track: rgba(255, 255, 255, 0.18);
+  --shadow-dialog: 0 32px 96px rgba(0, 0, 0, 0.90);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F7F7F8;
+  --bg-elevated: #ECECEF;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+
+  --border-subtle: rgba(9, 9, 11, 0.10);
+  --border-strong: rgba(9, 9, 11, 0.30);
+
+  --accent-solid-bg: #09090B;
+  --accent-solid-fg: #FFFFFF;
+
+  --grid-line: rgba(9, 9, 11, 0.035);
+  --backdrop-overlay: rgba(9, 9, 11, 0.72);
+  --vignette-edge: rgba(9, 9, 11, 0.28);
+  --slider-track: rgba(9, 9, 11, 0.16);
+  --shadow-dialog: 0 32px 96px rgba(9, 9, 11, 0.18);
+}
+
+:root {
+  /* Typography Stacks */
+  --font-display-ltr: 'Space Grotesk', sans-serif;
+  --font-body-ltr: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Fluid Modular Type Scale */
+  --ts-h1: clamp(2.5rem, 6vw, 5.25rem);
+  --ts-h2: clamp(1.85rem, 3.5vw, 3rem);
+  --ts-h3: 1.25rem;
+  --ts-body: 1rem;
+  --ts-sm: 0.875rem;
+  --ts-micro: 0.75rem;
+
+  /* Strict 8px Spatial Rhythm */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-12: 96px;
+  --sp-16: 128px;
+  --section-py: clamp(5rem, 10vw, 8.5rem);
+
+  /* Layout Container & Header */
+  --container-max: 1320px;
+  --gutter: 24px;
+  --header-h: 72px;
+
+  /* Motion Physics */
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-theme: 280ms;
+  --dur-ui: 300ms;
+  --dur-press: 100ms;
+}

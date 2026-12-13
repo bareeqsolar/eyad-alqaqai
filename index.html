@@ -3,32 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إياد القعقاعي — خبير ومهندس أنظمة ومحطات الطاقة الشمسية | بريق</title>
+  <title>إياد القعقاعي — خبير ومهندس أنظمة ومحطات الطاقة الشمسية | Eyad Al-Qa'qa'i</title>
   <meta
     name="description"
-    content="Executive portfolio of Eyad Al-Qa'qa'i (إياد القعقاعي) — BAREEQ Solar Energy Solutions: PVsyst engineering, Tier-1 procurement, and turnkey EPC solar power plants."
+    content="Architectural portfolio of Eyad Al-Qa'qa'i (إياد القعقاعي) — Solar Energy & PV Systems Specialist delivering bankable PVsyst engineering, Tier-1 procurement, and turnkey EPC solar stations."
   />
   <meta name="author" content="Eyad Al-Qa'qa'i" />
-  <meta name="theme-color" content="#040806" />
+  <meta name="theme-color" content="#050505" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Eyad Al-Qa'qa'i | إياد القعقاعي — BAREEQ Solar Energy Solutions" />
-  <meta property="og:description" content="Turnkey On-Grid, Hybrid BESS, and Agricultural Solar Pumping EPC Engineering. Contact: 01277946856 / 01108425081." />
+  <meta property="og:title" content="Eyad Al-Qa'qa'i | إياد القعقاعي — Solar Energy & PV Systems Specialist" />
+  <meta property="og:description" content="Turnkey On-Grid, Hybrid BESS, and Agricultural Solar Pumping EPC Engineering. Direct: 01277946856 / 01108425081." />
   <meta property="og:image" content="./assets/images/eyad-profile.jpg" />
 
-  <!-- Official BAREEQ Emblem Favicon -->
-  <link rel="icon" type="image/png" href="./assets/images/bareeq-mark.png" />
+  <!-- Pure Monochrome Architectural SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-weight='700' font-size='24'%3EEQ%3C/text%3E%3C/svg%3E"
+  />
 
-  <!-- Google Fonts: Cairo (Arabic RTL), Space Grotesk (Display & Metrics), Inter (English Body) -->
+  <!-- Google Fonts: Space Grotesk, Inter, Cairo, JetBrains Mono (display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Pre-paint Theme & Language Initialization (Prevents Flash) -->
+  <!-- Pre-paint Theme & Language Initialization (Zero FOUC) -->
   <script>
     (function () {
       var savedTheme = localStorage.getItem('eyad_theme') || 'dark';
@@ -39,39 +43,27 @@
     })();
   </script>
 
-  <!-- Tailwind CSS (Zero-Build CDN) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- BAREEQ Dual-Theme Luxury Stylesheet -->
+  <!-- Zero-Build Modular CSS3 Architecture -->
+  <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body class="pv-grid-bg antialiased">
-  <!-- Top BAREEQ Gradient Reading Progress Hairline -->
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body>
 
   <!-- ======================================================================
-       A. SLEEK 72px GLASS NAVBAR WITH OFFICIAL BAREEQ EMBLEM
+       A. STICKY 72px ARCHITECTURAL GLASS HEADER
        ====================================================================== -->
-  <header class="site-header sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-      <!-- Brand Emblem + Wordmark -->
-      <a href="#home" class="flex items-center gap-3 group focus:outline-none shrink-0">
-        <div class="w-10 h-10 rounded-[3px] border hairline-border bg-[var(--bg-surface)] flex items-center justify-center p-1 group-hover:border-[var(--brand-gold)] transition-colors">
-          <img
-            src="./assets/images/bareeq-mark.png"
-            alt="BAREEQ Solar Emblem"
-            class="w-full h-full object-contain"
-          />
-        </div>
-        <div class="leading-tight">
-          <div id="nav-brand-name" class="font-display font-bold text-sm sm:text-base text-main"></div>
-          <div id="nav-brand-role" class="text-[11px] text-sub hidden sm:block"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">EQ</div>
+        <div class="brand-text">
+          <span id="nav-brand-name" class="brand-name"></span>
+          <span id="nav-brand-role" class="brand-role"></span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links (ScrollSpy Active) -->
-      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-[13px] font-medium">
-        <a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home"></a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-section="home" data-i18n="nav.home"></a>
         <a href="#about" class="nav-link" data-section="about" data-i18n="nav.about"></a>
         <a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills"></a>
         <a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects"></a>
@@ -80,416 +72,305 @@
         <a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact"></a>
       </nav>
 
-      <!-- Utility Cluster -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button
-          id="lang-toggle"
-          type="button"
-          class="icon-btn h-9 px-3 text-xs font-metric font-semibold tracking-wider uppercase"
-          aria-label="Switch Language"
-        >
-          <span id="lang-toggle-label">EN</span>
+      <div class="header-actions">
+        <!-- Segmented AR | EN Language Toggle -->
+        <div class="segmented-control" role="group" aria-label="Language Switcher">
+          <button type="button" class="seg-btn mono" data-set-lang="ar" aria-pressed="true">AR</button>
+          <button type="button" class="seg-btn mono" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle Light/Dark Theme">
+          <i id="theme-icon" data-lucide="sun" width="18" height="18" stroke-width="1.5"></i>
         </button>
 
-        <button
-          id="theme-toggle"
-          type="button"
-          class="icon-btn w-9 h-9"
-          aria-label="Toggle Light/Dark Theme"
-        >
-          <i id="theme-icon" data-lucide="sun" class="w-4 h-4" stroke-width="1.6"></i>
-        </button>
+        <a href="#contact" class="btn-primary header-cta" data-i18n="nav.cta"></a>
 
-        <a
-          href="#contact"
-          class="btn-primary hidden md:inline-flex h-9 px-4 text-xs"
-          data-i18n="nav.cta"
-        ></a>
-
-        <button
-          id="mobile-menu-open"
-          type="button"
-          class="icon-btn xl:hidden w-9 h-9"
-          aria-label="Open Navigation Menu"
-        >
-          <i data-lucide="menu" class="w-4 h-4" stroke-width="1.6"></i>
+        <button id="mobile-menu-open" type="button" class="icon-btn mobile-menu-trigger" aria-label="Open Navigation Menu">
+          <i data-lucide="menu" width="18" height="18" stroke-width="1.5"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Slide-Out Drawer -->
-  <div id="mobile-drawer-overlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
-  <aside id="mobile-drawer" class="mobile-drawer p-6" aria-label="Mobile Navigation">
-    <div class="flex items-center justify-between pb-5 border-b hairline-border">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 border hairline-border bg-[var(--bg-surface)] flex items-center justify-center p-1">
-          <img src="./assets/images/bareeq-mark.png" alt="BAREEQ" class="w-full h-full object-contain" />
-        </div>
-        <span id="drawer-brand-name" class="font-display font-bold text-base"></span>
+  <!-- Full-Screen Monochrome Slide-Over Mobile Drawer -->
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="brand-lockup">
+        <div class="brand-mark">EQ</div>
+        <span id="drawer-brand-name" class="brand-name"></span>
       </div>
-      <button id="mobile-menu-close" type="button" class="icon-btn w-9 h-9" aria-label="Close Menu">
-        <i data-lucide="x" class="w-4 h-4" stroke-width="1.6"></i>
+      <button id="mobile-menu-close" type="button" class="icon-btn" aria-label="Close Navigation Menu">
+        <i data-lucide="x" width="18" height="18" stroke-width="1.5"></i>
       </button>
     </div>
 
-    <nav class="flex flex-col gap-1 py-6 flex-1">
-      <a href="#home" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.home"></a>
-      <a href="#about" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.about"></a>
-      <a href="#skills" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.skills"></a>
-      <a href="#projects" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.projects"></a>
-      <a href="#estimator" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.estimator"></a>
-      <a href="#process" class="mobile-nav-link py-3 px-2 border-b hairline-border text-base font-medium text-main hover:opacity-75" data-i18n="nav.process"></a>
-      <a href="#contact" class="mobile-nav-link py-3 px-2 text-base font-medium text-main hover:opacity-75" data-i18n="nav.contact"></a>
+    <nav class="mobile-drawer-nav">
+      <a href="#home" class="mobile-nav-link" data-i18n="nav.home"></a>
+      <a href="#about" class="mobile-nav-link" data-i18n="nav.about"></a>
+      <a href="#skills" class="mobile-nav-link" data-i18n="nav.skills"></a>
+      <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects"></a>
+      <a href="#estimator" class="mobile-nav-link" data-i18n="nav.estimator"></a>
+      <a href="#process" class="mobile-nav-link" data-i18n="nav.process"></a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact"></a>
     </nav>
 
-    <div class="pt-4 border-t hairline-border space-y-3">
-      <a href="#contact" class="mobile-nav-link btn-primary w-full py-3 text-sm" data-i18n="nav.cta"></a>
-      <div class="flex items-center justify-between text-xs text-sub font-metric pt-1">
-        <a href="tel:+201277946856" class="ltr-inline hover:text-[var(--brand-gold)]">01277946856</a>
-        <span>|</span>
-        <a href="tel:+201108425081" class="ltr-inline hover:text-[var(--brand-emerald)]">01108425081</a>
+    <div class="mobile-drawer-foot">
+      <a href="#contact" class="mobile-nav-link btn-primary full-w" data-i18n="nav.cta"></a>
+      <div class="slider-ticks mono">
+        <a href="tel:+201277946856" class="ltr-inline">01277946856</a>
+        <a href="tel:+201108425081" class="ltr-inline">01108425081</a>
       </div>
     </div>
   </aside>
 
   <main>
     <!-- ====================================================================
-         B. EXECUTIVE HERO SECTION (1440x900 ABOVE-THE-FOLD FIT)
+         B. EXECUTIVE SPLIT HERO & TELEMETRY KPI STRIP
          ==================================================================== -->
-    <section id="home" class="hero-atmosphere border-b hairline-border pt-7 pb-8 lg:pt-9 lg:pb-10">
-      <!-- Subtle BAREEQ Watermark behind Portrait -->
-      <img
-        src="./assets/images/bareeq-mark.png"
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none select-none hidden lg:block absolute top-6 inset-inline-end-6 w-[420px] h-[420px] object-contain opacity-[0.045] z-0"
-      />
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-          <!-- Editorial Content Column -->
-          <div class="lg:col-span-7 space-y-5">
-            <!-- Status Pill with Glowing Emerald Beacon -->
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 badge-gold text-xs font-medium">
-              <span class="status-dot shrink-0"></span>
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Editorial Column (7 cols) -->
+          <div class="hero-copy">
+            <div class="availability-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
               <span data-i18n="hero.status"></span>
             </div>
 
-            <div class="space-y-3">
-              <p class="font-metric text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold" data-i18n="hero.eyebrow"></p>
-              <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-[1.06] text-main" data-i18n="hero.name"></h1>
-              <p class="text-sm sm:text-base text-sub max-w-2xl leading-relaxed" data-i18n="hero.subtitle"></p>
-            </div>
+            <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+            <h1 data-i18n="hero.name"></h1>
+            <p class="lead-copy" data-i18n="hero.subtitle"></p>
 
-            <!-- Dual High-Contrast CTAs -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a href="#projects" class="btn-primary px-6 py-3 text-sm">
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn-primary">
                 <span data-i18n="hero.ctaPrimary"></span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4" stroke-width="1.8"></i>
+                <i data-lucide="arrow-right" class="btn-arrow dir-icon" width="16" height="16" stroke-width="1.5"></i>
               </a>
-              <a href="#contact" class="btn-outline px-6 py-3 text-sm">
-                <i data-lucide="message-square" class="w-4 h-4 text-brand-emerald" stroke-width="1.6"></i>
+              <a href="#contact" class="btn-secondary">
+                <i data-lucide="message-square" width="16" height="16" stroke-width="1.5"></i>
                 <span data-i18n="hero.ctaSecondary"></span>
               </a>
             </div>
 
-            <!-- Direct Phone Strip with 1-Click Copy -->
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs sm:text-sm text-sub border-t hairline-border max-w-xl">
-              <div class="inline-flex items-center gap-2">
-                <a href="tel:+201277946856" class="inline-flex items-center gap-1.5 hover:text-[var(--brand-gold)] transition-colors">
-                  <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-gold" stroke-width="1.6"></i>
-                  <span class="font-metric font-semibold ltr-inline text-main">01277946856</span>
-                </a>
-                <button type="button" class="copy-phone-btn text-[11px] px-1.5 py-0.5 border hairline-border hover:border-[var(--brand-gold)] text-dim hover:text-[var(--brand-gold)] transition-colors" data-copy="01277946856" aria-label="Copy 01277946856">
-                  <i data-lucide="copy" class="w-3 h-3" stroke-width="1.6"></i>
+            <div class="hero-contact-strip">
+              <div class="phone-chip">
+                <i data-lucide="phone" width="14" height="14" stroke-width="1.5"></i>
+                <a href="tel:+201277946856" class="mono fw-600 ltr-inline">01277946856</a>
+                <button type="button" class="icon-btn copy-btn" style="min-width:30px;min-height:30px" data-copy="01277946856" aria-label="Copy 01277946856">
+                  <i data-lucide="copy" width="12" height="12" stroke-width="1.5"></i>
                 </button>
               </div>
-              <div class="inline-flex items-center gap-2">
-                <a href="tel:+201108425081" class="inline-flex items-center gap-1.5 hover:text-[var(--brand-emerald)] transition-colors">
-                  <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-emerald" stroke-width="1.6"></i>
-                  <span class="font-metric font-semibold ltr-inline text-main">01108425081</span>
-                </a>
-                <button type="button" class="copy-phone-btn text-[11px] px-1.5 py-0.5 border hairline-border hover:border-[var(--brand-emerald)] text-dim hover:text-[var(--brand-emerald)] transition-colors" data-copy="01108425081" aria-label="Copy 01108425081">
-                  <i data-lucide="copy" class="w-3 h-3" stroke-width="1.6"></i>
+              <div class="phone-chip">
+                <i data-lucide="phone" width="14" height="14" stroke-width="1.5"></i>
+                <a href="tel:+201108425081" class="mono fw-600 ltr-inline">01108425081</a>
+                <button type="button" class="icon-btn copy-btn" style="min-width:30px;min-height:30px" data-copy="01108425081" aria-label="Copy 01108425081">
+                  <i data-lucide="copy" width="12" height="12" stroke-width="1.5"></i>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Personal Portrait Stage (Full-Color Studio Grade + Solar Gold Brackets) -->
-          <div class="lg:col-span-5">
-            <div class="max-w-[348px] mx-auto">
-              <div class="portrait-frame aspect-[4/4.6] w-full">
-                <!-- Solar Gold Corner Registration Brackets -->
-                <span class="corner-bracket corner-tl"></span>
-                <span class="corner-bracket corner-tr"></span>
-                <span class="corner-bracket corner-bl"></span>
-                <span class="corner-bracket corner-br"></span>
+          <!-- Portrait Column (5 cols) -->
+          <!--
+            ===================================================================
+            PORTRAIT PHOTO REPLACEMENT GUIDE:
+            - Fixed path: ./assets/images/eyad-profile.jpg
+            - Ideal resolution: 800x1000px (4:5 vertical ratio).
+            - Replace the file keeping the exact filename. If absent, the
+              monochrome SVG monogram fallback displays automatically.
+            ===================================================================
+          -->
+          <div class="portrait-stage">
+            <div class="portrait-frame">
+              <span class="reg-mark reg-tl" aria-hidden="true"></span>
+              <span class="reg-mark reg-tr" aria-hidden="true"></span>
+              <span class="reg-mark reg-bl" aria-hidden="true"></span>
+              <span class="reg-mark reg-br" aria-hidden="true"></span>
 
-                <img
-                  id="hero-portrait-img"
-                  src="./assets/images/eyad-profile.jpg"
-                  alt="Eyad Al-Qa'qa'i — Solar Energy & PV Systems Specialist"
-                  class="portrait-img"
-                  loading="eager"
-                />
-
-                <!-- Bareeq Emblem Fallback -->
-                <div
-                  id="hero-portrait-fallback"
-                  class="hidden absolute inset-0 pv-grid-fine flex flex-col items-center justify-center p-8 text-center surface-card z-10"
-                >
-                  <img src="./assets/images/bareeq-mark.png" alt="BAREEQ" class="w-24 h-24 object-contain mb-3" />
-                  <p class="font-metric text-xs uppercase tracking-widest text-sub">./assets/images/eyad-profile.jpg</p>
-                </div>
-
-                <!-- Editorial Caption Strip with Mini Bareeq Stamp -->
-                <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#040806]/95 via-[#040806]/70 to-transparent text-white z-[3]">
-                  <div class="flex items-center justify-between gap-2 text-[10px] font-metric tracking-widest uppercase">
-                    <span class="inline-flex items-center gap-1.5">
-                      <img src="./assets/images/bareeq-mark.png" alt="" class="w-3.5 h-3.5 object-contain" />
-                      <span data-i18n="hero.portraitCaption"></span>
-                    </span>
-                    <span class="text-[#FDE047] font-semibold" data-i18n="hero.portraitCoords"></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- External Credential Tags -->
-              <div id="hero-badges" class="mt-3 flex flex-wrap gap-1.5 justify-center"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Impact KPI Executive Dock (4 Columns with BAREEQ Icons & Gradient Numbers) -->
-        <div class="mt-8 lg:mt-10 border hairline-border surface-obsidian rounded-[3px]">
-          <div id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x rtl:divide-x-reverse divide-[var(--border-hairline)]"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ARCHITECTURAL TIER-1 & STANDARDS MARQUEE STRIP
-         ==================================================================== -->
-    <div class="marquee-wrapper py-3.5 select-none" aria-label="Tier-1 Solar Ecosystem">
-      <div id="marquee-track" class="marquee-track items-center"></div>
-    </div>
-
-    <!-- ====================================================================
-         C. EDITORIAL ABOUT, MANIFESTO & OFFICIAL BAREEQ LOGO PLAQUE
-         ==================================================================== -->
-    <section id="about" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div class="lg:col-span-5 reveal space-y-6 lg:sticky lg:top-24">
-            <div>
-              <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="about.sectionIndex"></p>
-              <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight text-main mb-4" data-i18n="about.title"></h2>
-              <p class="text-base font-medium text-sub leading-relaxed" data-i18n="about.lead"></p>
-            </div>
-
-            <blockquote class="border-s-2 border-[var(--brand-gold)] ps-4 py-1 text-sm sm:text-base italic text-main leading-relaxed" data-i18n="about.manifestoQuote"></blockquote>
-
-            <!-- Verified Standards Strip -->
-            <div id="about-standards" class="flex flex-wrap gap-1.5"></div>
-
-            <!-- Official BAREEQ Full Brand Logo Plaque (Sharp in Both Dark & Light Modes) -->
-            <div class="bareeq-plaque p-4 flex items-center gap-4 max-w-sm">
               <img
-                src="./assets/images/bareeq-logo.png"
-                alt="BAREEQ Solar Energy Solutions"
-                class="w-16 h-auto object-contain shrink-0"
+                id="hero-portrait-img"
+                src="./assets/images/eyad-profile.jpg"
+                alt="Eyad Al-Qa'qa'i — Solar Energy & PV Systems Specialist"
+                class="portrait-img"
+                loading="eager"
               />
-              <div class="border-s border-[#0F3D1E]/15 ps-3.5 min-w-0">
-                <p class="font-metric text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A6700]" data-i18n="about.plaqueCaption"></p>
-                <p class="font-display font-bold text-sm text-[#072113] mt-0.5" data-i18n="brand.affiliation"></p>
-                <p class="font-metric text-[11px] text-[#2F4D3C] ltr-inline mt-0.5">01277946856 · 01108425081</p>
+
+              <div id="hero-portrait-fallback" class="portrait-fallback is-hidden" aria-hidden="true">
+                <svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <rect x="6" y="6" width="84" height="84" />
+                  <line x1="6" y1="48" x2="90" y2="48" stroke-opacity="0.25" />
+                  <line x1="48" y1="6" x2="48" y2="90" stroke-opacity="0.25" />
+                  <text x="48" y="55" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">EQ</text>
+                </svg>
+                <span class="mono" style="font-size:11px">./assets/images/eyad-profile.jpg</span>
+              </div>
+
+              <div class="portrait-caption mono">
+                <span data-i18n="hero.portraitCaption"></span>
+                <span data-i18n="hero.portraitCoords"></span>
               </div>
             </div>
+
+            <div id="hero-badges" class="spec-tags"></div>
+          </div>
+        </div>
+
+        <!-- 4-Column Bordered Telemetry KPI Bar -->
+        <div id="kpi-strip" class="bento-frame kpi-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         C. ENGINEERING POSITIONING (ABOUT)
+         ==================================================================== -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-sticky reveal">
+            <p class="eyebrow" data-i18n="about.sectionIndex"></p>
+            <h2 data-i18n="about.title"></h2>
+            <p class="lead-copy" data-i18n="about.lead"></p>
+            <blockquote class="about-quote" data-i18n="about.quote"></blockquote>
           </div>
 
-          <div class="lg:col-span-7 space-y-6 reveal">
-            <div id="about-paragraphs" class="space-y-4 text-sub text-base leading-relaxed"></div>
-
-            <!-- 4 Interactive Spotlight Engineering Pillars -->
-            <div id="about-pillars" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3"></div>
+          <div class="about-narrative reveal">
+            <div id="about-paragraphs" class="about-narrative"></div>
+            <div id="about-pillars" class="bento-frame pillars-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         D. COMPREHENSIVE SOLAR ENERGY SKILLS MATRIX (6 CORE DOMAINS)
+         D. COMPLETE SOLAR ENERGY SKILLS MATRIX (FILTERABLE BENTO GRID)
          ==================================================================== -->
-    <section id="skills" class="py-16 sm:py-24 border-b hairline-border">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-8 reveal">
-          <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="skills.sectionIndex"></p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="skills.title"></h2>
-          <p class="text-sub text-base" data-i18n="skills.subtitle"></p>
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="skills.sectionIndex"></p>
+          <h2 data-i18n="skills.title"></h2>
+          <p class="lead-copy" data-i18n="skills.subtitle"></p>
         </div>
 
-        <!-- Single-Row Scrollable Domain Tabs -->
-        <div id="skills-tabs" class="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-2 mb-8 reveal" role="tablist"></div>
-
-        <!-- Architectural Spotlight Bento Grid -->
-        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="skills-tabs" class="segmented-control segmented-scroll reveal" role="tablist"></div>
+        <div id="skills-grid" class="bento-frame skills-bento"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         E. FEATURED PROJECTS GALLERY (MONOCHROME PHOTOGRAPHY + MODAL)
+         E. INTERACTIVE CASE STUDIES & ARCHITECTURAL MODAL
          ==================================================================== -->
-    <section id="projects" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
-          <div class="max-w-2xl">
-            <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="projects.sectionIndex"></p>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="projects.title"></h2>
-            <p class="text-sub text-base" data-i18n="projects.subtitle"></p>
+    <section id="projects" class="section-block">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div class="section-header">
+            <p class="eyebrow" data-i18n="projects.sectionIndex"></p>
+            <h2 data-i18n="projects.title"></h2>
+            <p class="lead-copy" data-i18n="projects.subtitle"></p>
           </div>
-
-          <!-- Single-Row Category Filter Bar -->
-          <div id="project-filters" class="flex flex-wrap gap-2"></div>
+          <div id="project-filters" class="segmented-control segmented-scroll" role="tablist"></div>
         </div>
 
-        <!-- Projects Grid -->
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="projects-grid" class="bento-frame projects-bento"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         F. INTERACTIVE SOLAR QUICK ESTIMATOR + LIVE ANIMATED SLD SCHEMATIC
+         F. PRECISION INTERACTIVE SOLAR ESTIMATOR
          ==================================================================== -->
-    <section id="estimator" class="py-16 sm:py-24 border-b hairline-border">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 reveal">
-          <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="estimator.sectionIndex"></p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="estimator.title"></h2>
-          <p class="text-sub text-base" data-i18n="estimator.subtitle"></p>
+    <section id="estimator" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="estimator.sectionIndex"></p>
+          <h2 data-i18n="estimator.title"></h2>
+          <p class="lead-copy" data-i18n="estimator.subtitle"></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
-          <!-- Controls Panel -->
-          <div class="lg:col-span-5 surface-card p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <div class="space-y-6">
-              <!-- Equal-Height Single-Line Mode Toggle -->
-              <div class="grid grid-cols-2 gap-2">
-                <button id="est-mode-ongrid" type="button" class="filter-pill active py-3 px-3 text-xs sm:text-sm font-semibold text-center"></button>
-                <button id="est-mode-pumping" type="button" class="filter-pill py-3 px-3 text-xs sm:text-sm font-semibold text-center"></button>
+        <div class="bento-frame estimator-deck reveal">
+          <!-- Calibration Panel -->
+          <div class="estimator-controls">
+            <div style="display:flex;flex-direction:column;gap:24px;">
+              <!-- Segmented Mode Switch -->
+              <div class="segmented-control" style="display:grid;grid-template-columns:repeat(2,1fr);" role="group">
+                <button id="est-mode-ongrid" type="button" class="seg-btn is-active"></button>
+                <button id="est-mode-pumping" type="button" class="seg-btn"></button>
               </div>
 
-              <!-- Capacity Slider & Direct Input -->
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-3">
-                  <label id="est-input-label" for="est-number-input" class="text-sm font-semibold text-main"></label>
-                  <div class="flex items-center gap-2 border border-[var(--border-strong)] surface-canvas px-3 py-1.5 rounded-[3px] shrink-0" dir="ltr">
-                    <input
-                      id="est-number-input"
-                      type="number"
-                      min="5"
-                      max="250"
-                      step="1"
-                      value="20"
-                      class="w-16 bg-transparent text-main font-metric font-bold text-lg text-center focus:outline-none"
-                    />
-                    <span id="est-unit-label" class="font-metric text-xs font-bold text-brand-gold uppercase">kW</span>
+              <!-- Range Slider + Numeric Input -->
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="slider-header">
+                  <label id="est-input-label" for="est-number-input" class="fw-600" style="font-size:0.9rem;"></label>
+                  <div class="num-readout-box" dir="ltr">
+                    <input id="est-number-input" type="number" min="5" max="250" step="1" value="20" class="mono" />
+                    <span id="est-unit-label" class="mono text-muted" style="font-size:0.75rem;">kW</span>
                   </div>
                 </div>
 
-                <input
-                  id="est-range-slider"
-                  type="range"
-                  min="5"
-                  max="250"
-                  step="1"
-                  value="20"
-                  class="mono-slider"
-                />
+                <input id="est-range-slider" type="range" min="5" max="250" step="1" value="20" class="mono-slider" />
 
-                <div class="flex justify-between text-[11px] font-metric text-dim">
+                <div class="slider-ticks mono">
                   <span id="est-min-label" class="ltr-inline">5 kW</span>
                   <span id="est-mid-label" class="ltr-inline">125 kW</span>
                   <span id="est-max-label" class="ltr-inline">250 kW</span>
                 </div>
               </div>
 
-              <!-- Reference Tier-1 Panel Wattage -->
-              <div class="space-y-2.5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-sub" data-i18n="estimator.panelWattLabel"></p>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" class="est-watt-btn filter-pill py-2.5 text-xs font-metric font-semibold" data-watt="600">600W</button>
-                  <button type="button" class="est-watt-btn filter-pill active py-2.5 text-xs font-metric font-semibold" data-watt="630">630W</button>
-                  <button type="button" class="est-watt-btn filter-pill py-2.5 text-xs font-metric font-semibold" data-watt="700">700W</button>
+              <!-- Tier-1 Panel Wattage -->
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span class="eyebrow" data-i18n="estimator.panelWattLabel"></span>
+                <div class="segmented-control" style="display:grid;grid-template-columns:repeat(3,1fr);">
+                  <button type="button" class="seg-btn mono est-watt-btn" data-watt="600">600W</button>
+                  <button type="button" class="seg-btn mono est-watt-btn is-active" data-watt="630">630W</button>
+                  <button type="button" class="seg-btn mono est-watt-btn" data-watt="700">700W</button>
                 </div>
               </div>
             </div>
 
-            <p class="text-xs text-dim leading-relaxed border-t hairline-border pt-4" data-i18n="estimator.disclaimer"></p>
+            <p class="text-muted" style="font-size:0.75rem;padding-top:16px;border-top:1px solid var(--border-subtle);" data-i18n="estimator.disclaimer"></p>
           </div>
 
-          <!-- Results + Animated Energy-Flow SLD Schematic Panel -->
-          <div class="lg:col-span-7 surface-obsidian border hairline-border rounded-[3px] p-6 sm:p-7 flex flex-col justify-between gap-5">
-            <!-- Live Color-Coded Animated SVG Single-Line Diagram -->
-            <div class="surface-card p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-metric text-[10px] font-semibold tracking-[0.18em] uppercase text-brand-gold" data-i18n="estimator.schematicTitle"></span>
-                <span class="badge-emerald px-2 py-0.5 font-metric text-[10px] font-semibold ltr-inline">IEC 62446 · LIVE FLOW</span>
+          <!-- Instrument Readout Panel -->
+          <div class="estimator-readout">
+            <div class="sld-panel">
+              <div class="card-top-meta" style="margin-bottom:8px;">
+                <span class="eyebrow" data-i18n="estimator.schematicTitle"></span>
+                <span class="mono text-muted ltr-inline" style="font-size:11px;">IEC 62446 · SLD</span>
               </div>
               <div id="est-svg-container" dir="ltr"></div>
             </div>
 
-            <!-- 4 Crisp Metric Readouts -->
-            <div class="grid grid-cols-2 gap-3.5">
-              <div class="surface-card p-4">
-                <p class="text-xs text-sub mb-1" data-i18n="estimator.results.pvCapacity"></p>
-                <p id="res-pv-capacity" class="font-metric font-bold text-2xl sm:text-3xl text-brand-gradient ltr-inline">—</p>
+            <div class="bento-frame readout-grid">
+              <div class="readout-cell">
+                <span class="metric-caption" data-i18n="estimator.results.pvCapacity"></span>
+                <span id="res-pv-capacity" class="mono readout-big ltr-inline">—</span>
               </div>
-              <div class="surface-card p-4">
-                <p class="text-xs text-sub mb-1" data-i18n="estimator.results.panelCount"></p>
-                <p id="res-panel-count" class="font-metric font-bold text-xl sm:text-2xl text-main ltr-inline">—</p>
+              <div class="readout-cell">
+                <span class="metric-caption" data-i18n="estimator.results.panelCount"></span>
+                <span id="res-panel-count" class="mono readout-big ltr-inline">—</span>
               </div>
-              <div class="surface-card p-4">
-                <p class="text-xs text-sub mb-1" data-i18n="estimator.results.inverterClass"></p>
-                <p id="res-inverter-class" class="font-metric font-bold text-base sm:text-lg text-main">—</p>
+              <div class="readout-cell">
+                <span class="metric-caption" data-i18n="estimator.results.inverterClass"></span>
+                <span id="res-inverter-class" class="mono fw-600" style="font-size:0.95rem;">—</span>
               </div>
-              <div class="surface-card p-4">
-                <p class="text-xs text-sub mb-1" data-i18n="estimator.results.dailyOutput"></p>
-                <p id="res-daily-output" class="font-metric font-bold text-base sm:text-lg text-brand-emerald">—</p>
-              </div>
-            </div>
-
-            <!-- Annual Output & CO2 Offset Executive Summary Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div class="badge-gold px-4 py-3 flex items-center justify-between gap-2">
-                <span class="text-xs font-medium" data-i18n="estimator.results.annualImpact"></span>
-                <span id="res-annual-impact" class="font-metric font-bold text-sm ltr-inline">—</span>
-              </div>
-              <div class="badge-emerald px-4 py-3 flex items-center justify-between gap-2">
-                <span class="text-xs font-medium" data-i18n="estimator.results.co2Saved"></span>
-                <span id="res-co2-saved" class="font-metric font-bold text-sm ltr-inline">—</span>
+              <div class="readout-cell">
+                <span class="metric-caption" data-i18n="estimator.results.dailyOutput"></span>
+                <span id="res-daily-output" class="mono fw-600" style="font-size:0.95rem;">—</span>
               </div>
             </div>
 
-            <!-- Stringing Note -->
-            <div class="surface-card p-4 flex items-start gap-3">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 mt-0.5 text-brand-gold shrink-0" stroke-width="1.6"></i>
-              <div>
-                <p class="text-xs font-semibold text-main mb-0.5" data-i18n="estimator.results.stringsNote"></p>
-                <p id="res-engineering-note" class="text-xs sm:text-sm text-sub"></p>
-              </div>
+            <div class="readout-cell" style="border:1px solid var(--border-subtle);">
+              <span class="metric-caption fw-600" data-i18n="estimator.results.stringsNote"></span>
+              <p id="res-engineering-note" class="text-sub" style="font-size:0.875rem;"></p>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button id="est-prefill-btn" type="button" class="btn-primary py-3.5 px-5 text-sm">
-                <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.8"></i>
+            <div class="est-actions">
+              <button id="est-prefill-btn" type="button" class="btn-primary">
+                <i data-lucide="file-text" width="16" height="16" stroke-width="1.5"></i>
                 <span data-i18n="estimator.ctaForm"></span>
               </button>
-              <a id="est-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline py-3.5 px-5 text-sm">
-                <i data-lucide="send" class="w-4 h-4 text-brand-emerald" stroke-width="1.6"></i>
+              <a id="est-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <i data-lucide="send" width="16" height="16" stroke-width="1.5"></i>
                 <span data-i18n="estimator.ctaWhatsApp"></span>
               </a>
             </div>
@@ -499,168 +380,150 @@
     </section>
 
     <!-- ====================================================================
-         G. TURNKEY EPC EXECUTION METHODOLOGY (01 — 05 GRADIENT RAIL)
+         G. 5-STAGE EPC TURNKEY METHODOLOGY (01 -> 05)
          ==================================================================== -->
-    <section id="process" class="py-16 sm:py-24 border-b hairline-border surface-obsidian">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12 reveal">
-          <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="process.sectionIndex"></p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="process.title"></h2>
-          <p class="text-sub text-base" data-i18n="process.subtitle"></p>
+    <section id="process" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="process.sectionIndex"></p>
+          <h2 data-i18n="process.title"></h2>
+          <p class="lead-copy" data-i18n="process.subtitle"></p>
         </div>
 
-        <div class="relative reveal">
-          <!-- BAREEQ Spectrum Connecting Track (Desktop) -->
-          <div class="hidden lg:block absolute top-6 inset-x-8 h-[2px] opacity-60 pointer-events-none" style="background: var(--brand-gradient-h);" aria-hidden="true"></div>
-          <div id="process-steps" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10"></div>
-        </div>
+        <div id="process-steps" class="bento-frame process-rail reveal"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         H. CONTACT & QUOTATION REQUEST (LEAD GENERATION)
+         H. HIGH-CONVERSION CONTACT & RFQ HUB
          ==================================================================== -->
-    <section id="contact" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 reveal">
-          <p class="font-metric text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold mb-3" data-i18n="contact.sectionIndex"></p>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl text-main mb-3" data-i18n="contact.title"></h2>
-          <p class="text-sub text-base" data-i18n="contact.subtitle"></p>
+    <section id="contact" class="section-block" style="border-bottom:0;">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow" data-i18n="contact.sectionIndex"></p>
+          <h2 data-i18n="contact.title"></h2>
+          <p class="lead-copy" data-i18n="contact.subtitle"></p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
-          <!-- RFQ Form -->
-          <div class="lg:col-span-7 surface-card p-6 sm:p-8">
-            <form id="rfq-form" class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="contact-grid reveal">
+          <!-- Validated RFQ Form -->
+          <div class="rfq-panel">
+            <form id="rfq-form" class="form-grid" novalidate>
+              <div class="form-grid form-grid-2">
                 <div>
-                  <label for="rfq-name" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.name"></label>
+                  <label for="rfq-name" class="field-label" data-i18n="contact.form.name"></label>
                   <input id="rfq-name" name="name" type="text" required class="mono-input" />
+                  <p id="err-name" class="field-error"></p>
                 </div>
                 <div>
-                  <label for="rfq-phone" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.phone"></label>
-                  <input id="rfq-phone" name="phone" type="tel" dir="ltr" required class="mono-input font-metric" />
+                  <label for="rfq-phone" class="field-label" data-i18n="contact.form.phone"></label>
+                  <input id="rfq-phone" name="phone" type="tel" dir="ltr" required class="mono-input mono" />
+                  <p id="err-phone" class="field-error"></p>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="form-grid form-grid-2">
                 <div>
-                  <label for="rfq-type" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.projectType"></label>
+                  <label for="rfq-type" class="field-label" data-i18n="contact.form.projectType"></label>
                   <select id="rfq-type" name="projectType" class="mono-input"></select>
                 </div>
                 <div>
-                  <label for="rfq-location" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.location"></label>
+                  <label for="rfq-location" class="field-label" data-i18n="contact.form.location"></label>
                   <input id="rfq-location" name="location" type="text" required class="mono-input" />
+                  <p id="err-location" class="field-error"></p>
                 </div>
               </div>
 
               <div>
-                <label for="rfq-capacity" class="block text-xs font-semibold uppercase tracking-wider text-sub mb-2" data-i18n="contact.form.capacity"></label>
-                <textarea id="rfq-capacity" name="capacity" rows="6" required class="mono-input resize-y"></textarea>
+                <label for="rfq-capacity" class="field-label" data-i18n="contact.form.capacity"></label>
+                <textarea id="rfq-capacity" name="capacity" rows="5" required class="mono-input"></textarea>
+                <p id="err-capacity" class="field-error"></p>
               </div>
 
-              <div class="space-y-3 pt-1">
-                <button type="submit" class="btn-primary w-full py-4 px-6 text-sm sm:text-base">
-                  <i data-lucide="send" class="w-4 h-4" stroke-width="1.8"></i>
+              <div style="display:flex;flex-direction:column;gap:10px;padding-top:6px;">
+                <button type="submit" class="btn-primary full-w">
+                  <i data-lucide="send" width="16" height="16" stroke-width="1.5"></i>
                   <span data-i18n="contact.form.submit"></span>
                 </button>
-                <p class="text-xs text-dim" data-i18n="contact.form.submitNote"></p>
-                <p id="rfq-status" class="hidden text-xs font-semibold badge-emerald p-3"></p>
+                <p class="text-muted" style="font-size:0.75rem;" data-i18n="contact.form.submitNote"></p>
+                <p id="rfq-status" class="is-hidden" style="display:none;padding:12px;border:1px solid var(--border-strong);font-size:0.8rem;"></p>
               </div>
             </form>
           </div>
 
-          <!-- Direct Brand-Tinted Contact Cards -->
-          <div class="lg:col-span-5 space-y-4">
-            <h3 class="text-xs font-semibold uppercase tracking-widest text-sub mb-2" data-i18n="contact.directHeading"></h3>
+          <!-- Direct Contact Channels with Click-to-Copy -->
+          <div class="contact-channels">
+            <h3 class="eyebrow" data-i18n="contact.directHeading"></h3>
 
-            <!-- Primary Phone & WhatsApp: 01277946856 (Gold Accent) -->
-            <div class="studio-card p-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 badge-gold flex items-center justify-center shrink-0">
-                  <i data-lucide="phone-call" class="w-4 h-4" stroke-width="1.6"></i>
-                </div>
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="card-icon-box"><i data-lucide="phone-call" width="16" height="16" stroke-width="1.5"></i></div>
                 <div>
-                  <p class="text-xs text-sub" data-i18n="contact.primaryLine"></p>
-                  <a href="tel:+201277946856" class="font-metric font-bold text-lg text-main ltr-inline hover:text-[var(--brand-gold)]">01277946856</a>
+                  <p class="metric-caption" data-i18n="contact.primaryLine"></p>
+                  <a href="tel:+201277946856" class="mono fw-600 ltr-inline" style="font-size:1.05rem;">01277946856</a>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" class="copy-phone-btn icon-btn w-9 h-9" data-copy="01277946856" aria-label="Copy 01277946856">
-                  <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.6"></i>
+              <div class="channel-actions">
+                <button type="button" class="icon-btn copy-btn" data-copy="01277946856" aria-label="Copy 01277946856">
+                  <i data-lucide="copy" width="15" height="15" stroke-width="1.5"></i>
                 </button>
-                <a
-                  href="https://wa.me/201277946856"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="badge-emerald hover:border-[var(--brand-emerald)] inline-flex items-center px-3 h-9 text-xs font-semibold gap-1.5 transition-colors"
-                  aria-label="WhatsApp 01277946856"
-                >
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5" stroke-width="1.6"></i>
-                  <span data-i18n="contact.floatingWa"></span>
+                <a href="https://wa.me/201277946856" target="_blank" rel="noopener noreferrer" class="icon-btn" style="padding-inline:12px;gap:6px;" aria-label="WhatsApp 01277946856">
+                  <i data-lucide="message-circle" width="15" height="15" stroke-width="1.5"></i>
+                  <span style="font-size:0.75rem;font-weight:600;" data-i18n="contact.floatingWa"></span>
                 </a>
               </div>
             </div>
 
-            <!-- Secondary Phone & WhatsApp: 01108425081 (Emerald Accent) -->
-            <div class="studio-card p-5 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 badge-emerald flex items-center justify-center shrink-0">
-                  <i data-lucide="phone" class="w-4 h-4" stroke-width="1.6"></i>
-                </div>
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="card-icon-box"><i data-lucide="phone" width="16" height="16" stroke-width="1.5"></i></div>
                 <div>
-                  <p class="text-xs text-sub" data-i18n="contact.secondaryLine"></p>
-                  <a href="tel:+201108425081" class="font-metric font-bold text-lg text-main ltr-inline hover:text-[var(--brand-emerald)]">01108425081</a>
+                  <p class="metric-caption" data-i18n="contact.secondaryLine"></p>
+                  <a href="tel:+201108425081" class="mono fw-600 ltr-inline" style="font-size:1.05rem;">01108425081</a>
                 </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" class="copy-phone-btn icon-btn w-9 h-9" data-copy="01108425081" aria-label="Copy 01108425081">
-                  <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.6"></i>
+              <div class="channel-actions">
+                <button type="button" class="icon-btn copy-btn" data-copy="01108425081" aria-label="Copy 01108425081">
+                  <i data-lucide="copy" width="15" height="15" stroke-width="1.5"></i>
                 </button>
-                <a
-                  href="https://wa.me/201108425081"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="badge-emerald hover:border-[var(--brand-emerald)] inline-flex items-center px-3 h-9 text-xs font-semibold gap-1.5 transition-colors"
-                  aria-label="WhatsApp 01108425081"
-                >
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5" stroke-width="1.6"></i>
-                  <span data-i18n="contact.floatingWa"></span>
+                <a href="https://wa.me/201108425081" target="_blank" rel="noopener noreferrer" class="icon-btn" style="padding-inline:12px;gap:6px;" aria-label="WhatsApp 01108425081">
+                  <i data-lucide="message-circle" width="15" height="15" stroke-width="1.5"></i>
+                  <span style="font-size:0.75rem;font-weight:600;" data-i18n="contact.floatingWa"></span>
                 </a>
               </div>
             </div>
 
-            <!-- Email Card -->
-            <a id="contact-email-card" href="mailto:eyad.alqaqai@solar-epc.com" class="studio-card p-5 flex items-center gap-3.5 block">
-              <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-4 h-4 text-brand-gold" stroke-width="1.6"></i>
-              </div>
-              <div class="min-w-0">
-                <p class="text-xs text-sub" data-i18n="contact.emailLabel"></p>
-                <p id="contact-email-text" class="font-metric text-sm sm:text-base font-semibold text-main truncate ltr-inline">eyad.alqaqai@solar-epc.com</p>
-              </div>
-            </a>
-
-            <!-- Location Card -->
-            <div class="surface-card p-5 flex items-center gap-3.5">
-              <div class="w-10 h-10 border hairline-border flex items-center justify-center shrink-0">
-                <i data-lucide="map-pin" class="w-4 h-4 text-brand-emerald" stroke-width="1.6"></i>
-              </div>
-              <div>
-                <p class="text-xs text-sub" data-i18n="contact.locationLabel"></p>
-                <p class="text-sm font-medium text-main" data-i18n="contact.locationValue"></p>
-              </div>
-            </div>
-
-            <!-- Social Links -->
-            <div class="grid grid-cols-2 gap-4 pt-1">
-              <a id="social-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="studio-card p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
-                <i data-lucide="linkedin" class="w-4 h-4 text-brand-gold" stroke-width="1.6"></i>
-                <span class="font-metric">LinkedIn</span>
+            <div class="channel-row">
+              <a id="contact-email-card" href="mailto:eyad.alqaqai@solar-epc.com" class="channel-meta" style="flex:1;">
+                <div class="card-icon-box"><i data-lucide="mail" width="16" height="16" stroke-width="1.5"></i></div>
+                <div style="min-width:0;">
+                  <p class="metric-caption" data-i18n="contact.emailLabel"></p>
+                  <p id="contact-email-text" class="mono fw-600 ltr-inline" style="font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;">eyad.alqaqai@solar-epc.com</p>
+                </div>
               </a>
-              <a id="social-github" href="https://github.com/bareeqsolar/eyad-alqaqai" target="_blank" rel="noopener noreferrer" class="studio-card p-4 flex items-center justify-center gap-2.5 text-sm font-medium text-main">
-                <i data-lucide="github" class="w-4 h-4 text-brand-emerald" stroke-width="1.6"></i>
-                <span class="font-metric">GitHub</span>
+              <button type="button" class="icon-btn copy-btn" data-copy="eyad.alqaqai@solar-epc.com" aria-label="Copy Email">
+                <i data-lucide="copy" width="15" height="15" stroke-width="1.5"></i>
+              </button>
+            </div>
+
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="card-icon-box"><i data-lucide="map-pin" width="16" height="16" stroke-width="1.5"></i></div>
+                <div>
+                  <p class="metric-caption" data-i18n="contact.locationLabel"></p>
+                  <p style="font-size:0.875rem;font-weight:500;" data-i18n="contact.locationValue"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-pair">
+              <a id="social-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="channel-row" style="justify-content:center;">
+                <i data-lucide="linkedin" width="16" height="16" stroke-width="1.5"></i>
+                <span class="mono fw-600" style="font-size:0.85rem;">LinkedIn</span>
+              </a>
+              <a id="social-github" href="https://github.com/bareeqsolar/eyad-alqaqai" target="_blank" rel="noopener noreferrer" class="channel-row" style="justify-content:center;">
+                <i data-lucide="github" width="16" height="16" stroke-width="1.5"></i>
+                <span class="mono fw-600" style="font-size:0.85rem;">GitHub</span>
               </a>
             </div>
           </div>
@@ -670,86 +533,84 @@
   </main>
 
   <!-- ======================================================================
-       ARCHITECTURAL FOOTER WITH BAREEQ CREST & GENEROUS CLEARANCE
+       ARCHITECTURAL FOOTER
        ====================================================================== -->
-  <footer class="border-t hairline-border surface-obsidian pt-12 pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b hairline-border">
-        <div class="flex items-center gap-3.5">
-          <div class="bareeq-plaque p-1.5 w-11 h-11 flex items-center justify-center shrink-0">
-            <img src="./assets/images/bareeq-mark.png" alt="BAREEQ" class="w-full h-full object-contain" />
-          </div>
-          <div>
-            <p id="footer-brand-name" class="font-display font-bold text-base text-main"></p>
-            <p class="text-xs text-sub" data-i18n="footer.tagline"></p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand-lockup">
+          <div class="brand-mark">EQ</div>
+          <div class="brand-text">
+            <span id="footer-brand-name" class="brand-name"></span>
+            <span class="text-sub" style="font-size:0.75rem;" data-i18n="footer.tagline"></span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-sub">
-          <a href="#about" class="hover:text-[var(--brand-gold)] transition-colors" data-i18n="nav.about"></a>
-          <a href="#skills" class="hover:text-[var(--brand-gold)] transition-colors" data-i18n="nav.skills"></a>
-          <a href="#projects" class="hover:text-[var(--brand-gold)] transition-colors" data-i18n="nav.projects"></a>
-          <a href="#estimator" class="hover:text-[var(--brand-gold)] transition-colors" data-i18n="nav.estimator"></a>
-          <a href="#contact" class="hover:text-[var(--brand-gold)] transition-colors" data-i18n="nav.contact"></a>
+        <div class="footer-links">
+          <a href="#about" data-i18n="nav.about"></a>
+          <a href="#skills" data-i18n="nav.skills"></a>
+          <a href="#projects" data-i18n="nav.projects"></a>
+          <a href="#estimator" data-i18n="nav.estimator"></a>
+          <a href="#contact" data-i18n="nav.contact"></a>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dim">
+      <div class="footer-bottom">
         <p>
-          &copy; <span id="footer-year" class="font-metric"></span>
-          <span id="footer-copyright-name" class="text-sub font-medium"></span> —
+          &copy; <span id="footer-year" class="mono"></span>
+          <span id="footer-copyright-name" class="fw-600"></span> —
           <span data-i18n="footer.rights"></span>
         </p>
-        <a href="#home" class="inline-flex items-center gap-1.5 text-sub hover:text-[var(--brand-gold)] transition-colors">
+        <a href="#home" class="btn-ghost">
           <span data-i18n="footer.backToTop"></span>
-          <i data-lucide="arrow-up" class="w-3.5 h-3.5" stroke-width="1.6"></i>
+          <i data-lucide="arrow-up" width="14" height="14" stroke-width="1.5"></i>
         </a>
       </div>
     </div>
   </footer>
 
   <!-- ======================================================================
-       ARCHITECTURAL PROJECT DOSSIER MODAL (PINNED HEADER + FOOTER)
+       FOCUS-TRAPPED ARCHITECTURAL CASE STUDY MODAL
        ====================================================================== -->
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-panel">
-      <div class="modal-header flex items-start justify-between gap-4">
+    <div class="modal-dialog">
+      <div class="modal-head">
         <div>
-          <div class="flex items-center gap-2.5 mb-1.5">
-            <span id="modal-code" class="badge-gold font-metric text-xs font-semibold px-2 py-0.5"></span>
-            <span id="modal-category" class="text-xs font-medium text-brand-emerald"></span>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span id="modal-code" class="mono tech-tag"></span>
+            <span id="modal-category" class="eyebrow"></span>
           </div>
-          <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-main"></h3>
+          <h3 id="modal-title"></h3>
         </div>
-        <button id="modal-close-btn" type="button" class="icon-btn w-9 h-9 shrink-0" aria-label="Close Modal">
-          <i data-lucide="x" class="w-4 h-4" stroke-width="1.6"></i>
+        <button id="modal-close-btn" type="button" class="icon-btn" aria-label="Close Modal">
+          <i data-lucide="x" width="18" height="18" stroke-width="1.5"></i>
         </button>
       </div>
 
-      <div id="modal-body" class="modal-body-scroll space-y-5"></div>
+      <div id="modal-body" class="modal-body"></div>
 
-      <div class="modal-footer flex flex-col sm:flex-row items-center justify-between gap-3">
-        <button id="modal-request-btn" type="button" class="btn-primary w-full sm:w-auto px-6 py-2.5 text-sm"></button>
-        <button id="modal-dismiss-btn" type="button" class="btn-outline w-full sm:w-auto px-6 py-2.5 text-sm"></button>
+      <div class="modal-foot">
+        <button id="modal-request-btn" type="button" class="btn-primary"></button>
+        <button id="modal-dismiss-btn" type="button" class="btn-secondary"></button>
       </div>
     </div>
   </div>
 
-  <!-- ======================================================================
-       EMERALD-GOLD FLOATING WHATSAPP ORB
-       ====================================================================== -->
+  <!-- Copy Feedback Toast -->
+  <div id="copy-toast" class="copy-toast mono" role="status" aria-live="polite"></div>
+
+  <!-- Subtle Monochrome Floating WhatsApp Button -->
   <a
     href="https://wa.me/201277946856"
     target="_blank"
     rel="noopener noreferrer"
-    class="floating-wa text-xs font-semibold"
-    aria-label="Chat on WhatsApp 01277946856"
+    class="floating-wa"
+    aria-label="WhatsApp 01277946856"
   >
-    <i data-lucide="message-circle" class="w-5 h-5 shrink-0" stroke-width="1.8"></i>
-    <span class="floating-wa-label" data-i18n="contact.floatingWa"></span>
+    <i data-lucide="message-circle" width="18" height="18" stroke-width="1.5"></i>
   </a>
 
-  <!-- Lucide Icons + Portfolio Data + BAREEQ Studio Engine -->
+  <!-- Lucide Icons + Single Source of Truth + Application Engine -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="./js/data.js"></script>
   <script src="./js/app.js"></script>

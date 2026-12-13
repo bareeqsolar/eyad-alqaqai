@@ -602,8 +602,8 @@ window.PORTFOLIO_DATA = {
           title: 'إتقان منظومة المعدات العالمية (Tier-1)',
           summary: 'خبرة عملية عميقة في توصيف وبرمجة ومطابقة أفضل العلامات التجارية العالمية للألواح والإنفرترات.',
           items: [
-            'ألواح شمسية عالية الكفاءة بتقنيات (N-Type TOPCon · Bifacial · Mono PERC) من Trina Solar و Canadian Solar و LONGi و Jinko و JA Solar',
-            'إنفرترات الأون جريد والهايبرد وإنفرترات الطلمبات من (SAJ · Huawei · SMA · Sungrow · Growatt · Fronius · GoodWe · INVT)',
+            'ألواح شمسية عالية الكفاءة بتقنيات (N-Type TOPCon / Bifacial) من شركات Trina Solar، Canadian Solar، LONGi، Jinko، JA Solar',
+            'إنفرترات الأون جريد والهايبرد وإنفرترات الطلمبات (SAJ، Huawei، SMA، Sungrow، Growatt، Fronius، GoodWe، INVT)',
             'الهياكل المعدنية المجلفنة بالغمس الساخن (Hot-Dip Galvanized) والألومنيوم المؤكسد للأسطح والمظلات والمحطات الأرضية',
           ],
           tags: ['N-Type TOPCon', 'Bifacial', 'Trina / Canadian / LONGi', 'SAJ / Huawei / Sungrow', 'HDG Steel'],
@@ -662,7 +662,7 @@ window.PORTFOLIO_DATA = {
         { id: 'all', label: 'جميع المشاريع' },
         { id: 'on-grid', label: 'محطات On-Grid' },
         { id: 'pumping', label: 'الري الشمسي' },
-        { id: 'hybrid', label: 'الأنظمة الهجينة والمستقلة' },
+        { id: 'hybrid', label: 'هجينة ومستقلة' },
       ],
       viewDetails: 'استعراض الملف الهندسي',
       modal: {

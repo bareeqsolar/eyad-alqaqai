@@ -516,7 +516,7 @@ html[dir="rtl"] .mobile-drawer {
   position: absolute;
   width: 16px;
   height: 16px;
-  border-color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.88);
   pointer-events: none;
   z-index: 10;
 }

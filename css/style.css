@@ -13,6 +13,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -626,6 +627,13 @@ html[dir="rtl"] .nav-link::after {
     min-width: 38px;
     min-height: 38px;
   }
+  .btn-primary,
+  .btn-secondary {
+    white-space: normal;
+    text-align: center;
+    padding-inline: 20px;
+    max-width: 100%;
+  }
 }
 
 /* Full-Screen Monochrome Slide-Over Drawer */
@@ -896,7 +904,9 @@ html[dir="rtl"] .mobile-drawer {
 .bento-frame > *,
 .contact-grid > *,
 .hero-grid > *,
-.about-layout > * {
+.about-layout > *,
+.form-grid > *,
+.est-actions > * {
   min-width: 0;
 }
 
@@ -1419,6 +1429,7 @@ input[type="range"].mono-slider::-moz-range-thumb {
 
 .mono-input {
   width: 100%;
+  max-width: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
@@ -1427,6 +1438,10 @@ input[type="range"].mono-slider::-moz-range-thumb {
   font-size: 0.95rem;
   outline: none;
   transition: border-color 200ms ease, background-color var(--dur-theme) var(--ease-arch);
+}
+
+select.mono-input {
+  text-overflow: ellipsis;
 }
 
 .mono-input::placeholder {

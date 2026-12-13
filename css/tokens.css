@@ -66,7 +66,8 @@
   --ts-sm: 0.875rem;
   --ts-micro: 0.75rem;
 
-  /* Strict 8px Spatial Rhythm */
+  /* Strict 8px Spatial Rhythm & Golden Ratio (φ = 1.618) Curvature */
+  --phi: 1.618;
   --sp-1: 8px;
   --sp-2: 16px;
   --sp-3: 24px;
@@ -76,6 +77,13 @@
   --sp-12: 96px;
   --sp-16: 128px;
   --section-py: clamp(5rem, 10vw, 8.5rem);
+
+  --radius-btn-phi: 21px;
+  --radius-btn-sm-phi: 16px;
+  --radius-seg-outer: 17px;
+  --radius-seg-inner: 13px;
+  --radius-icon-phi: 14px;
+  --radius-fab-phi: 18px;
 
   /* Layout Container & Header */
   --container-max: 1320px;

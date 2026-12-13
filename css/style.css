@@ -238,10 +238,11 @@ html[dir="rtl"] .dir-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-1);
-  min-height: 50px;
-  padding-inline: 28px;
-  border-radius: 4px;
+  gap: 10px;
+  min-height: 52px;
+  padding-block: 13px;
+  padding-inline: 34px;
+  border-radius: var(--radius-btn-phi);
   font-weight: 600;
   font-size: var(--ts-sm);
   background-color: var(--accent-solid-bg);
@@ -252,13 +253,14 @@ html[dir="rtl"] .dir-icon {
   transition: background-color var(--dur-ui) var(--ease-arch),
               color var(--dur-ui) var(--ease-arch),
               border-color var(--dur-ui) var(--ease-arch),
-              transform var(--dur-press) ease;
+              transform var(--dur-ui) var(--ease-arch);
 }
 
 .btn-primary:hover {
   background-color: transparent;
   color: var(--text-primary);
   border-color: var(--accent-solid-bg);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active,
@@ -282,10 +284,11 @@ html[dir="rtl"] .btn-primary:hover .btn-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-1);
-  min-height: 50px;
-  padding-inline: 28px;
-  border-radius: 4px;
+  gap: 10px;
+  min-height: 52px;
+  padding-block: 13px;
+  padding-inline: 34px;
+  border-radius: var(--radius-btn-phi);
   font-weight: 600;
   font-size: var(--ts-sm);
   background-color: transparent;
@@ -296,13 +299,14 @@ html[dir="rtl"] .btn-primary:hover .btn-arrow {
   transition: background-color var(--dur-ui) var(--ease-arch),
               color var(--dur-ui) var(--ease-arch),
               border-color var(--dur-ui) var(--ease-arch),
-              transform var(--dur-press) ease;
+              transform var(--dur-ui) var(--ease-arch);
 }
 
 .btn-secondary:hover {
   background-color: var(--accent-solid-bg);
   color: var(--accent-solid-fg);
   border-color: var(--accent-solid-bg);
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -351,14 +355,14 @@ html[dir="rtl"] .btn-ghost::after {
   outline-offset: 3px;
 }
 
-/* Segmented Pill Switchers */
+/* Segmented Pill Switchers (Concentric φ Geometry: 13px + 4px = 17px) */
 .segmented-control {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 4px;
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--radius-seg-outer);
   background-color: var(--bg-surface);
   max-width: 100%;
 }
@@ -380,8 +384,8 @@ html[dir="rtl"] .btn-ghost::after {
   justify-content: center;
   gap: 6px;
   min-height: 36px;
-  padding-inline: 14px;
-  border-radius: 4px;
+  padding-inline: 16px;
+  border-radius: var(--radius-seg-inner);
   border: 0;
   background: transparent;
   color: var(--text-secondary);
@@ -409,14 +413,19 @@ html[dir="rtl"] .btn-ghost::after {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  border-radius: 4px;
+  border-radius: var(--radius-icon-phi);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
   transition: border-color 220ms var(--ease-arch),
               background-color 220ms var(--ease-arch),
-              color 220ms var(--ease-arch);
+              color 220ms var(--ease-arch),
+              transform 220ms var(--ease-arch);
+}
+
+.phone-chip .copy-btn {
+  border-radius: 10px;
 }
 
 .icon-btn:hover {
@@ -562,7 +571,9 @@ html[dir="rtl"] .nav-link::after {
 .header-cta {
   display: none;
   min-height: 40px;
-  padding-inline: 18px;
+  padding-block: 8px;
+  padding-inline: 21px;
+  border-radius: var(--radius-btn-sm-phi);
 }
 
 @media (min-width: 900px) {
@@ -708,9 +719,9 @@ html[dir="rtl"] .mobile-drawer {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   border: 1px solid var(--border-subtle);
-  border-radius: 4px;
+  border-radius: var(--radius-btn-phi);
   background-color: var(--bg-surface);
   font-size: var(--ts-micro);
   color: var(--text-secondary);
@@ -1255,9 +1266,9 @@ input[type="range"].mono-slider {
 input[type="range"].mono-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 8px;
   background: var(--accent-solid-bg);
   border: 2px solid var(--accent-solid-fg);
   outline: 1px solid var(--accent-solid-bg);
@@ -1270,9 +1281,9 @@ input[type="range"].mono-slider::-webkit-slider-thumb:hover {
 }
 
 input[type="range"].mono-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 8px;
   background: var(--accent-solid-bg);
   border: 2px solid var(--accent-solid-fg);
   outline: 1px solid var(--accent-solid-bg);
@@ -1646,8 +1657,8 @@ html[dir="rtl"] .mono-input.is-invalid {
   left: 50%;
   transform: translate(-50%, 16px);
   z-index: 100;
-  padding: 10px 18px;
-  border-radius: 4px;
+  padding: 10px 21px;
+  border-radius: var(--radius-btn-phi);
   background-color: var(--accent-solid-bg);
   color: var(--accent-solid-fg);
   font-size: var(--ts-micro);
@@ -1667,9 +1678,9 @@ html[dir="rtl"] .mono-input.is-invalid {
   bottom: var(--sp-2);
   inset-inline-end: var(--sp-2);
   z-index: 60;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-fab-phi);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--text-primary);

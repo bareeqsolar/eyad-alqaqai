@@ -50,10 +50,13 @@ body::before {
 }
 
 main,
-header,
 footer {
   position: relative;
   z-index: 1;
+}
+
+main {
+  padding-top: var(--header-h);
 }
 
 img {
@@ -440,8 +443,10 @@ html[dir="rtl"] .btn-ghost::after {
    ========================================================================== */
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  inset-inline: 0;
+  width: 100%;
   z-index: 50;
   height: var(--header-h);
   background-color: var(--bg-glass);
